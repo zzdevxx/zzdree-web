@@ -38,25 +38,25 @@ const stackCategories = [
     category: 'Hardware & Stage Lighting',
     highlight: 'Skripsi UNNES',
     color: '#FF6B00',
-    skills: ['PySide6 / Qt', 'NumPy FFT DSP', 'Art-Net 4', 'DMX512-A', 'ESP32 FreeRTOS', 'Resolume Wire'],
+    skills: ['PySide6 / Qt', 'NumPy FFT DSP', 'Art-Net 4', 'DMX512-A', 'ESP32 FreeRTOS'],
   },
   {
     category: 'Fullstack & Cloud Edge',
     highlight: 'Production Web',
     color: '#10B981',
-    skills: ['Next.js 16', 'React 19', 'Astro 5', 'Tailwind CSS v4', 'Cloudflare Workers/D1', 'Supabase'],
+    skills: ['Next.js 16', 'React 19', 'Astro 5', 'Tailwind CSS v4', 'Cloudflare Workers/D1'],
   },
   {
     category: 'AI & Multi-Agent Swarms',
     highlight: 'Autonomous Engineering',
     color: '#3B82F6',
-    skills: ['Claude Code', 'Gemini 4', 'Grok 4.7', 'MCP Protocols', 'SQLite FTS5', 'Agent Memory'],
+    skills: ['Claude Code', 'Gemini 4', 'Grok 4.7', 'MCP Protocols', 'SQLite FTS5'],
   },
   {
     category: 'Languages & Low-Level',
     highlight: 'Core Runtimes',
     color: '#A855F7',
-    skills: ['Python 3.14', 'C# (.NET)', 'C++ / Arduino', 'TypeScript', 'Node.js 24', 'Bun 1.2'],
+    skills: ['Python 3.14', 'C# (.NET)', 'C++ / Arduino', 'TypeScript', 'Node.js 24'],
   },
 ];
 
@@ -177,7 +177,7 @@ const projects: Project[] = [
     name: 'ZZ-Spectra 3D',
     subtitle: 'Audio Spectrum Visualizer',
     description:
-      'Real-time 3D audio spectrum visualizer in the browser utilizing Three.js WebGL shaders and Web Audio API for responsive frequency analysis.',
+      'Real-time 3D audio spectrum visualizer in the browser utilizing Three.js WebGPU shaders and Web Audio API for responsive frequency analysis.',
     tags: ['Three.js r185', 'Vite 8', 'WebGL', 'Web Audio'],
     liveUrl: 'https://zzdevxx.github.io/zz-spectra',
     repoUrl: 'https://github.com/zzdevxx/zz-spectra',
@@ -238,16 +238,16 @@ const projects: Project[] = [
   <Navbar />
 
   <main class="overflow-x-hidden">
-    <!-- ─── QURIFOLIO HERO SECTION ───────────────────────── -->
+    <!-- ─── QURIFOLIO HERO SECTION ── RESPONSIVE ─── -->
     <section
-      class="relative min-h-[92vh] flex items-center px-6 sm:px-12 md:px-20 pt-[120px] pb-16"
+      class="relative min-h-[88vh] px-6 sm:px-12 md:px-20 pt-[140px] pb-16"
       aria-label="Introduction"
     >
       <!-- Qurifolio Subtle Ambient Ember Glow -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -top-20 right-0 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl"
-        style="background: radial-gradient(circle, #FF6B00 0%, transparent 70%);"
+        class="pointer-events-none absolute -top-24 right-0 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl"
+        style="background: radial-gradient(ellipse at center, #FF6B0020 0%, transparent 70%);"
       ></div>
 
       <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -256,7 +256,7 @@ const projects: Project[] = [
           <!-- Availability Pill -->
           <div
             class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full
-                   bg-[#14141E] border border-[#222232] text-xs font-medium text-[#A6A6BC]"
+                   bg-[#14141E] border border-[#222232]/80 text-xs font-medium text-[#A6A6BC]"
           >
             <span class="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse"></span>
             <span>Available for innovative engineering & systems</span>
@@ -264,17 +264,16 @@ const projects: Project[] = [
 
           <!-- Main Display Title (Qurifolio Style) -->
           <h1
-            class="text-[clamp(42px,6vw,76px)] font-black leading-[1.04] tracking-[-2px] text-white"
+            class="text-[clamp(40px,6vw,72px)] font-black leading-[1.04] tracking-[-2px] text-white"
           >
-            I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-[#FF6B00]">Andreas</span>,<br />
-            Building Stage Lighting & Intelligent Cloud Systems.
+            I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-[#FF6B00]">Andreas</span>,<br class="hidden sm:block" /> Building Stage Lighting & Intelligent Cloud Systems.
           </h1>
 
           <!-- Identity Paragraph with Real Name & Scope -->
           <p class="text-[clamp(16px,1.8vw,19px)] leading-relaxed text-[#A6A6BC] max-w-xl">
             <strong class="text-white font-semibold">Andreas Restuawanta Christwara</strong> (`zzdree`).
             Computer engineer, fullstack developer, and multimedia specialist based in Semarang, Indonesia.
-            Creating physical stage hardware, reactive lighting consoles, and AI multi-agent swarms.
+            Creating stage lighting hardware, reactive consoles, and AI multi-agent swarms.
           </p>
 
           <!-- Action Buttons (Qurifolio Ember Orange) -->
@@ -293,7 +292,7 @@ const projects: Project[] = [
             <a
               href="#socials"
               class="inline-flex items-center justify-center px-6 py-3.5
-                     bg-[#14141E] border border-[#222232] text-[#A6A6BC] text-[15px] font-semibold rounded-xl
+                     border border-[#222232] text-[#A6A6BC] text-[15px] font-semibold rounded-xl
                      hover:border-[#FF6B00]/50 hover:text-white active:scale-[0.98] transition-all duration-150
                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
             >
@@ -374,7 +373,7 @@ const projects: Project[] = [
                     href="https://www.instagram.com/zzdree_/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="flex-1 py-1.5 rounded-lg bg-[#181824] hover:bg-[#FF6B00] text-center text-xs font-medium text-[#A6A6BC] hover:text-white transition-colors"
+                    class="flex-1 py-1.5 rounded-lg bg-[#181824] hover:bg-[#E1306C] text-center text-xs font-medium text-[#A6A6BC] hover:text-white transition-colors"
                   >
                     Instagram
                   </a>
@@ -422,7 +421,10 @@ const projects: Project[] = [
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- 1. Real Instagram Card -->
-        <div
+        <a
+          href="https://www.instagram.com/zzdree_/"
+          target="_blank"
+          rel="noopener noreferrer"
           class="lg:col-span-6 p-7 rounded-[20px] bg-[#14141E] border border-[#222232]
                  hover:border-[#E1306C]/60 transition-all duration-200 flex flex-col justify-between"
         >
@@ -479,10 +481,13 @@ const projects: Project[] = [
             <span>Open instagram.com/zzdree_</span>
             <span>View Feed & Reels ↗</span>
           </a>
-        </div>
+        </a>
 
         <!-- 2. Real Threads Card -->
-        <div
+        <a
+          href="https://www.threads.net/@zzdree_"
+          target="_blank"
+          rel="noopener noreferrer"
           class="lg:col-span-6 p-7 rounded-[20px] bg-[#14141E] border border-[#222232]
                  hover:border-white/50 transition-all duration-200 flex flex-col justify-between"
         >
@@ -536,7 +541,7 @@ const projects: Project[] = [
             <span>Open threads.net/@zzdree_</span>
             <span>Join Discussions ↗</span>
           </a>
-        </div>
+        </a>
 
         <!-- 3. Triple Cloud Git Bar -->
         <div class="lg:col-span-12 p-7 rounded-[20px] bg-[#14141E] border border-[#222232]">
@@ -784,7 +789,7 @@ const projects: Project[] = [
         <div
           aria-hidden="true"
           class="absolute -bottom-16 left-1/2 -translate-x-1/2 w-[500px] h-[300px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style="background: radial-gradient(circle, #FF6B00 0%, transparent 70%);"
+          style="background: radial-gradient(ellipse at center, #FF6B0020 0%, transparent 70%);"
         ></div>
 
         <span class="text-xs font-bold uppercase tracking-widest text-[#FF6B00]">

@@ -9,18 +9,16 @@ const navLinks = [
 
 <header
   class="fixed top-0 left-0 right-0 z-50 h-[76px] flex items-center justify-between
-         px-6 sm:px-12 md:px-20 border-b border-[#222232]/80 bg-[#0C0C10]/85 backdrop-blur-md"
+         px-6 sm:px-12 md:px-20 border-b border-[#222232]/80 bg-[#0C0C10]/80 backdrop-blur-md"
 >
-  <!-- Logo with Ember Orange Dot -->
   <a
     href="/"
     class="text-[22px] font-bold tracking-[-0.5px] text-white flex items-center gap-1
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] rounded-md"
   >
-    <span>zzdree</span><span class="text-[#FF6B00] text-2xl leading-none">.</span>
+    zzdree<span class="text-[#FF6B00] text-2xl leading-none">.</span>
   </a>
 
-  <!-- Nav links -->
   <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
     {navLinks.map(({ label, href }) => (
       <a
@@ -33,8 +31,25 @@ const navLinks = [
     ))}
   </nav>
 
-  <!-- Navbar Right: Quick Contact Button -->
   <div class="flex items-center gap-4">
+    <button
+      id="theme-toggle"
+      class="relative flex items-center justify-center w-12 h-6 rounded-full
+             bg-[#181824] border border-[#2B2B3D] p-1
+             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+      aria-label="Toggle theme"
+    >
+      <svg
+        id="theme-thumb"
+        width="22" height="22"
+        class="rounded-full transition-transform duration-300 ease-out"
+        style="transform: translateX(4px)"
+        fill="#FF6B00"
+      >
+        <circle cx="11" cy="11" r="10" />
+      </svg>
+    </button>
+
     <a
       href="mailto:hello@zzdree.my.id"
       class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold
@@ -42,8 +57,28 @@ const navLinks = [
              active:scale-[0.98] transition-all duration-150
              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
     >
-      <span>Let's Talk</span>
-      <span aria-hidden="true">→</span>
+      Let's Talk →
     </a>
   </div>
 </header>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  const body = document.documentElement;
+  function getTheme() {
+    return localStorage.getItem('zzdree-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  }
+  function setTheme(theme) {
+    body.setAttribute('data-theme', theme);
+    localStorage.setItem('zzdree-theme', theme);
+    const thumb = document.getElementById('theme-thumb');
+    if (thumb) {
+      thumb.style.transform = theme === 'light' ? 'translateX(22px)' : 'translateX(4px)';
+      thumb.setAttribute('fill', theme === 'light' ? '#D94F00' : '#FF6B00');
+    }
+  }
+  if (btn) {
+    btn.addEventListener('click', () => setTheme(getTheme() === 'light' ? 'dark' : 'light'));
+  }
+  document.addEventListener('DOMContentLoaded', () => setTheme(getTheme()));
+</script>
