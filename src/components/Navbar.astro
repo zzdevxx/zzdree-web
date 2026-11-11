@@ -1,36 +1,49 @@
 ---
 const navLinks = [
-  { label: 'About',    href: '#about' },
   { label: 'Projects', href: '#projects' },
+  { label: 'About & Stack', href: '#about' },
+  { label: 'Socials',  href: '#socials' },
   { label: 'Contact',  href: '#contact' },
 ];
 ---
 
 <header
-  class="fixed top-0 left-0 right-0 z-50 h-[72px] flex items-center justify-between px-20
-         border-b border-[#1A1A28] bg-[#0A0A0F]/90 backdrop-blur-sm"
+  class="fixed top-0 left-0 right-0 z-50 h-[76px] flex items-center justify-between
+         px-6 sm:px-12 md:px-20 border-b border-[#222232]/80 bg-[#0C0C10]/85 backdrop-blur-md"
 >
-  <!-- Logo -->
+  <!-- Logo with Ember Orange Dot -->
   <a
     href="/"
-    class="text-[22px] font-bold tracking-[-0.5px] text-white
-           hover:text-[#A1A1AA] transition-colors duration-150
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0F] rounded-sm"
+    class="text-[22px] font-bold tracking-[-0.5px] text-white flex items-center gap-1
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] rounded-md"
   >
-    zzdree
+    <span>zzdree</span><span class="text-[#FF6B00] text-2xl leading-none">.</span>
   </a>
 
   <!-- Nav links -->
-  <nav aria-label="Primary navigation" class="flex items-center gap-10">
+  <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
     {navLinks.map(({ label, href }) => (
       <a
         href={href}
-        class="text-[15px] font-medium text-[#A1A1AA]
-               hover:text-white transition-colors duration-150
-               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-sm"
+        class="text-[14px] font-medium text-[#A6A6BC] hover:text-white transition-colors duration-150
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] rounded-sm"
       >
         {label}
       </a>
     ))}
   </nav>
+
+  <!-- Navbar Right: Quick Contact Button -->
+  <div class="flex items-center gap-4">
+    <a
+      href="mailto:hello@zzdree.my.id"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold
+             bg-[#FF6B00]/10 text-[#FF6B00] border border-[#FF6B00]/30 hover:bg-[#FF6B00] hover:text-white
+             active:scale-[0.98] transition-all duration-150
+             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+    >
+      <span>Let's Talk</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
 </header>

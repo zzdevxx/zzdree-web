@@ -1,27 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette */
-  --color-bg-base:    #0A0A0F;
-  --color-bg-surface: #0F0F17;
-  --color-bg-elevated:#111118;
-  --color-bg-contact: #0D0D14;
+  /* Qurifolio Signature Palette: Obsidian Black & Ember Orange */
+  --color-bg-base:    #0C0C10;
+  --color-bg-surface: #12121A;
+  --color-bg-elevated:#181824;
+  --color-bg-card:    #14141E;
 
-  --color-border:     #1E1E2E;
-  --color-border-dim: #1A1A28;
+  --color-border:     #222232;
+  --color-border-dim: #1A1A26;
+  --color-border-accent: #FF6B004D;
 
   --color-text-primary:   #FFFFFF;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted:     #71717A;
-  --color-text-faint:     #52525B;
-  --color-text-disabled:  #3F3F46;
+  --color-text-secondary: #A6A6BC;
+  --color-text-muted:     #73738A;
+  --color-text-faint:     #525266;
 
-  --color-accent:         #3B82F6;
-  --color-accent-hover:   #2563EB;
+  /* Signature Qurifolio Accent */
+  --color-accent:         #FF6B00;
+  --color-accent-hover:   #E65A00;
+  --color-accent-glow:    rgba(255, 107, 0, 0.25);
+
   --color-green:          #10B981;
+  --color-blue:           #3B82F6;
   --color-purple:         #A855F7;
   --color-amber:          #F59E0B;
-  --color-red:            #EF4444;
 
   /* Typography */
   --font-sans: 'Inter', system-ui, sans-serif;
@@ -30,8 +33,9 @@
   /* Radius scale */
   --radius-sm:  6px;
   --radius-md:  8px;
-  --radius-lg:  10px;
-  --radius-xl:  14px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-2xl: 20px;
 }
 
 /* Base reset */
@@ -45,7 +49,17 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
-body { margin: 0; }
+body {
+  margin: 0;
+  background-color: #0C0C10;
+  color: #FFFFFF;
+}
 
-/* Tabular numerals — apply globally on stat/metric elements */
+/* Tabular numerals — mandatory for anti-slop on metrics */
 .tabular { font-variant-numeric: tabular-nums; }
+
+/* Custom selection */
+::selection {
+  background-color: #FF6B0033;
+  color: #FFFFFF;
+}

@@ -3,19 +3,18 @@ import Base from '../layouts/Base.astro';
 import Navbar from '../components/Navbar.astro';
 
 const stats = [
-  { value: '12+',  label: 'Projects Shipped' },
+  { value: '12+',  label: 'Production Projects' },
   { value: '176+', label: 'AI Skills Mastered' },
-  { value: '4',    label: 'Agent Harnesses Active' },
-  { value: '4.1K+', label: 'Community on IG' },
+  { value: '4',    label: 'CLI Agent Swarms' },
+  { value: '4.1K+', label: 'Instagram Community' },
 ];
 
 const forges = [
   {
     name: 'GitHub',
     handle: '@zzdevxx',
-    role: 'Primary Active Repos',
+    role: 'Primary Active Development',
     url: 'https://github.com/zzdevxx',
-    color: '#E4E4E7',
     badge: '21 Public Repos',
   },
   {
@@ -23,70 +22,41 @@ const forges = [
     handle: '@zzdevxx',
     role: 'Cloud CI/CD & Private Mirrors',
     url: 'https://gitlab.com/zzdevxx',
-    color: '#FC6D26',
-    badge: '3-Layer Mirror',
+    badge: '3-Layer Cloud Sync',
   },
   {
     name: 'Codeberg',
     handle: '@zzdevxx',
-    role: 'Sovereign Git Archive',
+    role: 'Sovereign Open Source Git',
     url: 'https://codeberg.org/zzdevxx',
-    color: '#2185D0',
-    badge: 'Independent',
+    badge: 'Independent Mirror',
   },
 ];
 
-const socials = [
+const stackCategories = [
   {
-    platform: 'Instagram',
-    handle: '@zzdree_',
-    url: 'https://www.instagram.com/zzdree_/',
-    metric: '4.1K+ Followers',
-    tagline: 'Digital Creator',
-    bio: '"JESUS IS KING OF KINGS!" Proverbs 21:21 • Part of @rembang.raceway',
-    accentColor: '#E1306C',
+    category: 'Hardware & Stage Lighting',
+    highlight: 'Skripsi UNNES',
+    color: '#FF6B00',
+    skills: ['PySide6 / Qt', 'NumPy FFT DSP', 'Art-Net 4', 'DMX512-A', 'ESP32 FreeRTOS', 'Resolume Wire'],
   },
   {
-    platform: 'Threads',
-    handle: '@zzdree_',
-    url: 'https://www.threads.net/@zzdree_',
-    metric: 'Active Community',
-    tagline: 'Engineering & Multimedia',
-    bio: 'Computer, Electric, Informatic, Technic, System, Sound, Light, Visual Engineer • App & Game Developer (Fullstack) • Photo & Video Specialist',
-    accentColor: '#000000',
-  },
-];
-
-const stackCards = [
-  {
-    color: '#3B82F6',
-    borderColor: '#1E2D4A',
-    title: 'Frontend & Architecture',
-    tags: 'Astro 5, React 19, Next.js 16, Tailwind CSS v4, Three.js',
-  },
-  {
-    color: '#EF4444',
-    borderColor: '#2E1A1A',
-    title: 'Backend & Systems',
-    tags: 'Node.js 24, Bun 1.2, Python 3.14, C#, C++ / Arduino, Hono',
-  },
-  {
-    color: '#A855F7',
-    borderColor: '#2A1A3A',
-    title: 'AI Swarms & MCP Protocols',
-    tags: 'Claude Code, Gemini 4, Grok 4.7, Vercel AI SDK, Model Context Protocol',
-  },
-  {
-    color: '#F59E0B',
-    borderColor: '#2E2A0F',
-    title: 'Database & Edge Storage',
-    tags: 'PostgreSQL, Cloudflare D1, Turso, SQLite FTS5, Drizzle ORM',
-  },
-  {
+    category: 'Fullstack & Cloud Edge',
+    highlight: 'Production Web',
     color: '#10B981',
-    borderColor: '#1A2E1E',
-    title: 'Hardware & Stage Lighting',
-    tags: 'Art-Net 4, DMX512-A, FreeRTOS, ESP32, PySide6, Resolume Wire',
+    skills: ['Next.js 16', 'React 19', 'Astro 5', 'Tailwind CSS v4', 'Cloudflare Workers/D1', 'Supabase'],
+  },
+  {
+    category: 'AI & Multi-Agent Swarms',
+    highlight: 'Autonomous Engineering',
+    color: '#3B82F6',
+    skills: ['Claude Code', 'Gemini 4', 'Grok 4.7', 'MCP Protocols', 'SQLite FTS5', 'Agent Memory'],
+  },
+  {
+    category: 'Languages & Low-Level',
+    highlight: 'Core Runtimes',
+    color: '#A855F7',
+    skills: ['Python 3.14', 'C# (.NET)', 'C++ / Arduino', 'TypeScript', 'Node.js 24', 'Bun 1.2'],
   },
 ];
 
@@ -109,11 +79,11 @@ const projects: Project[] = [
     id: 'zzluxora',
     category: 'hardware',
     letter: 'Z',
-    letterColor: '#A855F7',
+    letterColor: '#FF6B00',
     name: 'ZZLUXORA v10',
-    subtitle: 'Flagship Skripsi Project',
+    subtitle: 'Flagship Skripsi Project • Stage Lighting Console',
     description:
-      'Audio-reactive stage lighting console with real-time FFT DSP, PySide6 graphical interface, and 177 automated test suites. Engineered for live concert environments.',
+      'Professional audio-reactive stage lighting console with real-time FFT DSP, PySide6 GUI, and 177 automated test suites. Built for high-stakes live concert environments.',
     tags: ['Python', 'PySide6 / Qt', 'NumPy', 'Art-Net DMX'],
     repoUrl: 'https://github.com/zzdevxx/zzluxora-v10',
     featured: true,
@@ -124,10 +94,10 @@ const projects: Project[] = [
     letter: 'G',
     letterColor: '#10B981',
     name: 'GIA Deliksari Web',
-    subtitle: 'Production Church Portal',
+    subtitle: 'Live Church Portal & Operations',
     description:
-      'Official public web portal and church operational management system for Gereja Isa Almasih Deliksari Semarang, running on Cloudflare edge infrastructure with D1 database.',
-    tags: ['Next.js 16', 'React 19', 'Cloudflare D1', 'Tailwind'],
+      'Official public web portal and church operational management system for Gereja Isa Almasih Deliksari Semarang, deployed on Cloudflare with D1 database.',
+    tags: ['Next.js 16', 'React 19', 'Cloudflare D1', 'Tailwind v4'],
     liveUrl: 'https://giadeliksari.my.id',
     repoUrl: 'https://github.com/zzdevxx/gia-deliksari-web',
     featured: true,
@@ -138,9 +108,9 @@ const projects: Project[] = [
     letter: 'B',
     letterColor: '#3B82F6',
     name: 'Banklycs Engine',
-    subtitle: 'High-Performance Song Database',
+    subtitle: 'Worship Lyrics Engine & ProPresenter 7',
     description:
-      'Native server and worship lyrics database engine managing 24,520 songs, equipped with on-demand protobuf injection directly into ProPresenter 7 and SQLite FTS5 indexing.',
+      'High-performance native server managing 24,520 songs, equipped with on-demand protobuf injection directly into ProPresenter 7 and SQLite FTS5 index.',
     tags: ['C#', 'SQLite FTS5', 'Protobuf', 'ProPresenter 7'],
     liveUrl: 'https://zzdevxx.github.io/banklycs-download',
     repoUrl: 'https://github.com/zzdevxx/banklycs',
@@ -152,9 +122,9 @@ const projects: Project[] = [
     letter: 'J',
     letterColor: '#F59E0B',
     name: 'Jelajah Rembang',
-    subtitle: 'Civic Tourism Platform',
+    subtitle: 'Civic Tourism Portal • Bilingual ID/EN',
     description:
-      'Comprehensive bilingual (Indonesian / English) exploration and cultural profile platform for Rembang Regency with interactive destination directories and fast edge delivery.',
+      'Bilingual exploration platform for Rembang Regency featuring interactive tourist destination directories, local culinary guides, and fast edge delivery.',
     tags: ['Astro 7', 'Tailwind v4', 'Cloudflare Pages'],
     liveUrl: 'https://jelajah-rembang.zzdree.workers.dev',
     repoUrl: 'https://github.com/zzdevxx/jelajah-rembang',
@@ -168,7 +138,7 @@ const projects: Project[] = [
     name: 'ESP32 Art-Net DMX Node',
     subtitle: 'Hardware Transceiver Firmware',
     description:
-      'High-performance DIY Wireless Art-Net 4 to DMX512-A transceiver node powered by ESP32 Dual-Core (FreeRTOS SMP), captive portal setup, and 16x2 LCD status monitor.',
+      'High-performance DIY Wireless Art-Net 4 to DMX512-A converter node powered by ESP32 Dual-Core (FreeRTOS SMP), captive portal, and 16x2 LCD status monitor.',
     tags: ['C++ / Arduino', 'FreeRTOS', 'ESP32', 'RS-485'],
     repoUrl: 'https://github.com/zzdevxx/esp32-artnet-dmx',
     featured: true,
@@ -181,7 +151,7 @@ const projects: Project[] = [
     name: '9Router & Proxy Farm',
     subtitle: 'Local AI Swarm Gateway',
     description:
-      'Local multi-agent AI gateway with OpenAI-compatible REST API, 11.69B+ token history, automated residential proxy rotation, and support for 4 CLI agent harnesses.',
+      'Local multi-agent AI gateway with OpenAI-compatible REST API, 11.69B+ token history, automated proxy rotation, and integration across 4 CLI agent harnesses.',
     tags: ['TypeScript', 'MCP Protocols', 'SQLite', 'Python'],
     repoUrl: 'https://github.com/zzdevxx/proxy-farm-9router',
     featured: true,
@@ -192,9 +162,9 @@ const projects: Project[] = [
     letter: 'C',
     letterColor: '#6366F1',
     name: 'CBT Online School',
-    subtitle: 'Live Computer-Based Testing',
+    subtitle: 'Live Examination Platform',
     description:
-      'Real-time computer-based testing and examination platform developed for PKBM Eagle School with secure session management and Cloudflare D1 storage.',
+      'Computer-based testing and examination platform developed for PKBM Eagle School with secure session management and Cloudflare D1 storage.',
     tags: ['Next.js 15', 'React 19', 'Cloudflare D1', 'Auth'],
     liveUrl: 'https://cbt-online.zzdree.workers.dev',
     repoUrl: 'https://github.com/zzdevxx/cbt-online',
@@ -205,9 +175,9 @@ const projects: Project[] = [
     letter: 'S',
     letterColor: '#EC4899',
     name: 'ZZ-Spectra 3D',
-    subtitle: 'Audio Visualizer in WebGL',
+    subtitle: 'Audio Spectrum Visualizer',
     description:
-      'Interactive 3D real-time audio spectrum visualizer in the browser utilizing Three.js WebGL shaders and Web Audio API for responsive frequency analysis.',
+      'Real-time 3D audio spectrum visualizer in the browser utilizing Three.js WebGL shaders and Web Audio API for responsive frequency analysis.',
     tags: ['Three.js r185', 'Vite 8', 'WebGL', 'Web Audio'],
     liveUrl: 'https://zzdevxx.github.io/zz-spectra',
     repoUrl: 'https://github.com/zzdevxx/zz-spectra',
@@ -218,9 +188,9 @@ const projects: Project[] = [
     letter: 'M',
     letterColor: '#8B5CF6',
     name: 'Agent Memory Engine',
-    subtitle: 'Cross-Project Episodic Memory',
+    subtitle: 'Episodic Memory for Coding Agents',
     description:
-      'Persistent memory engine for AI coding agents across sessions and machines. Markdown source-of-truth mirrored automatically with SQLite FTS5 search index.',
+      'Persistent memory engine for AI coding agents across sessions and machines. Markdown source-of-truth mirrored with SQLite FTS5 search index.',
     tags: ['Python', 'SQLite FTS5', 'Git Hooks', 'CLI'],
     repoUrl: 'https://github.com/zzdevxx/agent-memory',
   },
@@ -267,255 +237,340 @@ const projects: Project[] = [
 <Base>
   <Navbar />
 
-  <main>
-    <!-- ─── HERO ──────────────────────────────────────────── -->
+  <main class="overflow-x-hidden">
+    <!-- ─── QURIFOLIO HERO SECTION ───────────────────────── -->
     <section
-      class="relative min-h-dvh flex flex-col items-center justify-between
-             px-6 sm:px-12 md:px-20 pt-[140px] pb-16 overflow-hidden"
-      aria-label="Hero"
+      class="relative min-h-[92vh] flex items-center px-6 sm:px-12 md:px-20 pt-[120px] pb-16"
+      aria-label="Introduction"
     >
-      <!-- Subtle focal glow -->
+      <!-- Qurifolio Subtle Ambient Ember Glow -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute top-[72px] left-1/2 -translate-x-1/2
-               w-[800px] h-[600px] rounded-full opacity-25"
-        style="background: radial-gradient(ellipse at center, #3B82F625 0%, #7C3AED15 45%, transparent 70%);"
+        class="pointer-events-none absolute -top-20 right-0 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl"
+        style="background: radial-gradient(circle, #FF6B00 0%, transparent 70%);"
       ></div>
 
-      <!-- Main hero content -->
-      <div class="relative z-10 flex flex-col items-center gap-6 text-center max-w-4xl mx-auto">
-        <!-- Avatar with active online ring -->
-        <div class="relative group">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Left Column: High-Impact Typography & Narrative -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-6">
+          <!-- Availability Pill -->
           <div
-            class="w-28 h-28 rounded-full overflow-hidden border-2 border-[#3B82F6]
-                   shadow-[0_0_24px_rgba(59,130,246,0.3)] transition-transform duration-200 group-hover:scale-105"
+            class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full
+                   bg-[#14141E] border border-[#222232] text-xs font-medium text-[#A6A6BC]"
           >
-            <img
-              src="/avatar.jpg"
-              alt="Andreas Restuawanta Christwara"
-              width="112"
-              height="112"
-              class="w-full h-full object-cover"
-              loading="eager"
-            />
+            <span class="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse"></span>
+            <span>Available for innovative engineering & systems</span>
           </div>
-          <!-- Pulse badge -->
-          <div
-            class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-[#10B981]
-                   border-2 border-[#0A0A0F] shadow-sm"
-            title="Available for collaboration"
-          ></div>
-        </div>
 
-        <!-- Status chip -->
-        <div
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full
-                 bg-[#111118] border border-[#1E1E2E] text-[12px] font-medium text-[#A1A1AA]"
-        >
-          <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
-          <span>Available for collaborations & projects</span>
-        </div>
-
-        <!-- H1 Headline -->
-        <h1
-          class="text-[clamp(44px,7vw,84px)] font-bold leading-[105%]
-                 tracking-[-2.5px] text-white"
-        >
-          Andreas Restuawanta<br class="hidden sm:block" /> Christwara
-        </h1>
-
-        <!-- Tagline -->
-        <p class="text-[clamp(16px,2vw,20px)] leading-[160%] text-[#71717A] max-w-2xl">
-          Builder of stage lighting consoles, fullstack cloud apps, and agentic AI systems.
-          Engineering software and hardware that actually works.
-        </p>
-
-        <!-- CTA row -->
-        <div class="flex flex-wrap items-center justify-center gap-3.5 mt-2">
-          <a
-            href="#projects"
-            class="inline-flex items-center justify-center px-7 py-3.5
-                   bg-white text-[#0A0A0F] text-[15px] font-semibold rounded-lg
-                   hover:bg-[#E4E4E7] active:scale-[0.98] transition-all duration-150
-                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0F]"
+          <!-- Main Display Title (Qurifolio Style) -->
+          <h1
+            class="text-[clamp(42px,6vw,76px)] font-black leading-[1.04] tracking-[-2px] text-white"
           >
-            Explore Projects (12)
-          </a>
-          <a
-            href="#socials"
-            class="inline-flex items-center justify-center px-7 py-3.5
-                   border border-[#3F3F46] text-[#A1A1AA] text-[15px] font-semibold rounded-lg
-                   hover:border-[#71717A] hover:text-white active:scale-[0.98] transition-all duration-150
-                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0F]"
-          >
-            Socials & Connect
-          </a>
-          <a
-            href="https://github.com/zzdevxx"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-5 py-3.5
-                   bg-[#111118] border border-[#1E1E2E] text-[#E4E4E7] text-[15px] font-medium rounded-lg
-                   hover:border-[#3B82F6] hover:text-white active:scale-[0.98] transition-all duration-150
-                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
-          >
-            GitHub @zzdevxx ↗
-          </a>
-        </div>
-      </div>
+            I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-[#FF6B00]">Andreas</span>,<br />
+            Building Stage Lighting & Intelligent Cloud Systems.
+          </h1>
 
-      <!-- Stats strip -->
-      <div
-        class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-12 mt-12 pt-8
-               border-t border-[#1E1E2E]/60 w-full max-w-4xl"
-      >
-        {stats.map((stat) => (
-          <div class="flex flex-col items-center gap-1 text-center">
-            <span class="tabular text-[28px] sm:text-[34px] font-bold tracking-[-1px] text-white leading-none">
-              {stat.value}
-            </span>
-            <span class="text-[12px] sm:text-[13px] text-[#52525B] font-medium">
-              {stat.label}
-            </span>
+          <!-- Identity Paragraph with Real Name & Scope -->
+          <p class="text-[clamp(16px,1.8vw,19px)] leading-relaxed text-[#A6A6BC] max-w-xl">
+            <strong class="text-white font-semibold">Andreas Restuawanta Christwara</strong> (`zzdree`).
+            Computer engineer, fullstack developer, and multimedia specialist based in Semarang, Indonesia.
+            Creating physical stage hardware, reactive lighting consoles, and AI multi-agent swarms.
+          </p>
+
+          <!-- Action Buttons (Qurifolio Ember Orange) -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5
+                     bg-[#FF6B00] text-white text-[15px] font-bold rounded-xl
+                     hover:bg-[#E65A00] active:scale-[0.98] transition-all duration-150
+                     shadow-[0_4px_24px_rgba(255,107,0,0.35)]
+                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C0C10]"
+            >
+              <span>Explore Projects (12)</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="#socials"
+              class="inline-flex items-center justify-center px-6 py-3.5
+                     bg-[#14141E] border border-[#222232] text-[#A6A6BC] text-[15px] font-semibold rounded-xl
+                     hover:border-[#FF6B00]/50 hover:text-white active:scale-[0.98] transition-all duration-150
+                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+            >
+              Socials & Bio
+            </a>
           </div>
-        ))}
+
+          <!-- Quick Metrics Bar -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 mt-4 border-t border-[#222232]/80 w-full">
+            {stats.map((s) => (
+              <div class="flex flex-col">
+                <span class="tabular text-2xl sm:text-3xl font-black text-white tracking-tight">
+                  {s.value}
+                </span>
+                <span class="text-xs text-[#73738A] font-medium mt-0.5">
+                  {s.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right Column: Qurifolio Showcase Portrait Card -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[400px]">
+            <!-- Decorative Backing Box -->
+            <div
+              aria-hidden="true"
+              class="absolute -inset-1.5 rounded-[24px] bg-gradient-to-b from-[#FF6B00]/30 to-transparent blur-sm"
+            ></div>
+
+            <!-- Portrait Card Container -->
+            <div
+              class="relative rounded-[22px] bg-[#14141E] border border-[#222232] overflow-hidden
+                     p-4 flex flex-col gap-4 shadow-2xl"
+            >
+              <!-- Image with Aspect Ratio -->
+              <div class="relative aspect-square w-full rounded-[16px] overflow-hidden bg-[#0C0C10]">
+                <img
+                  src="/avatar.jpg"
+                  alt="Andreas Restuawanta Christwara"
+                  width="400"
+                  height="400"
+                  class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                  loading="eager"
+                />
+                <!-- Gradient Vignette -->
+                <div
+                  aria-hidden="true"
+                  class="absolute inset-0 bg-gradient-to-t from-[#14141E] via-transparent to-transparent opacity-60"
+                ></div>
+
+                <!-- Floating Location Badge -->
+                <div
+                  class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-[#0C0C10]/80 backdrop-blur-md
+                         border border-white/10 text-xs font-semibold text-white flex items-center gap-1.5"
+                >
+                  <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                  <span>Semarang, Indonesia</span>
+                </div>
+              </div>
+
+              <!-- Card Bottom Content -->
+              <div class="flex flex-col gap-2 px-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-white font-bold text-lg">Andreas R. C.</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/30">
+                    @zzdree_
+                  </span>
+                </div>
+                <p class="text-xs text-[#A6A6BC] leading-relaxed">
+                  Computer Engineering • Stage Lighting Console Architect (ZZLUXORA) • Fullstack Web
+                </p>
+
+                <!-- Mini Dock -->
+                <div class="flex items-center gap-2 pt-2 border-t border-[#222232] mt-1">
+                  <a
+                    href="https://www.instagram.com/zzdree_/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 py-1.5 rounded-lg bg-[#181824] hover:bg-[#FF6B00] text-center text-xs font-medium text-[#A6A6BC] hover:text-white transition-colors"
+                  >
+                    Instagram
+                  </a>
+                  <a
+                    href="https://www.threads.net/@zzdree_"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 py-1.5 rounded-lg bg-[#181824] hover:bg-white hover:text-black text-center text-xs font-medium text-[#A6A6BC] transition-colors"
+                  >
+                    Threads
+                  </a>
+                  <a
+                    href="https://github.com/zzdevxx"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 py-1.5 rounded-lg bg-[#181824] hover:bg-[#3B82F6] text-center text-xs font-medium text-[#A6A6BC] hover:text-white transition-colors"
+                  >
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ─── SOCIALS & FORGES SECTION ──────────────────────── -->
+    <!-- ─── VERIFIED REAL SOCIAL BIOS SECTION ──────────────── -->
     <section
       id="socials"
-      class="px-6 sm:px-12 md:px-20 py-20 max-w-7xl mx-auto border-t border-[#1A1A28]"
-      aria-label="Social and code forge profiles"
+      class="px-6 sm:px-12 md:px-20 py-20 max-w-7xl mx-auto border-t border-[#222232]"
+      aria-label="Real Social Identity"
     >
       <div class="flex flex-col gap-2 mb-10 text-center sm:text-left">
-        <p class="text-[12px] font-semibold tracking-[1.5px] uppercase text-[#3B82F6]">
-          Connected Network
-        </p>
-        <h2 class="text-[clamp(28px,3.5vw,42px)] font-bold tracking-[-1.5px] text-white">
-          Socials & Code Repositories.
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF6B00]">
+          <span>Verified Social Profiles</span>
+        </div>
+        <h2 class="text-[clamp(28px,3.5vw,44px)] font-black tracking-[-1.5px] text-white">
+          Real Information & Social Bios.
         </h2>
-        <p class="text-[15px] text-[#71717A] max-w-2xl">
-          Follow my creative journey, multimedia work, and multi-cloud code repositories.
+        <p class="text-sm text-[#A6A6BC] max-w-2xl">
+          Scraped directly from official personal accounts. Real quotes, follower metrics, and active community hubs.
         </p>
       </div>
 
-      <!-- Grid of Instagram, Threads, and Forges -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Instagram Card (5 cols) -->
-        <a
-          href="https://www.instagram.com/zzdree_/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="lg:col-span-6 p-6 sm:p-7 rounded-[14px] bg-[#0F0F17] border border-[#1E1E2E]
-                 hover:border-[#E1306C]/60 transition-all duration-200 flex flex-col justify-between group"
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 1. Real Instagram Card -->
+        <div
+          class="lg:col-span-6 p-7 rounded-[20px] bg-[#14141E] border border-[#222232]
+                 hover:border-[#E1306C]/60 transition-all duration-200 flex flex-col justify-between"
         >
           <div class="flex flex-col gap-4">
+            <!-- Header -->
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <div
-                  class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-base"
+                  class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-white text-base shadow-sm"
                   style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);"
                 >
                   IG
                 </div>
                 <div>
-                  <h3 class="text-white font-semibold text-base group-hover:text-[#E1306C] transition-colors">
-                    Instagram
-                  </h3>
-                  <p class="text-xs text-[#71717A]">@zzdree_</p>
+                  <h3 class="text-white font-bold text-base">Instagram</h3>
+                  <a
+                    href="https://www.instagram.com/zzdree_/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs text-[#FF6B00] hover:underline"
+                  >
+                    @zzdree_ ↗
+                  </a>
                 </div>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded-full bg-[#E1306C]/10 text-[#E1306C] border border-[#E1306C]/20 font-semibold tabular">
-                4,160+ Followers
+              <span class="text-xs px-3 py-1 rounded-full bg-[#E1306C]/15 text-[#E1306C] border border-[#E1306C]/30 font-bold tabular">
+                4,163 Followers
               </span>
             </div>
 
-            <p class="text-sm text-[#A1A1AA] leading-relaxed italic border-l-2 border-[#E1306C]/40 pl-3">
-              "JESUS IS KING OF KINGS!" Proverbs 21:21 • Part of @rembang.raceway
-            </p>
+            <!-- Role Badge -->
+            <div class="inline-flex items-center gap-1.5 self-start text-xs font-semibold px-2.5 py-1 rounded bg-[#1A1A28] text-white">
+              <span>Category:</span> <span class="text-[#E1306C]">Digital Creator</span>
+            </div>
+
+            <!-- Real Bio Quote -->
+            <div class="p-4 rounded-xl bg-[#0C0C10] border border-[#222232]">
+              <p class="text-xs uppercase tracking-wider text-[#73738A] font-semibold mb-1">
+                Official Account Bio:
+              </p>
+              <blockquote class="text-[14px] text-white leading-relaxed font-medium italic">
+                "JESUS IS KING OF KINGS!" Proverbs 21:21 • Part of @rembang.raceway
+              </blockquote>
+            </div>
           </div>
 
-          <div class="flex items-center justify-between pt-5 mt-4 border-t border-[#1E1E2E] text-xs text-[#52525B]">
-            <span>Digital Creator & Multimedia</span>
-            <span class="text-white font-medium group-hover:translate-x-1 transition-transform">
-              Visit Profile ↗
-            </span>
-          </div>
-        </a>
+          <!-- Bottom Direct Link -->
+          <a
+            href="https://www.instagram.com/zzdree_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between pt-4 mt-6 border-t border-[#222232] text-xs font-semibold text-white hover:text-[#E1306C] transition-colors"
+          >
+            <span>Open instagram.com/zzdree_</span>
+            <span>View Feed & Reels ↗</span>
+          </a>
+        </div>
 
-        <!-- Threads Card (5 cols) -->
-        <a
-          href="https://www.threads.net/@zzdree_"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="lg:col-span-6 p-6 sm:p-7 rounded-[14px] bg-[#0F0F17] border border-[#1E1E2E]
-                 hover:border-white/40 transition-all duration-200 flex flex-col justify-between group"
+        <!-- 2. Real Threads Card -->
+        <div
+          class="lg:col-span-6 p-7 rounded-[20px] bg-[#14141E] border border-[#222232]
+                 hover:border-white/50 transition-all duration-200 flex flex-col justify-between"
         >
           <div class="flex flex-col gap-4">
+            <!-- Header -->
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center font-black text-lg">
+                <div class="w-11 h-11 rounded-xl bg-white text-black flex items-center justify-center font-black text-xl shadow-sm">
                   @
                 </div>
                 <div>
-                  <h3 class="text-white font-semibold text-base group-hover:text-white transition-colors">
-                    Threads
-                  </h3>
-                  <p class="text-xs text-[#71717A]">@zzdree_</p>
+                  <h3 class="text-white font-bold text-base">Threads</h3>
+                  <a
+                    href="https://www.threads.net/@zzdree_"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs text-[#FF6B00] hover:underline"
+                  >
+                    @zzdree_ ↗
+                  </a>
                 </div>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-white border border-white/20 font-semibold">
+              <span class="text-xs px-3 py-1 rounded-full bg-white/10 text-white border border-white/20 font-bold">
                 Daily Discussions
               </span>
             </div>
 
-            <p class="text-sm text-[#A1A1AA] leading-relaxed line-clamp-2">
-              Computer, Electric, Informatic, Technic, System, Sound, Light, Visual Engineer • App & Game Developer • Multimedia Specialist
-            </p>
+            <!-- Role Badge -->
+            <div class="inline-flex items-center gap-1.5 self-start text-xs font-semibold px-2.5 py-1 rounded bg-[#1A1A28] text-white">
+              <span>Domain:</span> <span class="text-[#3B82F6]">Engineering & Multimedia</span>
+            </div>
+
+            <!-- Real Bio Quote -->
+            <div class="p-4 rounded-xl bg-[#0C0C10] border border-[#222232]">
+              <p class="text-xs uppercase tracking-wider text-[#73738A] font-semibold mb-1">
+                Official Account Bio:
+              </p>
+              <blockquote class="text-[13px] text-white leading-relaxed font-normal">
+                Computer, Electric, Informatic, Technic, System, Sound, Light, Visual Engineer • App & Game Developer (Fullstack) • Photo & Video Specialist (Multimedia).
+              </blockquote>
+            </div>
           </div>
 
-          <div class="flex items-center justify-between pt-5 mt-4 border-t border-[#1E1E2E] text-xs text-[#52525B]">
-            <span>Tech Insights & Systems</span>
-            <span class="text-white font-medium group-hover:translate-x-1 transition-transform">
-              Open Threads ↗
-            </span>
-          </div>
-        </a>
+          <!-- Bottom Direct Link -->
+          <a
+            href="https://www.threads.net/@zzdree_"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between pt-4 mt-6 border-t border-[#222232] text-xs font-semibold text-white hover:text-[#3B82F6] transition-colors"
+          >
+            <span>Open threads.net/@zzdree_</span>
+            <span>Join Discussions ↗</span>
+          </a>
+        </div>
 
-        <!-- Triple Forge Bars (12 cols) -->
-        <div class="lg:col-span-12 p-6 sm:p-7 rounded-[14px] bg-[#0D0D14] border border-[#1A1A28]">
+        <!-- 3. Triple Cloud Git Bar -->
+        <div class="lg:col-span-12 p-7 rounded-[20px] bg-[#14141E] border border-[#222232]">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
             <div>
-              <h3 class="text-white font-semibold text-base">Triple Cloud Git Sync</h3>
-              <p class="text-xs text-[#71717A]">
-                All projects maintained across 3 sovereign git remote mirrors with verified identity @zzdevxx
+              <h3 class="text-white font-bold text-base">Triple Cloud Git Infrastructure</h3>
+              <p class="text-xs text-[#A6A6BC]">
+                Codebase synchronization across 3 sovereign git remotes with verified identity @zzdevxx
               </p>
             </div>
-            <span class="text-[11px] px-2.5 py-1 rounded-md bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 font-medium self-start sm:self-auto">
-              3-Layer Active
+            <span class="text-[11px] px-3 py-1 rounded-md bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30 font-bold">
+              3-Layer Active Sync
             </span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {forges.map((f) => (
               <a
                 href={f.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="p-4 rounded-[10px] bg-[#111118] border border-[#1E1E2E]
-                       hover:border-[#3B82F6] hover:bg-[#151520] transition-all duration-150 flex flex-col gap-2 group"
+                class="p-5 rounded-xl bg-[#0C0C10] border border-[#222232]
+                       hover:border-[#FF6B00] transition-all duration-150 flex flex-col gap-2 group"
               >
                 <div class="flex items-center justify-between">
-                  <span class="font-semibold text-sm text-white group-hover:text-[#3B82F6] transition-colors">
+                  <span class="font-bold text-base text-white group-hover:text-[#FF6B00] transition-colors">
                     {f.name}
                   </span>
-                  <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-[#1A1A28] text-[#A1A1AA]">
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#181824] text-[#A6A6BC]">
                     {f.badge}
                   </span>
                 </div>
-                <span class="text-xs text-[#71717A]">{f.handle}</span>
-                <span class="text-[11px] text-[#52525B] mt-1">{f.role}</span>
+                <span class="text-xs text-[#FF6B00] font-mono">{f.handle}</span>
+                <span class="text-xs text-[#73738A]">{f.role}</span>
               </a>
             ))}
           </div>
@@ -523,52 +578,52 @@ const projects: Project[] = [
       </div>
     </section>
 
-    <!-- ─── ABOUT & STACK ─────────────────────────────────── -->
+    <!-- ─── ABOUT & EXPERTISE ─────────────────────────────── -->
     <section
       id="about"
-      class="px-6 sm:px-12 md:px-20 py-20 max-w-7xl mx-auto border-t border-[#1A1A28]"
-      aria-label="About"
+      class="px-6 sm:px-12 md:px-20 py-20 max-w-7xl mx-auto border-t border-[#222232]"
+      aria-label="About and Expertise"
     >
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <!-- Left: narrative -->
         <div class="lg:col-span-6 flex flex-col gap-6">
-          <p class="text-[12px] font-semibold tracking-[1.5px] uppercase text-[#3B82F6]">
-            Background & Focus
+          <p class="text-xs font-bold tracking-wider uppercase text-[#FF6B00]">
+            Engineering Philosophy
           </p>
-          <h2 class="text-[clamp(32px,4vw,48px)] font-bold leading-[110%] tracking-[-1.5px] text-white">
-            From embedded hardware to AI-powered clouds.
+          <h2 class="text-[clamp(30px,4vw,46px)] font-black leading-[1.1] tracking-[-1.5px] text-white">
+            Uniting Embedded Firmware, Stage Production, and Cloud AI.
           </h2>
-          <div class="flex flex-col gap-4 text-[16px] leading-[170%] text-[#71717A]">
+          <div class="flex flex-col gap-4 text-base leading-relaxed text-[#A6A6BC]">
             <p>
-              I am a computer engineer and fullstack developer based in Semarang, Indonesia.
-              My work spans across the physical and digital: from real-time stage lighting consoles (PySide6, audio FFT DSP, DMX512) to production church management systems (GIA Deliksari) and local AI agent orchestration swarms.
+              I specialize in end-to-end systems that bridge hardware protocols and cloud software.
+              My flagship skripsi project at Universitas Negeri Semarang (UNNES) developed <strong class="text-white">ZZLUXORA v10</strong>: a stage lighting console capable of real-time audio FFT DSP and Art-Net DMX transmission with zero perceptible latency.
             </p>
             <p>
-              Under my skripsi at Universitas Negeri Semarang (UNNES), I engineered <strong class="text-white">ZZLUXORA v10</strong> and the <strong class="text-white">ESP32 Art-Net DMX transceiver</strong>, bridging low-level network protocols with fluid audio-reactive lighting effects.
-            </p>
-            <p>
-              Today, I build production web applications deployed to Cloudflare Workers and manage an ecosystem of 4 AI coding harnesses running 176+ autonomous skills.
+              In production, I operate live church portals like <strong class="text-white">GIA Deliksari</strong> on Cloudflare Workers + D1, and deploy multi-agent swarms using 176+ specialized skills across 4 CLI agent harnesses.
             </p>
           </div>
         </div>
 
-        <!-- Right: stack cards -->
-        <div class="lg:col-span-6 flex flex-col gap-3">
-          <p class="text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-1">
-            Core Technology Stack
-          </p>
-          {stackCards.map((card) => (
+        <!-- Right: 4 Skill Categorized Cards -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {stackCategories.map((cat) => (
             <div
-              class="flex items-center gap-4 px-5 py-4 rounded-[10px] bg-[#0F0F17]"
-              style={`border: 1px solid ${card.borderColor};`}
+              class="p-5 rounded-2xl bg-[#14141E] border border-[#222232] flex flex-col justify-between"
             >
-              <div
-                class="w-2.5 h-2.5 rounded-full shrink-0"
-                style={`background: ${card.color};`}
-              ></div>
-              <div class="flex flex-col gap-0.5">
-                <span class="text-[14px] font-semibold text-[#E4E4E7]">{card.title}</span>
-                <span class="text-[12px] text-[#52525B]">{card.tags}</span>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF6B00]">
+                  {cat.highlight}
+                </span>
+                <h3 class="text-white font-bold text-sm mt-1 mb-3">
+                  {cat.category}
+                </h3>
+                <div class="flex flex-wrap gap-1.5">
+                  {cat.skills.map((s) => (
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-[#0C0C10] text-[#A6A6BC] border border-[#222232]">
+                      {s}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
@@ -576,54 +631,54 @@ const projects: Project[] = [
       </div>
     </section>
 
-    <!-- ─── COMPREHENSIVE PROJECTS SHOWCASE ───────────────── -->
+    <!-- ─── COMPREHENSIVE 12+ PROJECTS (QURIFOLIO BENTO) ──── -->
     <section
       id="projects"
-      class="px-6 sm:px-12 md:px-20 py-24 max-w-7xl mx-auto border-t border-[#1A1A28]"
-      aria-label="All projects showcase"
+      class="px-6 sm:px-12 md:px-20 py-24 max-w-7xl mx-auto border-t border-[#222232]"
+      aria-label="Projects Showcase"
     >
-      <!-- Section Header -->
+      <!-- Section Header with Category Filters -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="flex flex-col gap-2.5">
-          <p class="text-[12px] font-semibold tracking-[1.5px] uppercase text-[#3B82F6]">
+        <div class="flex flex-col gap-2">
+          <p class="text-xs font-bold tracking-wider uppercase text-[#FF6B00]">
             Complete Portfolio
           </p>
-          <h2 class="text-[clamp(32px,4vw,48px)] font-bold tracking-[-2px] text-white">
-            All 12+ Projects.
+          <h2 class="text-[clamp(32px,4vw,50px)] font-black tracking-[-2px] text-white">
+            Selected Works & Products.
           </h2>
-          <p class="text-sm text-[#71717A] max-w-xl">
-            Live web applications, stage lighting hardware, church media tooling, and local AI agent infrastructure.
+          <p class="text-sm text-[#A6A6BC] max-w-xl">
+            12+ real projects from workspace D:\ANDREAS. Includes production deployments, skripsi hardware, and AI agent engines.
           </p>
         </div>
 
-        <!-- Category filter buttons -->
+        <!-- Interactive Category Filter Tabs -->
         <div class="flex flex-wrap gap-2" id="filter-container">
           <button
-            class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 bg-[#3B82F6] text-white"
+            class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 bg-[#FF6B00] text-white shadow-md"
             data-filter="all"
           >
             All (12)
           </button>
           <button
-            class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 bg-[#111118] text-[#A1A1AA] hover:text-white border border-[#1E1E2E]"
+            class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 bg-[#14141E] text-[#A6A6BC] hover:text-white border border-[#222232]"
             data-filter="web"
           >
             Live Web (5)
           </button>
           <button
-            class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 bg-[#111118] text-[#A1A1AA] hover:text-white border border-[#1E1E2E]"
+            class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 bg-[#14141E] text-[#A6A6BC] hover:text-white border border-[#222232]"
             data-filter="hardware"
           >
             Hardware & DSP (3)
           </button>
           <button
-            class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 bg-[#111118] text-[#A1A1AA] hover:text-white border border-[#1E1E2E]"
+            class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 bg-[#14141E] text-[#A6A6BC] hover:text-white border border-[#222232]"
             data-filter="ai"
           >
-            AI & Swarms (2)
+            AI Swarms (2)
           </button>
           <button
-            class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 bg-[#111118] text-[#A1A1AA] hover:text-white border border-[#1E1E2E]"
+            class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 bg-[#14141E] text-[#A6A6BC] hover:text-white border border-[#222232]"
             data-filter="media"
           >
             Media Tools (2)
@@ -632,81 +687,84 @@ const projects: Project[] = [
       </div>
 
       <!-- Projects Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="projects-grid">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
         {projects.map((project) => (
           <article
-            class="project-card flex flex-col justify-between p-6 sm:p-7 rounded-[14px] bg-[#0F0F17]
-                   border border-[#1E1E2E] min-h-[340px] hover:border-[#3B82F6]/50 transition-all duration-200 group"
+            class="project-card flex flex-col justify-between p-7 rounded-[20px] bg-[#14141E]
+                   border border-[#222232] min-h-[360px] hover:border-[#FF6B00] transition-all duration-200 group"
             data-category={project.category}
           >
             <!-- Top Content -->
             <div class="flex flex-col gap-4">
-              <!-- Header with Letter icon and Status -->
+              <!-- Header with Letter badge & Live Indicator -->
               <div class="flex items-center justify-between">
                 <div
-                  class="w-11 h-11 rounded-[10px] bg-[#1A1E2E] flex items-center justify-center text-[20px] font-bold"
+                  class="w-12 h-12 rounded-xl bg-[#0C0C10] border border-[#222232] flex items-center justify-center text-xl font-black"
                   style={`color: ${project.letterColor};`}
                   aria-hidden="true"
                 >
                   {project.letter}
                 </div>
+
                 {project.liveUrl && (
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/25">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
-                    Live App
+                    Live Production
                   </span>
                 )}
                 {!project.liveUrl && (
-                  <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-[#1A1A28] text-[#71717A]">
-                    Source Repo
+                  <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-[#181824] text-[#73738A]">
+                    Source Code
                   </span>
                 )}
               </div>
 
-              <!-- Title & Subtitle -->
-              <div class="flex flex-col gap-1">
-                <h3 class="text-[19px] font-semibold tracking-[-0.5px] text-white group-hover:text-[#3B82F6] transition-colors">
+              <!-- Title & Description -->
+              <div class="flex flex-col gap-1.5">
+                <h3 class="text-xl font-bold tracking-tight text-white group-hover:text-[#FF6B00] transition-colors">
                   {project.name}
                 </h3>
-                <span class="text-[12px] font-medium text-[#3B82F6]">
+                <span class="text-xs font-semibold text-[#FF6B00]">
                   {project.subtitle}
                 </span>
-                <p class="text-[13px] leading-[160%] text-[#71717A] mt-1.5 line-clamp-3">
+                <p class="text-xs sm:text-[13px] leading-relaxed text-[#A6A6BC] mt-2 line-clamp-3">
                   {project.description}
                 </p>
               </div>
             </div>
 
-            <!-- Bottom: Tags & Action Links -->
-            <div class="flex flex-col gap-4 mt-6 pt-4 border-t border-[#1E1E2E]/80">
+            <!-- Bottom: Tech Pills & Actions -->
+            <div class="flex flex-col gap-4 mt-6 pt-4 border-t border-[#222232]">
               <!-- Tags -->
               <div class="flex flex-wrap gap-1.5">
-                {project.tags.map((tag) => (
-                  <span class="px-2 py-0.5 rounded-[5px] bg-[#1A1A2E] text-[11px] font-medium text-[#A1A1AA]">
-                    {tag}
+                {project.tags.map((t) => (
+                  <span class="px-2.5 py-1 rounded-md bg-[#0C0C10] text-[11px] font-medium text-[#A6A6BC] border border-[#222232]">
+                    {t}
                   </span>
                 ))}
               </div>
 
               <!-- Action Links -->
-              <div class="flex items-center gap-3 pt-1">
-                {project.liveUrl && (
+              <div class="flex items-center justify-between pt-1">
+                {project.liveUrl ? (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-[13px] font-semibold text-white hover:text-[#3B82F6] transition-colors"
+                    class="inline-flex items-center gap-1 text-xs font-bold text-white hover:text-[#FF6B00] transition-colors"
                   >
                     Open Live App ↗
                   </a>
+                ) : (
+                  <span class="text-xs text-[#525266]">Hardware / Local App</span>
                 )}
                 <a
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-[13px] font-medium text-[#71717A] hover:text-[#E4E4E7] transition-colors"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-[#73738A] hover:text-white transition-colors"
                 >
-                  GitHub Repo ↗
+                  Repository ↗
                 </a>
               </div>
             </div>
@@ -715,79 +773,61 @@ const projects: Project[] = [
       </div>
     </section>
 
-    <!-- ─── CONTACT SECTION ───────────────────────────────── -->
+    <!-- ─── QURIFOLIO FOOTER & CONTACT ────────────────────── -->
     <section
       id="contact"
-      class="px-6 sm:px-12 md:px-20 py-24 bg-[#0D0D14] border-t border-[#1A1A28]"
-      aria-label="Contact"
+      class="px-6 sm:px-12 md:px-20 py-24 bg-[#0C0C10] border-t border-[#222232]"
+      aria-label="Contact and Inquiry"
     >
-      <div class="max-w-3xl mx-auto flex flex-col items-center text-center gap-6">
-        <p class="text-[12px] font-semibold tracking-[1.5px] uppercase text-[#3B82F6]">
-          Let's Connect
-        </p>
-        <h2 class="text-[clamp(32px,5vw,52px)] font-bold tracking-[-2px] text-white">
-          Let's build something remarkable.
+      <div class="max-w-4xl mx-auto rounded-[28px] p-8 sm:p-14 bg-[#14141E] border border-[#222232] flex flex-col items-center text-center gap-6 shadow-2xl relative overflow-hidden">
+        <!-- Glow backing -->
+        <div
+          aria-hidden="true"
+          class="absolute -bottom-16 left-1/2 -translate-x-1/2 w-[500px] h-[300px] rounded-full opacity-20 blur-3xl pointer-events-none"
+          style="background: radial-gradient(circle, #FF6B00 0%, transparent 70%);"
+        ></div>
+
+        <span class="text-xs font-bold uppercase tracking-widest text-[#FF6B00]">
+          Get in Touch
+        </span>
+        <h2 class="text-[clamp(32px,5vw,56px)] font-black tracking-[-2px] text-white leading-tight">
+          Let's build something remarkable together.
         </h2>
-        <p class="text-[16px] sm:text-[18px] text-[#71717A] max-w-xl">
-          Available for technical consulting, live production systems, fullstack cloud deployments, and AI agent engineering.
+        <p class="text-base text-[#A6A6BC] max-w-xl">
+          Whether you need a bespoke stage lighting controller, a high-performance web platform on Cloudflare, or an autonomous AI agent workflow: I'm open for collaborations.
         </p>
 
-        <!-- Direct Email Button -->
+        <!-- Main Email CTA -->
         <a
           href="mailto:hello@zzdree.my.id"
-          class="inline-flex items-center justify-center px-8 py-4
-                 bg-[#3B82F6] text-white text-[15px] font-semibold rounded-lg
-                 hover:bg-[#2563EB] active:scale-[0.98] transition-all duration-150
-                 shadow-[0_0_24px_rgba(59,130,246,0.3)]
-                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D14]"
+          class="inline-flex items-center justify-center px-9 py-4
+                 bg-[#FF6B00] text-white text-base font-bold rounded-xl
+                 hover:bg-[#E65A00] active:scale-[0.98] transition-all duration-150
+                 shadow-[0_8px_30px_rgba(255,107,0,0.4)]
+                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#14141E]"
         >
-          Send an Email: hello@zzdree.my.id
+          Send Email: hello@zzdree.my.id
         </a>
 
-        <!-- Social Icons Row -->
-        <div class="flex flex-wrap items-center justify-center gap-6 mt-6">
-          <a
-            href="https://www.instagram.com/zzdree_/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-medium text-[#71717A] hover:text-[#E1306C] transition-colors"
-          >
+        <!-- Social Links Footer Row -->
+        <div class="flex flex-wrap items-center justify-center gap-6 pt-6 mt-4 border-t border-[#222232] w-full text-xs font-semibold text-[#A6A6BC]">
+          <a href="https://www.instagram.com/zzdree_/" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF6B00] transition-colors">
             Instagram @zzdree_
           </a>
           <span class="text-[#3F3F46]">•</span>
-          <a
-            href="https://www.threads.net/@zzdree_"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-medium text-[#71717A] hover:text-white transition-colors"
-          >
+          <a href="https://www.threads.net/@zzdree_" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
             Threads @zzdree_
           </a>
           <span class="text-[#3F3F46]">•</span>
-          <a
-            href="https://github.com/zzdevxx"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-medium text-[#71717A] hover:text-white transition-colors"
-          >
-            GitHub
+          <a href="https://github.com/zzdevxx" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+            GitHub @zzdevxx
           </a>
           <span class="text-[#3F3F46]">•</span>
-          <a
-            href="https://gitlab.com/zzdevxx"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-medium text-[#71717A] hover:text-[#FC6D26] transition-colors"
-          >
+          <a href="https://gitlab.com/zzdevxx" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
             GitLab
           </a>
           <span class="text-[#3F3F46]">•</span>
-          <a
-            href="https://codeberg.org/zzdevxx"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-medium text-[#71717A] hover:text-[#2185D0] transition-colors"
-          >
+          <a href="https://codeberg.org/zzdevxx" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
             Codeberg
           </a>
         </div>
@@ -795,37 +835,36 @@ const projects: Project[] = [
     </section>
   </main>
 
-  <!-- ─── FOOTER ────────────────────────────────────────── -->
+  <!-- ─── SUB-FOOTER ────────────────────────────────────── -->
   <footer
     class="flex flex-col sm:flex-row items-center justify-between px-6 sm:px-12 md:px-20 h-24
-           border-t border-[#1A1A28] gap-4"
+           border-t border-[#222232] gap-4 bg-[#08080C] text-xs text-[#73738A]"
   >
-    <div class="flex flex-col sm:flex-row items-center gap-3 text-[13px] text-[#52525B]">
+    <div class="flex items-center gap-2">
       <span>© 2026 Andreas Restuawanta Christwara (zzdree)</span>
-      <span class="hidden sm:inline">•</span>
+      <span>•</span>
       <span>Semarang, Indonesia</span>
     </div>
-    <div class="flex items-center gap-4 text-[13px] text-[#52525B]">
-      <a href="/llms.txt" class="hover:text-[#A1A1AA] transition-colors">/llms.txt</a>
+    <div class="flex items-center gap-4">
+      <a href="/llms.txt" class="hover:text-[#A6A6BC] transition-colors">/llms.txt (AI Discovery)</a>
       <span>•</span>
-      <span>Astro 5 + Cloudflare Pages</span>
+      <span>Qurifolio Redesign • Astro 5 + Cloudflare</span>
     </div>
   </footer>
 
-  <!-- Native Client-Side Filter Script -->
+  <!-- Interactive Client-Side Category Filter -->
   <script is:inline>
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
 
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        // Toggle active button
         filterButtons.forEach((b) => {
-          b.classList.remove('active', 'bg-[#3B82F6]', 'text-white');
-          b.classList.add('bg-[#111118]', 'text-[#A1A1AA]', 'border', 'border-[#1E1E2E]');
+          b.classList.remove('active', 'bg-[#FF6B00]', 'text-white', 'shadow-md');
+          b.classList.add('bg-[#14141E]', 'text-[#A6A6BC]', 'border', 'border-[#222232]');
         });
-        btn.classList.add('active', 'bg-[#3B82F6]', 'text-white');
-        btn.classList.remove('bg-[#111118]', 'text-[#A1A1AA]', 'border', 'border-[#1E1E2E]');
+        btn.classList.add('active', 'bg-[#FF6B00]', 'text-white', 'shadow-md');
+        btn.classList.remove('bg-[#14141E]', 'text-[#A6A6BC]', 'border', 'border-[#222232]');
 
         const filter = btn.getAttribute('data-filter');
 
