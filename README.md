@@ -1,6 +1,6 @@
 # zzdree.my.id
 
-Personal landing page for Andreas Tri Hariyanto — builder of digital tools,
+Personal landing page for Andreas Restuawanta Christwara — builder of digital tools,
 agentic systems, and things that actually work.
 
 **Live:** [zzdree.my.id](https://zzdree.my.id)
