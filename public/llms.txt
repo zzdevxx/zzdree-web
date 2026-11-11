@@ -14,9 +14,12 @@ OpenCode, free-pi) with 176+ specialized vibes-plug skills.
 
 ## Projects
 
-- **Banklycs** — Worship lyrics engine, 24k+ songs, ProPresenter 7, SQLite FTS5
-- **9Router** — Local AI gateway, OpenAI-compatible REST, 11B+ token history
-- **zzdree.my.id** — This site. Astro 5 + Cloudflare Pages
+- **ZZLUXORA v10** — Audio-reactive stage lighting console with real-time FFT DSP, PySide6 UI, and 177 automated test suites
+- **GIA Deliksari Web** — Official portal and information system for GIA Deliksari Semarang, live on giadeliksari.my.id (Next.js 16, Cloudflare D1)
+- **Banklycs** — Worship lyrics engine, 24,520 songs, ProPresenter 7 on-demand protobuf injection, SQLite FTS5
+- **Jelajah Rembang** — Bilingual civic & tourism web platform for Rembang Regency (Astro, Tailwind, Cloudflare)
+- **ESP32 Art-Net DMX** — Microcontroller hardware firmware bridging Art-Net UDP protocol to RS485 DMX512
+- **9Router & Agent Swarm** — Local AI gateway with OpenAI-compatible REST API, 11B+ token history, 4 CLI harnesses
 
 ## Stack
 
