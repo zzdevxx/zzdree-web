@@ -1,0 +1,335 @@
+---
+import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
+
+const stats = [
+  { value: '12+',  label: 'Projects shipped' },
+  { value: '176+', label: 'AI skills mastered' },
+  { value: '4',    label: 'Agent harnesses active' },
+];
+
+const stackCards = [
+  {
+    color: '#3B82F6',
+    borderColor: '#1E2D4A',
+    title: 'Frontend',
+    tags: 'Astro 5, React 19, Next.js 15, Tailwind v4',
+  },
+  {
+    color: '#EF4444',
+    borderColor: '#2E1A1A',
+    title: 'Backend & Runtime',
+    tags: 'Node.js 24, Bun 1.2, Hono, Cloudflare Workers',
+  },
+  {
+    color: '#A855F7',
+    borderColor: '#2A1A3A',
+    title: 'AI & Agents',
+    tags: 'Claude, Gemini 4, Grok 4.7, Vercel AI SDK',
+  },
+  {
+    color: '#F59E0B',
+    borderColor: '#2E2A0F',
+    title: 'Database & Storage',
+    tags: 'PostgreSQL, Drizzle ORM, D1, Turso, SQLite',
+  },
+  {
+    color: '#10B981',
+    borderColor: '#1A2E1E',
+    title: 'DevOps & Edge',
+    tags: 'Cloudflare Pages, Wrangler, GitHub Actions, Git',
+  },
+];
+
+const projects = [
+  {
+    letter: 'B',
+    letterColor: '#3B82F6',
+    name: 'Banklycs',
+    description:
+      'Worship lyrics engine with 24k songs, ProPresenter 7 integration, and SQLite FTS5 full-text search.',
+    tags: ['C#', 'SQLite FTS5', 'ProPresenter 7'],
+  },
+  {
+    letter: '9',
+    letterColor: '#10B981',
+    name: '9Router',
+    description:
+      'Local AI gateway with OpenAI-compatible REST API, 11B+ token history, and multi-agent CLI ecosystem support.',
+    tags: ['Next.js', 'MCP', 'SQLite'],
+  },
+  {
+    letter: 'Z',
+    letterColor: '#A855F7',
+    name: 'zzdree.my.id',
+    description:
+      'Personal landing page and digital home. Built on Astro 5, deployed to Cloudflare Pages with custom domain.',
+    tags: ['Astro 5', 'Tailwind v4', 'Cloudflare'],
+  },
+];
+
+const socialLinks = [
+  { label: 'GitHub',   href: 'https://github.com/zzdevxx' },
+  { label: 'GitLab',   href: 'https://gitlab.com/zzdevxx' },
+  { label: 'Codeberg', href: 'https://codeberg.org/zzdevxx' },
+];
+---
+
+<Base>
+  <Navbar />
+
+  <main>
+    <!-- ─── HERO ──────────────────────────────────────────── -->
+    <section
+      class="relative min-h-dvh flex flex-col items-center justify-between
+             px-20 pt-[152px] pb-20 overflow-hidden"
+      aria-label="Hero"
+    >
+      <!-- Radial glow — purpose-gated: single focal accent, not neon slop -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-[72px] left-1/2 -translate-x-1/2
+               w-[800px] h-[600px] rounded-full opacity-30"
+        style="background: radial-gradient(ellipse at center, #3B82F620 0%, #7C3AED10 50%, transparent 100%);"
+      ></div>
+
+      <!-- Main hero content -->
+      <div class="relative z-10 flex flex-col items-center gap-7 text-center max-w-4xl mx-auto">
+        <!-- Eyebrow — not redundant with H1 -->
+        <p class="text-[13px] font-medium tracking-[1.2px] uppercase text-[#71717A]">
+          Available for collaboration
+        </p>
+
+        <!-- H1 -->
+        <h1
+          class="text-[clamp(64px,8vw,96px)] font-bold leading-[100%]
+                 tracking-[-3px] text-white"
+        >
+          Andreas Tri<br />Hariyanto
+        </h1>
+
+        <!-- Tagline -->
+        <p class="text-[clamp(17px,2vw,22px)] leading-[150%] text-[#71717A] max-w-2xl">
+          Builder of digital tools, agentic systems,<br class="hidden sm:block" />
+          and things that actually work.
+        </p>
+
+        <!-- CTA row -->
+        <div class="flex items-center gap-4 mt-2">
+          <a
+            href="#projects"
+            class="inline-flex items-center justify-center px-7 py-[14px]
+                   bg-white text-[#0A0A0F] text-[15px] font-semibold rounded-lg
+                   hover:bg-[#E4E4E7] active:scale-[0.98] transition-all duration-150
+                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0F]"
+          >
+            View my work
+          </a>
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center px-7 py-[13px]
+                   border border-[#3F3F46] text-[#A1A1AA] text-[15px] font-semibold rounded-lg
+                   hover:border-[#71717A] hover:text-white active:scale-[0.98] transition-all duration-150
+                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0F]"
+          >
+            Get in touch
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="relative z-10 flex items-center gap-12">
+        {stats.map((stat, i) => (
+          <>
+            {i > 0 && (
+              <div aria-hidden="true" class="w-px h-10 bg-[#27272A]"></div>
+            )}
+            <div class="flex flex-col items-center gap-1">
+              <span class="tabular text-[32px] font-bold tracking-[-1px] text-white leading-none">
+                {stat.value}
+              </span>
+              <span class="text-[13px] text-[#52525B]">{stat.label}</span>
+            </div>
+          </>
+        ))}
+      </div>
+    </section>
+
+    <!-- ─── ABOUT ─────────────────────────────────────────── -->
+    <section
+      id="about"
+      class="px-40 py-[100px] flex items-center gap-20"
+      aria-label="About"
+    >
+      <!-- Left: text -->
+      <div class="flex-1 flex flex-col gap-6">
+        <p class="text-[12px] font-semibold tracking-[1.5px] uppercase text-[#3B82F6]">
+          About
+        </p>
+        <h2 class="text-[clamp(36px,4vw,52px)] font-bold leading-[105%] tracking-[-2px] text-white">
+          Building systems<br />that scale.
+        </h2>
+        <div class="flex flex-col gap-5 text-[17px] leading-[170%] text-[#71717A] max-w-[480px]">
+          <p>
+            I'm a developer and systems thinker based in Indonesia, focused on
+            building agentic workflows, fullstack web products, and AI-powered
+            tools. I work across the full stack: from database schema to UI
+            polish, from MCP servers to Cloudflare edge deployments.
+          </p>
+          <p>
+            Currently running 4 active AI agent harnesses with 176+ specialized
+            skills, and building projects that live at the intersection of
+            practical software and emerging AI infrastructure.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: stack cards -->
+      <div class="flex-1 flex flex-col gap-3 max-w-[520px]">
+        {stackCards.map((card) => (
+          <div
+            class="flex items-center gap-4 px-5 py-4 rounded-[10px] bg-[#0F0F17]"
+            style={`border: 1px solid ${card.borderColor};`}
+          >
+            <!-- Colored dot -->
+            <div
+              class="w-2 h-2 rounded-full shrink-0"
+              style={`background: ${card.color};`}
+            ></div>
+            <!-- Content -->
+            <div class="flex flex-col gap-0.5">
+              <span class="text-[14px] font-semibold text-[#E4E4E7]">{card.title}</span>
+              <span class="text-[12px] text-[#52525B]">{card.tags}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ─── PROJECTS ──────────────────────────────────────── -->
+    <section
+      id="projects"
+      class="px-40 py-[100px] flex flex-col gap-14"
+      aria-label="Selected projects"
+    >
+      <!-- Header -->
+      <div class="flex items-end justify-between">
+        <div class="flex flex-col gap-2.5">
+          <p class="text-[12px] font-semibold tracking-[1.5px] uppercase text-[#3B82F6]">
+            Projects
+          </p>
+          <h2 class="text-[clamp(32px,4vw,48px)] font-bold tracking-[-2px] text-white">
+            Selected work.
+          </h2>
+        </div>
+        <a
+          href="https://github.com/zzdevxx"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[14px] font-medium text-[#52525B] hover:text-[#A1A1AA]
+                 transition-colors duration-150
+                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-sm"
+        >
+          View all projects
+        </a>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="grid grid-cols-3 gap-5">
+        {projects.map((project) => (
+          <article
+            class="flex flex-col justify-between p-7 rounded-[14px] bg-[#0F0F17]
+                   border border-[#1E1E2E] min-h-[300px]
+                   hover:border-[#2A2A3E] transition-colors duration-200"
+          >
+            <!-- Top: icon + title + desc -->
+            <div class="flex flex-col gap-4">
+              <!-- Icon -->
+              <div
+                class="w-12 h-12 rounded-[10px] bg-[#1A1E2E] flex items-center justify-center
+                       text-[22px] font-bold"
+                style={`color: ${project.letterColor};`}
+                aria-hidden="true"
+              >
+                {project.letter}
+              </div>
+              <div class="flex flex-col gap-2">
+                <h3 class="text-[20px] font-semibold tracking-[-0.5px] text-white">
+                  {project.name}
+                </h3>
+                <p class="text-[14px] leading-[160%] text-[#52525B]">
+                  {project.description}
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom: tags -->
+            <div class="flex flex-wrap gap-2 mt-6">
+              {project.tags.map((tag) => (
+                <span
+                  class="px-2.5 py-1 rounded-[6px] bg-[#1A1A2E]
+                         text-[11px] font-medium text-[#71717A]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ───────────────────────────────────────── -->
+    <section
+      id="contact"
+      class="px-40 py-[100px] flex flex-col items-center gap-8
+             bg-[#0D0D14] border-t border-[#1A1A28]"
+      aria-label="Contact"
+    >
+      <p class="text-[12px] font-semibold tracking-[1.5px] uppercase text-[#3B82F6]">
+        Contact
+      </p>
+      <h2 class="text-[clamp(36px,5vw,56px)] font-bold tracking-[-2px] text-white text-center">
+        Let's build something.
+      </h2>
+      <p class="text-[18px] text-[#52525B] text-center">
+        Open for collaborations, freelance work, and interesting ideas.
+      </p>
+
+      <a
+        href="mailto:hello@zzdree.my.id"
+        class="inline-flex items-center justify-center px-8 py-4
+               bg-[#3B82F6] text-white text-[15px] font-semibold rounded-lg
+               hover:bg-[#2563EB] active:scale-[0.98] transition-all duration-150
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D14]"
+      >
+        Send me a message
+      </a>
+
+      <!-- Social links -->
+      <nav aria-label="Social links" class="flex items-center gap-8 mt-2">
+        {socialLinks.map(({ label, href }) => (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[14px] font-medium text-[#52525B]
+                   hover:text-[#A1A1AA] transition-colors duration-150
+                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-sm"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </section>
+  </main>
+
+  <!-- ─── FOOTER ────────────────────────────────────────── -->
+  <footer
+    class="flex items-center justify-between px-40 h-20
+           border-t border-[#1A1A28]"
+  >
+    <span class="text-[13px] text-[#3F3F46]">2026 zzdree.my.id</span>
+    <span class="text-[13px] text-[#3F3F46]">Built with Astro + Cloudflare</span>
+  </footer>
+</Base>

@@ -1,0 +1,36 @@
+---
+const navLinks = [
+  { label: 'About',    href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact',  href: '#contact' },
+];
+---
+
+<header
+  class="fixed top-0 left-0 right-0 z-50 h-[72px] flex items-center justify-between px-20
+         border-b border-[#1A1A28] bg-[#0A0A0F]/90 backdrop-blur-sm"
+>
+  <!-- Logo -->
+  <a
+    href="/"
+    class="text-[22px] font-bold tracking-[-0.5px] text-white
+           hover:text-[#A1A1AA] transition-colors duration-150
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0F] rounded-sm"
+  >
+    zzdree
+  </a>
+
+  <!-- Nav links -->
+  <nav aria-label="Primary navigation" class="flex items-center gap-10">
+    {navLinks.map(({ label, href }) => (
+      <a
+        href={href}
+        class="text-[15px] font-medium text-[#A1A1AA]
+               hover:text-white transition-colors duration-150
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-sm"
+      >
+        {label}
+      </a>
+    ))}
+  </nav>
+</header>

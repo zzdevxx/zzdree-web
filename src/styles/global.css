@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-bg-base:    #0A0A0F;
+  --color-bg-surface: #0F0F17;
+  --color-bg-elevated:#111118;
+  --color-bg-contact: #0D0D14;
+
+  --color-border:     #1E1E2E;
+  --color-border-dim: #1A1A28;
+
+  --color-text-primary:   #FFFFFF;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted:     #71717A;
+  --color-text-faint:     #52525B;
+  --color-text-disabled:  #3F3F46;
+
+  --color-accent:         #3B82F6;
+  --color-accent-hover:   #2563EB;
+  --color-green:          #10B981;
+  --color-purple:         #A855F7;
+  --color-amber:          #F59E0B;
+  --color-red:            #EF4444;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Radius scale */
+  --radius-sm:  6px;
+  --radius-md:  8px;
+  --radius-lg:  10px;
+  --radius-xl:  14px;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { margin: 0; }
+
+/* Tabular numerals — apply globally on stat/metric elements */
+.tabular { font-variant-numeric: tabular-nums; }

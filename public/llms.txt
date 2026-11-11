@@ -1,0 +1,34 @@
+# zzdree.my.id — Andreas Tri Hariyanto
+
+> Personal site and digital home of Andreas Tri Hariyanto, a developer and
+> systems thinker based in Indonesia.
+
+## About
+
+Builder of digital tools, agentic workflows, fullstack web products, and
+AI-powered tools. Works across the full stack: database schema to UI polish,
+MCP servers to Cloudflare edge deployments.
+
+Currently running 4 active AI agent harnesses (Claude Code, Antigravity,
+OpenCode, free-pi) with 176+ specialized vibes-plug skills.
+
+## Projects
+
+- **Banklycs** — Worship lyrics engine, 24k+ songs, ProPresenter 7, SQLite FTS5
+- **9Router** — Local AI gateway, OpenAI-compatible REST, 11B+ token history
+- **zzdree.my.id** — This site. Astro 5 + Cloudflare Pages
+
+## Stack
+
+Frontend: Astro 5, React 19, Next.js 15, Tailwind CSS v4
+Backend: Node.js 24, Bun 1.2, Hono, Cloudflare Workers
+AI: Claude, Gemini 4, Grok 4.7, Vercel AI SDK, MCP
+Database: PostgreSQL, Drizzle ORM, D1, Turso, SQLite
+DevOps: Cloudflare Pages, Wrangler, GitHub Actions
+
+## Contact
+
+Email: hello@zzdree.my.id
+GitHub: https://github.com/zzdevxx
+GitLab: https://gitlab.com/zzdevxx
+Codeberg: https://codeberg.org/zzdevxx
