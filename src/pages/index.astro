@@ -1662,8 +1662,26 @@ const projects: Project[] = [
       justify-content: flex-start;
     }
 
+    /* Narrow screens stack the toolbar into two rows: search, then the tabs
+       with the LED counter. Reorder so the counter rides the tab row instead
+       of forming a third row of its own. */
     .console-count {
-      margin-left: auto;
+      order: 3;
+      margin-left: 0;
+    }
+
+    .filter-tabs {
+      order: 2;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: calc(100% - 96px);
+      overflow-x: auto;
+      justify-content: flex-start;
+      scrollbar-width: none;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .site-footer {
@@ -1671,6 +1689,23 @@ const projects: Project[] = [
       gap: 12px;
       padding: 24px;
       text-align: center;
+    }
+
+    /* WCAG 2.2 AA 2.5.8: these controls sat under the 24px minimum on
+       narrow screens. 32-36px keeps them tappable without a layout change. */
+    .tab-btn {
+      height: 34px;
+      padding: 0 14px;
+    }
+
+    .portrait-dock a {
+      min-height: 36px;
+    }
+
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
     }
   }
 </style>
