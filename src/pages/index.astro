@@ -36,26 +36,22 @@ const forges = [
 const stackCategories = [
   {
     category: 'Hardware & Stage Lighting',
-    highlight: 'Skripsi UNNES',
-    color: '#FF6200',
+    note: 'Thesis build at UNNES, running live on Sundays',
     skills: ['PySide6 / Qt', 'NumPy FFT DSP', 'Art-Net 4', 'DMX512-A', 'ESP32 FreeRTOS'],
   },
   {
     category: 'Fullstack & Cloud Edge',
-    highlight: 'Production Web',
-    color: '#10B981',
+    note: 'Everything here is deployed on Cloudflare Workers',
     skills: ['Next.js 16', 'React 19', 'Astro 5', 'Tailwind CSS v4', 'Cloudflare Workers/D1'],
   },
   {
     category: 'AI & Multi-Agent Swarms',
-    highlight: 'Autonomous Engineering',
-    color: '#3B82F6',
+    note: 'Four harnesses, one shared memory',
     skills: ['Claude Code', 'Gemini 4', 'Grok 4.7', 'MCP Protocols', 'SQLite FTS5'],
   },
   {
     category: 'Languages & Core Runtimes',
-    highlight: 'Systems',
-    color: '#A855F7',
+    note: 'What I reach for before adding a dependency',
     skills: ['Python 3.14', 'C# (.NET)', 'C++ / Arduino', 'TypeScript', 'Node.js 24'],
   },
 ];
@@ -387,13 +383,13 @@ const projects: Project[] = [
         <div class="about-right">
           {stackCategories.map((cat) => (
             <div class="stack-card">
-              <span class="stack-highlight">{cat.highlight}</span>
               <h3 class="stack-title">{cat.category}</h3>
-              <div class="skill-pills">
-                {cat.skills.map((s) => (
-                  <span class="skill-pill">{s}</span>
+              <p class="stack-note">{cat.note}</p>
+              <p class="stack-list">
+                {cat.skills.map((s, i) => (
+                  <>{i > 0 && <span class="stack-sep" aria-hidden="true">/</span>}<span class="stack-item">{s}</span></>
                 ))}
-              </div>
+              </p>
             </div>
           ))}
         </div>
@@ -1135,34 +1131,38 @@ const projects: Project[] = [
     border-color: var(--accent);
   }
 
-  .stack-highlight {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
   .stack-title {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--text);
   }
 
-  .skill-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 4px;
+  .stack-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
   }
 
-  .skill-pill {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--bg-deep);
-    border: 1px solid var(--border);
-    color: var(--muted);
+  /* Was five boxed pills per card. A separator line carries the same
+     information with no chrome, and reads in one pass instead of five. */
+  .stack-list {
+    font-size: 12px;
+    color: var(--faint);
+    line-height: 1.7;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Each tech name is an inline-block so "Art-Net 4" cannot break across a
+     line, but unlike nowrap it does not raise the flex container's
+     min-content width, which was blowing the 2-up grid out on mobile. */
+  .stack-item {
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .stack-sep {
+    color: var(--faint);
+    margin: 0 6px;
   }
 
   /* ── Projects Section ── */
