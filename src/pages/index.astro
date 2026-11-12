@@ -230,7 +230,7 @@ const projects: Project[] = [
 <Base>
   <Navbar />
 
-  <main class="page-wrapper">
+  <main class="page-wrapper" id="main" tabindex="-1">
     <!-- ─── HERO SECTION ─── -->
     <section class="hero-section" aria-label="Hero">
       <div class="hero-container">
@@ -1268,12 +1268,17 @@ const projects: Project[] = [
     color: var(--text);
     font-family: inherit;
     font-size: 11px;
-    outline: none;
-    transition: border-color 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
 
-  .console-input::placeholder { color: #6B6B72; }
-  .console-input:focus { border-color: var(--accent); }
+  .console-input::placeholder { color: var(--faint); }
+
+  /* A border colour change alone is too weak to count as a focus indicator.
+     This matches the 2px ring the other controls get from the global rule. */
+  .console-input:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow), 0 0 0 3px var(--accent);
+  }
 
   .console-input::-webkit-search-cancel-button { display: none; }
 
