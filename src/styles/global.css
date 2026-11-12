@@ -160,15 +160,6 @@ body {
   padding-inline: var(--gutter);
 }
 
-.mono-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
 .tabular-num {
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
