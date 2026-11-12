@@ -15,21 +15,21 @@ const forges = [
     handle: '@zzdevxx',
     role: 'Primary Active Development',
     url: 'https://github.com/zzdevxx',
-    badge: '21 Public Repos',
+    badge: 'Public repos',
   },
   {
     name: 'GitLab',
     handle: '@zzdevxx',
     role: 'Cloud CI/CD & Private Mirrors',
     url: 'https://gitlab.com/zzdevxx',
-    badge: '3-Layer Cloud Sync',
+    badge: 'Mirrors + CI',
   },
   {
     name: 'Codeberg',
     handle: '@zzdevxx',
     role: 'Sovereign Open Source Git',
     url: 'https://codeberg.org/zzdevxx',
-    badge: 'Independent Mirror',
+    badge: 'Independent mirror',
   },
 ];
 
@@ -257,7 +257,7 @@ const projects: Project[] = [
 
             <div class="portrait-info">
               <div class="portrait-header">
-                <h3>Andreas R. C.</h3>
+                <p class="portrait-name">Andreas R. C.</p>
                 <span class="handle-pill">@zzdree_</span>
               </div>
               <p class="portrait-role">
@@ -348,9 +348,9 @@ const projects: Project[] = [
             </div>
           </div>
 
-          <div class="forges-row">
+          <div class="forges-row" role="list">
             {forges.map((f) => (
-              <a href={f.url} target="_blank" rel="noopener noreferrer" class="forge-item">
+              <a href={f.url} target="_blank" rel="noopener noreferrer" class="forge-item" role="listitem">
                 <div class="forge-item-head">
                   <span class="forge-name">{f.name}</span>
                   <span class="forge-badge">{f.badge}</span>
@@ -797,6 +797,13 @@ const projects: Project[] = [
     flex-direction: column;
     gap: 8px;
     padding: 14px 4px 4px;
+  }
+
+  .portrait-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.3px;
   }
 
   .portrait-header {
