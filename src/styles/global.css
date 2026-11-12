@@ -59,6 +59,20 @@ html.light {
   --brand-threads: #1D4ED8;
 }
 
+/* Visually hidden but exposed to assistive tech. Used for live regions that
+   announce state changes which are otherwise only conveyed by colour. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ── Light Mode Override ── */
 html.light {
   --bg:          #F4F4F6;

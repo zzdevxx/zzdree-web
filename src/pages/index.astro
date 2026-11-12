@@ -466,7 +466,7 @@ const projects: Project[] = [
 
         <div class="console-count">
           <span class="led-dot"></span>
-          <span class="tabular-num" id="project-count">12 projects</span>
+          <span class="tabular-num" id="project-count" aria-hidden="true">12 projects</span>
         </div>
       </div>
 
@@ -512,6 +512,8 @@ const projects: Project[] = [
           </article>
         ))}
       </div>
+
+      <p class="sr-only" id="projects-status" role="status" aria-live="polite" aria-atomic="true"></p>
 
       <p class="projects-empty" id="projects-empty" hidden>
         Tidak ada project yang cocok.
@@ -1718,6 +1720,7 @@ const projects: Project[] = [
     const search = document.getElementById('project-search');
     const countEl = document.getElementById('project-count');
     const emptyEl = document.getElementById('projects-empty');
+    const statusEl = document.getElementById('projects-status');
 
     let activeFilter = 'all';
     let query = '';
@@ -1738,6 +1741,16 @@ const projects: Project[] = [
 
       if (countEl) {
         countEl.textContent = visible + ' project' + (visible === 1 ? '' : 's');
+      }
+
+      // The counter is aria-hidden, so the result is announced through a live
+      // region instead: screen readers do not reliably report text swapped
+      // inside a span that is itself the live region.
+      if (statusEl) {
+        const filterLabel = activeFilter === 'all' ? 'all categories' : activeFilter;
+        statusEl.textContent = visible === 0
+          ? 'No projects match. Showing 0 of ' + cards.length + '.'
+          : visible + ' of ' + cards.length + ' projects shown for ' + filterLabel + '.';
       }
 
       if (emptyEl) {
