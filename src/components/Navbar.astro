@@ -20,8 +20,8 @@ const navLinks = [
 
   <div class="nav-right">
     <a href="https://github.com/zzdevxx" target="_blank" rel="noopener noreferrer" class="nav-ghost">GitHub</a>
-    <button id="theme-toggle" aria-label="Toggle theme">
-      <span id="theme-icon">☀</span>
+    <button id="theme-toggle" aria-label="Switch to light theme">
+      <span id="theme-icon" aria-hidden="true">☀</span>
     </button>
     <a href="mailto:hello@zzdree.my.id" class="nav-cta">Email me</a>
   </div>
@@ -168,6 +168,13 @@ const navLinks = [
   function updateIcon() {
     if (icon) {
       icon.textContent = html.classList.contains('light') ? '☾' : '☀';
+    }
+    // Name the action the button will perform, not the control's category.
+    if (btn) {
+      btn.setAttribute(
+        'aria-label',
+        html.classList.contains('light') ? 'Switch to dark theme' : 'Switch to light theme'
+      );
     }
   }
 
