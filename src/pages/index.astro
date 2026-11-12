@@ -71,7 +71,6 @@ export interface Project {
   tags: string[];
   liveUrl?: string;
   repoUrl: string;
-  featured?: boolean;
 }
 
 const projects: Project[] = [
@@ -83,10 +82,9 @@ const projects: Project[] = [
     name: 'ZZLUXORA v10',
     subtitle: 'Flagship Skripsi Project • Stage Lighting Console',
     description:
-      'Professional audio-reactive stage lighting console with real-time FFT DSP, PySide6 GUI, and 177 automated test suites. Built for high-stakes live concert environments.',
+      'Professional audio-reactive stage lighting console with real-time FFT DSP, PySide6 GUI, and 177 automated test suites. Built for live concert environments.',
     tags: ['Python', 'PySide6 / Qt', 'NumPy', 'Art-Net DMX'],
     repoUrl: 'https://github.com/zzdevxx/zzluxora-v10',
-    featured: true,
   },
   {
     id: 'gia-deliksari',
@@ -100,7 +98,6 @@ const projects: Project[] = [
     tags: ['Next.js 16', 'React 19', 'Cloudflare D1', 'Tailwind v4'],
     liveUrl: 'https://giadeliksari.my.id',
     repoUrl: 'https://github.com/zzdevxx/gia-deliksari-web',
-    featured: true,
   },
   {
     id: 'banklycs',
@@ -114,7 +111,6 @@ const projects: Project[] = [
     tags: ['C#', 'SQLite FTS5', 'Protobuf', 'ProPresenter 7'],
     liveUrl: 'https://zzdevxx.github.io/banklycs-download',
     repoUrl: 'https://github.com/zzdevxx/banklycs',
-    featured: true,
   },
   {
     id: 'jelajah-rembang',
@@ -128,7 +124,6 @@ const projects: Project[] = [
     tags: ['Astro 7', 'Tailwind v4', 'Cloudflare Pages'],
     liveUrl: 'https://jelajah-rembang.zzdree.workers.dev',
     repoUrl: 'https://github.com/zzdevxx/jelajah-rembang',
-    featured: true,
   },
   {
     id: 'esp32-artnet',
@@ -141,7 +136,6 @@ const projects: Project[] = [
       'High-performance DIY Wireless Art-Net 4 to DMX512-A converter node powered by ESP32 Dual-Core (FreeRTOS SMP), captive portal, and 16x2 LCD status monitor.',
     tags: ['C++ / Arduino', 'FreeRTOS', 'ESP32', 'RS-485'],
     repoUrl: 'https://github.com/zzdevxx/esp32-artnet-dmx',
-    featured: true,
   },
   {
     id: 'proxy-9router',
@@ -154,7 +148,6 @@ const projects: Project[] = [
       'Local multi-agent AI gateway with OpenAI-compatible REST API, 11.69B+ token history, automated proxy rotation, and integration across 4 CLI agent harnesses.',
     tags: ['TypeScript', 'MCP Protocols', 'SQLite', 'Python'],
     repoUrl: 'https://github.com/zzdevxx/proxy-farm-9router',
-    featured: true,
   },
   {
     id: 'cbt-online',
@@ -237,163 +230,73 @@ const projects: Project[] = [
 <Base>
   <Navbar />
 
-  <main class="overflow-x-hidden">
-    <!-- ─── QURIFOLIO HERO SECTION ── RESPONSIVE ─── -->
-    <section
-      class="relative min-h-[88vh] px-6 sm:px-12 md:px-20 pt-[140px] pb-16"
-      aria-label="Introduction"
-    >
-      <!-- Qurifolio Subtle Ambient Ember Glow -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute -top-24 right-0 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl"
-        style="background: radial-gradient(ellipse at center, #FF6B0020 0%, transparent 70%);"
-      ></div>
-
-      <div class="max-w-7xl mx-auto w-full flex flex-col lg:flex-row gap-12 lg:gap-8 items-center">
-        <!-- Left Column: High-Impact Typography & Narrative -->
-        <div class="flex-1 flex flex-col items-start gap-6 lg:max-w-[58%]">
-          <!-- Availability Pill -->
-          <div
-            class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full
-                   bg-[#14141E] border border-[#222232]/80 text-xs font-medium text-[#A6A6BC]"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse"></span>
+  <main class="page-wrapper">
+    <!-- ─── HERO SECTION ─── -->
+    <section class="hero-section" aria-label="Hero">
+      <div class="hero-container">
+        <!-- Left: Typography & Story -->
+        <div class="hero-left">
+          <div class="status-pill">
+            <span class="status-dot"></span>
             <span>Available for innovative engineering & systems</span>
           </div>
 
-          <!-- Main Display Title (Qurifolio Style) -->
-          <h1
-            class="text-[clamp(40px,6vw,72px)] font-black leading-[1.04] tracking-[-2px] text-white"
-          >
-            I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-[#FF6B00]">Andreas</span>,<br class="hidden sm:block" /> Building Stage Lighting & Intelligent Cloud Systems.
+          <h1 class="hero-title">
+            I'm <span class="highlight">Andreas</span>,<br />
+            Building Stage Lighting & Intelligent Cloud Systems.
           </h1>
 
-          <!-- Identity Paragraph with Real Name & Scope -->
-          <p class="text-[clamp(16px,1.8vw,19px)] leading-relaxed text-[#A6A6BC] max-w-xl">
-            <strong class="text-white font-semibold">Andreas Restuawanta Christwara</strong> (`zzdree`).
+          <p class="hero-desc">
+            <strong>Andreas Restuawanta Christwara</strong> (<code>zzdree</code>).
             Computer engineer, fullstack developer, and multimedia specialist based in Semarang, Indonesia.
             Creating stage lighting hardware, reactive consoles, and AI multi-agent swarms.
           </p>
 
-          <!-- Action Buttons (Qurifolio Ember Orange) -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a
-              href="#projects"
-              class="inline-flex items-center justify-center gap-2 px-7 py-3.5
-                     bg-[#FF6B00] text-white text-[15px] font-bold rounded-xl
-                     hover:bg-[#E65A00] active:scale-[0.98] transition-all duration-150
-                     shadow-[0_4px_24px_rgba(255,107,0,0.35)]
-                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C0C10]"
-            >
-              <span>Explore Projects (12)</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              href="#socials"
-              class="inline-flex items-center justify-center px-6 py-3.5
-                     border border-[#222232] text-[#A6A6BC] text-[15px] font-semibold rounded-xl
-                     hover:border-[#FF6B00]/50 hover:text-white active:scale-[0.98] transition-all duration-150
-                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
-            >
-              Socials & Bio
-            </a>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn-primary">Explore Projects (12) ↓</a>
+            <a href="#socials" class="btn-secondary">Socials & Bio</a>
           </div>
 
-          <!-- Quick Metrics Bar -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 mt-4 border-t border-[#222232]/80 w-full">
+          <div class="stats-bar">
             {stats.map((s) => (
-              <div class="flex flex-col">
-                <span class="tabular text-2xl sm:text-3xl font-black text-white tracking-tight">
-                  {s.value}
-                </span>
-                <span class="text-xs text-[#73738A] font-medium mt-0.5">
-                  {s.label}
-                </span>
+              <div class="stat-item">
+                <span class="stat-num tabular">{s.value}</span>
+                <span class="stat-label">{s.label}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <!-- Right Column: Qurifolio Showcase Portrait Card -->
-        <div class="w-full lg:w-auto flex justify-center lg:justify-end shrink-0">
-          <div class="relative w-full max-w-[400px]">
-            <!-- Decorative Backing Box -->
-            <div
-              aria-hidden="true"
-              class="absolute -inset-1.5 rounded-[24px] bg-gradient-to-b from-[#FF6B00]/30 to-transparent blur-sm"
-            ></div>
-
-            <!-- Portrait Card Container -->
-            <div
-              class="relative rounded-[22px] bg-[#14141E] border border-[#222232] overflow-hidden
-                     p-4 flex flex-col gap-4 shadow-2xl"
-            >
-              <!-- Image with Aspect Ratio -->
-              <div class="relative aspect-square w-full rounded-[16px] overflow-hidden bg-[#0C0C10]">
-                <img
-                  src="/avatar.jpg"
-                  alt="Andreas Restuawanta Christwara"
-                  width="400"
-                  height="400"
-                  class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                  loading="eager"
-                />
-                <!-- Gradient Vignette -->
-                <div
-                  aria-hidden="true"
-                  class="absolute inset-0 bg-gradient-to-t from-[#14141E] via-transparent to-transparent opacity-60"
-                ></div>
-
-                <!-- Floating Location Badge -->
-                <div
-                  class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-[#0C0C10]/80 backdrop-blur-md
-                         border border-white/10 text-xs font-semibold text-white flex items-center gap-1.5"
-                >
-                  <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
-                  <span>Semarang, Indonesia</span>
-                </div>
+        <!-- Right: Portrait Showcase Card -->
+        <div class="hero-right">
+          <div class="portrait-card">
+            <div class="portrait-photo-box">
+              <img
+                src="/avatar.jpg"
+                alt="Andreas Restuawanta Christwara"
+                width="380"
+                height="340"
+                class="portrait-img"
+                loading="eager"
+              />
+              <div class="location-badge">
+                <span class="loc-dot"></span>
+                <span>Semarang, Indonesia</span>
               </div>
+            </div>
 
-              <!-- Card Bottom Content -->
-              <div class="flex flex-col gap-2 px-1">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-white font-bold text-lg">Andreas R. C.</h3>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/30">
-                    @zzdree_
-                  </span>
-                </div>
-                <p class="text-xs text-[#A6A6BC] leading-relaxed">
-                  Computer Engineering • Stage Lighting Console Architect (ZZLUXORA) • Fullstack Web
-                </p>
-
-                <!-- Mini Dock -->
-                <div class="flex items-center gap-2 pt-2 border-t border-[#222232] mt-1">
-                  <a
-                    href="https://www.instagram.com/zzdree_/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="flex-1 py-1.5 rounded-lg bg-[#181824] hover:bg-[#E1306C] text-center text-xs font-medium text-[#A6A6BC] hover:text-white transition-colors"
-                  >
-                    Instagram
-                  </a>
-                  <a
-                    href="https://www.threads.net/@zzdree_"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="flex-1 py-1.5 rounded-lg bg-[#181824] hover:bg-white hover:text-black text-center text-xs font-medium text-[#A6A6BC] transition-colors"
-                  >
-                    Threads
-                  </a>
-                  <a
-                    href="https://github.com/zzdevxx"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="flex-1 py-1.5 rounded-lg bg-[#181824] hover:bg-[#3B82F6] text-center text-xs font-medium text-[#A6A6BC] hover:text-white transition-colors"
-                  >
-                    GitHub
-                  </a>
-                </div>
+            <div class="portrait-info">
+              <div class="portrait-header">
+                <h3>Andreas R. C.</h3>
+                <span class="handle-pill">@zzdree_</span>
+              </div>
+              <p class="portrait-role">
+                Computer Engineering • Stage Lighting Architect (ZZLUXORA) • Fullstack Web
+              </p>
+              <div class="portrait-dock">
+                <a href="https://www.instagram.com/zzdree_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.threads.net/@zzdree_" target="_blank" rel="noopener noreferrer">Threads</a>
+                <a href="https://github.com/zzdevxx" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
             </div>
           </div>
@@ -401,181 +304,92 @@ const projects: Project[] = [
       </div>
     </section>
 
-    <!-- ─── VERIFIED REAL SOCIAL BIOS SECTION ──────────────── -->
-    <section
-      id="socials"
-      class="px-6 sm:px-12 md:px-20 py-20 max-w-7xl mx-auto border-t border-[#222232]"
-      aria-label="Real Social Identity"
-    >
-      <div class="flex flex-col gap-2 mb-10 text-center sm:text-left">
-        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF6B00]">
-          <span>Verified Social Profiles</span>
-        </div>
-        <h2 class="text-[clamp(28px,3.5vw,44px)] font-black tracking-[-1.5px] text-white">
-          Real Information & Social Bios.
-        </h2>
-        <p class="text-sm text-[#A6A6BC] max-w-2xl">
+    <!-- ─── SOCIALS & REAL BIOS ─── -->
+    <section id="socials" class="section-container" aria-label="Social and code forge profiles">
+      <div class="section-header">
+        <span class="eyebrow">VERIFIED SOCIAL PROFILES</span>
+        <h2>Real Information & Social Bios.</h2>
+        <p class="section-desc">
           Scraped directly from official personal accounts. Real quotes, follower metrics, and active community hubs.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- 1. Real Instagram Card -->
-        <a
-          href="https://www.instagram.com/zzdree_/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="p-7 rounded-[20px] bg-[#14141E] border border-[#222232]
-                 hover:border-[#E1306C]/60 transition-all duration-200 flex flex-col justify-between"
-        >
-          <div class="flex flex-col gap-4">
-            <!-- Header -->
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div
-                  class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-white text-base shadow-sm"
-                  style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);"
-                >
-                  IG
-                </div>
-                <div>
-                  <h3 class="text-white font-bold text-base">Instagram</h3>
-                  <a
-                    href="https://www.instagram.com/zzdree_/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-xs text-[#FF6B00] hover:underline"
-                  >
-                    @zzdree_ ↗
-                  </a>
-                </div>
+      <div class="socials-grid">
+        <!-- Instagram Card -->
+        <div class="social-card ig-card">
+          <div class="social-card-head">
+            <div class="social-title-group">
+              <div class="social-icon ig-icon">IG</div>
+              <div>
+                <h3>Instagram</h3>
+                <span class="social-handle">@zzdree_</span>
               </div>
-              <span class="text-xs px-3 py-1 rounded-full bg-[#E1306C]/15 text-[#E1306C] border border-[#E1306C]/30 font-bold tabular">
-                4,163 Followers
-              </span>
             </div>
-
-            <!-- Role Badge -->
-            <div class="inline-flex items-center gap-1.5 self-start text-xs font-semibold px-2.5 py-1 rounded bg-[#1A1A28] text-white">
-              <span>Category:</span> <span class="text-[#E1306C]">Digital Creator</span>
-            </div>
-
-            <!-- Real Bio Quote -->
-            <div class="p-4 rounded-xl bg-[#0C0C10] border border-[#222232]">
-              <p class="text-xs uppercase tracking-wider text-[#73738A] font-semibold mb-1">
-                Official Account Bio:
-              </p>
-              <blockquote class="text-[14px] text-white leading-relaxed font-medium italic">
-                "JESUS IS KING OF KINGS!" Proverbs 21:21 • Part of @rembang.raceway
-              </blockquote>
-            </div>
+            <span class="badge ig-badge tabular">4,163 Followers</span>
           </div>
 
-          <!-- Bottom Direct Link -->
-          <a
-            href="https://www.instagram.com/zzdree_/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex items-center justify-between pt-4 mt-6 border-t border-[#222232] text-xs font-semibold text-white hover:text-[#E1306C] transition-colors"
-          >
+          <div class="category-pill ig-pill">Category: Digital Creator</div>
+
+          <div class="quote-box">
+            <span class="quote-label">OFFICIAL ACCOUNT BIO:</span>
+            <blockquote class="quote-text">
+              "JESUS IS KING OF KINGS!" Proverbs 21:21 • Part of @rembang.raceway
+            </blockquote>
+          </div>
+
+          <a href="https://www.instagram.com/zzdree_/" target="_blank" rel="noopener noreferrer" class="social-link ig-link">
             <span>Open instagram.com/zzdree_</span>
             <span>View Feed & Reels ↗</span>
           </a>
-        </a>
+        </div>
 
-        <!-- 2. Real Threads Card -->
-        <a
-          href="https://www.threads.net/@zzdree_"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="p-7 rounded-[20px] bg-[#14141E] border border-[#222232]
-                 hover:border-white/50 transition-all duration-200 flex flex-col justify-between"
-        >
-          <div class="flex flex-col gap-4">
-            <!-- Header -->
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-white text-black flex items-center justify-center font-black text-xl shadow-sm">
-                  @
-                </div>
-                <div>
-                  <h3 class="text-white font-bold text-base">Threads</h3>
-                  <a
-                    href="https://www.threads.net/@zzdree_"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-xs text-[#FF6B00] hover:underline"
-                  >
-                    @zzdree_ ↗
-                  </a>
-                </div>
+        <!-- Threads Card -->
+        <div class="social-card threads-card">
+          <div class="social-card-head">
+            <div class="social-title-group">
+              <div class="social-icon threads-icon">@</div>
+              <div>
+                <h3>Threads</h3>
+                <span class="social-handle">@zzdree_</span>
               </div>
-              <span class="text-xs px-3 py-1 rounded-full bg-white/10 text-white border border-white/20 font-bold">
-                Daily Discussions
-              </span>
             </div>
-
-            <!-- Role Badge -->
-            <div class="inline-flex items-center gap-1.5 self-start text-xs font-semibold px-2.5 py-1 rounded bg-[#1A1A28] text-white">
-              <span>Domain:</span> <span class="text-[#3B82F6]">Engineering & Multimedia</span>
-            </div>
-
-            <!-- Real Bio Quote -->
-            <div class="p-4 rounded-xl bg-[#0C0C10] border border-[#222232]">
-              <p class="text-xs uppercase tracking-wider text-[#73738A] font-semibold mb-1">
-                Official Account Bio:
-              </p>
-              <blockquote class="text-[13px] text-white leading-relaxed font-normal">
-                Computer, Electric, Informatic, Technic, System, Sound, Light, Visual Engineer • App & Game Developer (Fullstack) • Photo & Video Specialist (Multimedia).
-              </blockquote>
-            </div>
+            <span class="badge threads-badge">Daily Discussions</span>
           </div>
 
-          <!-- Bottom Direct Link -->
-          <a
-            href="https://www.threads.net/@zzdree_"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex items-center justify-between pt-4 mt-6 border-t border-[#222232] text-xs font-semibold text-white hover:text-[#3B82F6] transition-colors"
-          >
+          <div class="category-pill threads-pill">Domain: Engineering & Multimedia</div>
+
+          <div class="quote-box">
+            <span class="quote-label">OFFICIAL ACCOUNT BIO:</span>
+            <blockquote class="quote-text">
+              Computer, Electric, Informatic, Technic, System, Sound, Light, Visual Engineer • App & Game Developer (Fullstack) • Photo & Video Specialist (Multimedia).
+            </blockquote>
+          </div>
+
+          <a href="https://www.threads.net/@zzdree_" target="_blank" rel="noopener noreferrer" class="social-link threads-link">
             <span>Open threads.net/@zzdree_</span>
             <span>Join Discussions ↗</span>
           </a>
-        </a>
+        </div>
 
-        <!-- 3. Triple Cloud Git Bar -->
-        <div class="md:col-span-2 p-7 rounded-[20px] bg-[#14141E] border border-[#222232]">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <!-- Triple Cloud Git Sync Card (Full Width) -->
+        <div class="git-sync-card">
+          <div class="git-sync-head">
             <div>
-              <h3 class="text-white font-bold text-base">Triple Cloud Git Infrastructure</h3>
-              <p class="text-xs text-[#A6A6BC]">
-                Codebase synchronization across 3 sovereign git remotes with verified identity @zzdevxx
-              </p>
+              <h3>Triple Cloud Git Infrastructure</h3>
+              <p>Codebase synchronization across 3 sovereign git remotes with verified identity @zzdevxx</p>
             </div>
-            <span class="text-[11px] px-3 py-1 rounded-md bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30 font-bold">
-              3-Layer Active Sync
-            </span>
+            <span class="badge sync-badge">3-Layer Active Sync</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="forges-row">
             {forges.map((f) => (
-              <a
-                href={f.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="p-5 rounded-xl bg-[#0C0C10] border border-[#222232]
-                       hover:border-[#FF6B00] transition-all duration-150 flex flex-col gap-2 group"
-              >
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-base text-white group-hover:text-[#FF6B00] transition-colors">
-                    {f.name}
-                  </span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#181824] text-[#A6A6BC]">
-                    {f.badge}
-                  </span>
+              <a href={f.url} target="_blank" rel="noopener noreferrer" class="forge-item">
+                <div class="forge-item-head">
+                  <span class="forge-name">{f.name}</span>
+                  <span class="forge-badge">{f.badge}</span>
                 </div>
-                <span class="text-xs text-[#FF6B00] font-mono">{f.handle}</span>
-                <span class="text-xs text-[#73738A]">{f.role}</span>
+                <span class="forge-handle">{f.handle}</span>
+                <span class="forge-role">{f.role}</span>
               </a>
             ))}
           </div>
@@ -583,52 +397,32 @@ const projects: Project[] = [
       </div>
     </section>
 
-    <!-- ─── ABOUT & EXPERTISE ─────────────────────────────── -->
-    <section
-      id="about"
-      class="px-6 sm:px-12 md:px-20 py-20 max-w-7xl mx-auto border-t border-[#222232]"
-      aria-label="About and Expertise"
-    >
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-        <!-- Left: narrative -->
-        <div class="flex flex-col gap-6">
-          <p class="text-xs font-bold tracking-wider uppercase text-[#FF6B00]">
-            Engineering Philosophy
-          </p>
-          <h2 class="text-[clamp(30px,4vw,46px)] font-black leading-[1.1] tracking-[-1.5px] text-white">
-            Uniting Embedded Firmware, Stage Production, and Cloud AI.
-          </h2>
-          <div class="flex flex-col gap-4 text-base leading-relaxed text-[#A6A6BC]">
+    <!-- ─── ABOUT & PHILOSOPHY ─── -->
+    <section id="about" class="section-container" aria-label="About">
+      <div class="about-grid">
+        <div class="about-left">
+          <span class="eyebrow">ENGINEERING PHILOSOPHY</span>
+          <h2>Uniting Embedded Firmware, Stage Production, and Cloud AI.</h2>
+          <div class="about-paragraphs">
             <p>
               I specialize in end-to-end systems that bridge hardware protocols and cloud software.
-              My flagship skripsi project at Universitas Negeri Semarang (UNNES) developed <strong class="text-white">ZZLUXORA v10</strong>: a stage lighting console capable of real-time audio FFT DSP and Art-Net DMX transmission with zero perceptible latency.
+              My flagship skripsi project at Universitas Negeri Semarang (UNNES) developed <strong class="white-text">ZZLUXORA v10</strong>: a stage lighting console capable of real-time audio FFT DSP and Art-Net DMX transmission with zero perceptible latency.
             </p>
             <p>
-              In production, I operate live church portals like <strong class="text-white">GIA Deliksari</strong> on Cloudflare Workers + D1, and deploy multi-agent swarms using 176+ specialized skills across 4 CLI agent harnesses.
+              In production, I operate live church portals like <strong class="white-text">GIA Deliksari</strong> on Cloudflare Workers + D1, and deploy multi-agent swarms using 176+ specialized skills across 4 CLI agent harnesses.
             </p>
           </div>
         </div>
 
-        <!-- Right: 4 Skill Categorized Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="about-right">
           {stackCategories.map((cat) => (
-            <div
-              class="p-5 rounded-2xl bg-[#14141E] border border-[#222232] flex flex-col justify-between"
-            >
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF6B00]">
-                  {cat.highlight}
-                </span>
-                <h3 class="text-white font-bold text-sm mt-1 mb-3">
-                  {cat.category}
-                </h3>
-                <div class="flex flex-wrap gap-1.5">
-                  {cat.skills.map((s) => (
-                    <span class="text-[11px] px-2 py-0.5 rounded bg-[#0C0C10] text-[#A6A6BC] border border-[#222232]">
-                      {s}
-                    </span>
-                  ))}
-                </div>
+            <div class="stack-card">
+              <span class="stack-highlight">{cat.highlight}</span>
+              <h3 class="stack-title">{cat.category}</h3>
+              <div class="skill-pills">
+                {cat.skills.map((s) => (
+                  <span class="skill-pill">{s}</span>
+                ))}
               </div>
             </div>
           ))}
@@ -636,141 +430,63 @@ const projects: Project[] = [
       </div>
     </section>
 
-    <!-- ─── COMPREHENSIVE 12+ PROJECTS (QURIFOLIO BENTO) ──── -->
-    <section
-      id="projects"
-      class="px-6 sm:px-12 md:px-20 py-24 max-w-7xl mx-auto border-t border-[#222232]"
-      aria-label="Projects Showcase"
-    >
-      <!-- Section Header with Category Filters -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="flex flex-col gap-2">
-          <p class="text-xs font-bold tracking-wider uppercase text-[#FF6B00]">
-            Complete Portfolio
-          </p>
-          <h2 class="text-[clamp(32px,4vw,50px)] font-black tracking-[-2px] text-white">
-            Selected Works & Products.
-          </h2>
-          <p class="text-sm text-[#A6A6BC] max-w-xl">
+    <!-- ─── PROJECTS SHOWCASE ─── -->
+    <section id="projects" class="section-container" aria-label="Projects">
+      <div class="projects-header-row">
+        <div>
+          <span class="eyebrow">COMPLETE PORTFOLIO</span>
+          <h2>Selected Works & Products.</h2>
+          <p class="section-desc">
             12+ real projects from workspace D:\ANDREAS. Includes production deployments, skripsi hardware, and AI agent engines.
           </p>
         </div>
 
-        <!-- Interactive Category Filter Tabs -->
-        <div class="flex flex-wrap gap-2" id="filter-container">
-          <button
-            class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 bg-[#FF6B00] text-white shadow-md"
-            data-filter="all"
-          >
-            All (12)
-          </button>
-          <button
-            class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 bg-[#14141E] text-[#A6A6BC] hover:text-white border border-[#222232]"
-            data-filter="web"
-          >
-            Live Web (5)
-          </button>
-          <button
-            class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 bg-[#14141E] text-[#A6A6BC] hover:text-white border border-[#222232]"
-            data-filter="hardware"
-          >
-            Hardware & DSP (3)
-          </button>
-          <button
-            class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 bg-[#14141E] text-[#A6A6BC] hover:text-white border border-[#222232]"
-            data-filter="ai"
-          >
-            AI Swarms (2)
-          </button>
-          <button
-            class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-150 bg-[#14141E] text-[#A6A6BC] hover:text-white border border-[#222232]"
-            data-filter="media"
-          >
-            Media Tools (2)
-          </button>
+        <div class="filter-tabs" id="filter-container">
+          <button class="tab-btn active" data-filter="all">All (12)</button>
+          <button class="tab-btn" data-filter="web">Live Web (5)</button>
+          <button class="tab-btn" data-filter="hardware">Hardware & DSP (3)</button>
+          <button class="tab-btn" data-filter="ai">AI Swarms (2)</button>
+          <button class="tab-btn" data-filter="media">Media Tools (2)</button>
         </div>
       </div>
 
-      <!-- Projects Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
-        {projects.map((project) => (
-          <article
-            class="project-card flex flex-col justify-between p-7 rounded-[20px] bg-[#14141E]
-                   border border-[#222232] min-h-[360px] hover:border-[#FF6B00] transition-all duration-200 group"
-            data-category={project.category}
-          >
-            <!-- Top Content -->
-            <div class="flex flex-col gap-4">
-              <!-- Header with Letter badge & Live Indicator -->
-              <div class="flex items-center justify-between">
-                <div
-                  class="w-12 h-12 rounded-xl bg-[#0C0C10] border border-[#222232] flex items-center justify-center text-xl font-black"
-                  style={`color: ${project.letterColor};`}
-                  aria-hidden="true"
-                >
-                  {project.letter}
+      <div class="projects-grid" id="projects-grid">
+        {projects.map((p) => (
+          <article class="project-card" data-category={p.category}>
+            <div class="project-card-top">
+              <div class="project-card-head">
+                <div class="letter-badge" style={`color: ${p.letterColor}; border-color: ${p.letterColor}44;`}>
+                  {p.letter}
                 </div>
-
-                {project.liveUrl && (
-                  <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+                {p.liveUrl ? (
+                  <span class="live-indicator">
+                    <span class="live-dot"></span>
                     Live Production
                   </span>
-                )}
-                {!project.liveUrl && (
-                  <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-[#181824] text-[#73738A]">
-                    Source Code
-                  </span>
+                ) : (
+                  <span class="source-indicator">Source Code</span>
                 )}
               </div>
 
-              <!-- Title & Description -->
-              <div class="flex flex-col gap-1.5">
-                <h3 class="text-xl font-bold tracking-tight text-white group-hover:text-[#FF6B00] transition-colors">
-                  {project.name}
-                </h3>
-                <span class="text-xs font-semibold text-[#FF6B00]">
-                  {project.subtitle}
-                </span>
-                <p class="text-xs sm:text-[13px] leading-relaxed text-[#A6A6BC] mt-2 line-clamp-3">
-                  {project.description}
-                </p>
-              </div>
+              <h3 class="project-title">{p.name}</h3>
+              <span class="project-subtitle">{p.subtitle}</span>
+              <p class="project-desc">{p.description}</p>
             </div>
 
-            <!-- Bottom: Tech Pills & Actions -->
-            <div class="flex flex-col gap-4 mt-6 pt-4 border-t border-[#222232]">
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5">
-                {project.tags.map((t) => (
-                  <span class="px-2.5 py-1 rounded-md bg-[#0C0C10] text-[11px] font-medium text-[#A6A6BC] border border-[#222232]">
-                    {t}
-                  </span>
+            <div class="project-card-bottom">
+              <div class="project-tags">
+                {p.tags.map((t) => (
+                  <span class="project-tag">{t}</span>
                 ))}
               </div>
 
-              <!-- Action Links -->
-              <div class="flex items-center justify-between pt-1">
-                {project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-xs font-bold text-white hover:text-[#FF6B00] transition-colors"
-                  >
-                    Open Live App ↗
-                  </a>
+              <div class="project-links">
+                {p.liveUrl ? (
+                  <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" class="link-live">Open Live App ↗</a>
                 ) : (
-                  <span class="text-xs text-[#525266]">Hardware / Local App</span>
+                  <span class="link-faint">Hardware / Local</span>
                 )}
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-xs font-semibold text-[#73738A] hover:text-white transition-colors"
-                >
-                  Repository ↗
-                </a>
+                <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" class="link-repo">Repository ↗</a>
               </div>
             </div>
           </article>
@@ -778,110 +494,1070 @@ const projects: Project[] = [
       </div>
     </section>
 
-    <!-- ─── QURIFOLIO FOOTER & CONTACT ────────────────────── -->
-    <section
-      id="contact"
-      class="px-6 sm:px-12 md:px-20 py-24 bg-[#0C0C10] border-t border-[#222232]"
-      aria-label="Contact and Inquiry"
-    >
-      <div class="max-w-4xl mx-auto rounded-[28px] p-8 sm:p-14 bg-[#14141E] border border-[#222232] flex flex-col items-center text-center gap-6 shadow-2xl relative overflow-hidden">
-        <!-- Glow backing -->
-        <div
-          aria-hidden="true"
-          class="absolute -bottom-16 left-1/2 -translate-x-1/2 w-[500px] h-[300px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style="background: radial-gradient(ellipse at center, #FF6B0020 0%, transparent 70%);"
-        ></div>
-
-        <span class="text-xs font-bold uppercase tracking-widest text-[#FF6B00]">
-          Get in Touch
-        </span>
-        <h2 class="text-[clamp(32px,5vw,56px)] font-black tracking-[-2px] text-white leading-tight">
-          Let's build something remarkable together.
-        </h2>
-        <p class="text-base text-[#A6A6BC] max-w-xl">
+    <!-- ─── CONTACT SECTION ─── -->
+    <section id="contact" class="section-container" aria-label="Contact">
+      <div class="contact-card">
+        <span class="eyebrow">GET IN TOUCH</span>
+        <h2 class="contact-title">Let's build something remarkable together.</h2>
+        <p class="contact-desc">
           Whether you need a bespoke stage lighting controller, a high-performance web platform on Cloudflare, or an autonomous AI agent workflow: I'm open for collaborations.
         </p>
+        <a href="mailto:hello@zzdree.my.id" class="contact-btn">Send Email: hello@zzdree.my.id</a>
 
-        <!-- Main Email CTA -->
-        <a
-          href="mailto:hello@zzdree.my.id"
-          class="inline-flex items-center justify-center px-9 py-4
-                 bg-[#FF6B00] text-white text-base font-bold rounded-xl
-                 hover:bg-[#E65A00] active:scale-[0.98] transition-all duration-150
-                 shadow-[0_8px_30px_rgba(255,107,0,0.4)]
-                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#14141E]"
-        >
-          Send Email: hello@zzdree.my.id
-        </a>
-
-        <!-- Social Links Footer Row -->
-        <div class="flex flex-wrap items-center justify-center gap-6 pt-6 mt-4 border-t border-[#222232] w-full text-xs font-semibold text-[#A6A6BC]">
-          <a href="https://www.instagram.com/zzdree_/" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF6B00] transition-colors">
-            Instagram @zzdree_
-          </a>
-          <span class="text-[#3F3F46]">•</span>
-          <a href="https://www.threads.net/@zzdree_" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
-            Threads @zzdree_
-          </a>
-          <span class="text-[#3F3F46]">•</span>
-          <a href="https://github.com/zzdevxx" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
-            GitHub @zzdevxx
-          </a>
-          <span class="text-[#3F3F46]">•</span>
-          <a href="https://gitlab.com/zzdevxx" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
-            GitLab
-          </a>
-          <span class="text-[#3F3F46]">•</span>
-          <a href="https://codeberg.org/zzdevxx" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
-            Codeberg
-          </a>
+        <div class="contact-social-row">
+          <a href="https://www.instagram.com/zzdree_/" target="_blank" rel="noopener noreferrer">Instagram @zzdree_</a>
+          <span>•</span>
+          <a href="https://www.threads.net/@zzdree_" target="_blank" rel="noopener noreferrer">Threads @zzdree_</a>
+          <span>•</span>
+          <a href="https://github.com/zzdevxx" target="_blank" rel="noopener noreferrer">GitHub @zzdevxx</a>
+          <span>•</span>
+          <a href="https://gitlab.com/zzdevxx" target="_blank" rel="noopener noreferrer">GitLab</a>
+          <span>•</span>
+          <a href="https://codeberg.org/zzdevxx" target="_blank" rel="noopener noreferrer">Codeberg</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ─── SUB-FOOTER ────────────────────────────────────── -->
-  <footer
-    class="flex flex-col sm:flex-row items-center justify-between px-6 sm:px-12 md:px-20 h-24
-           border-t border-[#222232] gap-4 bg-[#08080C] text-xs text-[#73738A]"
-  >
-    <div class="flex items-center gap-2">
+  <!-- ─── FOOTER ─── -->
+  <footer class="site-footer">
+    <div class="footer-left">
       <span>© 2026 Andreas Restuawanta Christwara (zzdree)</span>
       <span>•</span>
       <span>Semarang, Indonesia</span>
     </div>
-    <div class="flex items-center gap-4">
-      <a href="/llms.txt" class="hover:text-[#A6A6BC] transition-colors">/llms.txt (AI Discovery)</a>
+    <div class="footer-right">
+      <a href="/llms.txt">/llms.txt (AI Discovery)</a>
       <span>•</span>
-      <span>Qurifolio Redesign • Astro 5 + Cloudflare</span>
+      <span>Astro 5 + Cloudflare Pages</span>
     </div>
   </footer>
+</Base>
 
-  <!-- Interactive Client-Side Category Filter -->
-  <script is:inline>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
+<style>
+  /* ── Page Wrapper & Layout ── */
+  .page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+  }
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => {
-          b.classList.remove('active', 'bg-[#FF6B00]', 'text-white', 'shadow-md');
-          b.classList.add('bg-[#14141E]', 'text-[#A6A6BC]', 'border', 'border-[#222232]');
-        });
-        btn.classList.add('active', 'bg-[#FF6B00]', 'text-white', 'shadow-md');
-        btn.classList.remove('bg-[#14141E]', 'text-[#A6A6BC]', 'border', 'border-[#222232]');
+  .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 24px;
+    border-top: 1px solid var(--border);
+  }
 
-        const filter = btn.getAttribute('data-filter');
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
 
-        projectCards.forEach((card) => {
-          const category = card.getAttribute('data-category');
-          if (filter === 'all' || category === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+  .section-header h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .white-text { color: var(--text); }
+
+  /* ── Hero ── */
+  .hero-section {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 130px 24px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    width: 100%;
+  }
+
+  .hero-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 680px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 107, 0, 0.1);
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    align-self: flex-start;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 5.5vw, 64px);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -1.5px;
+    color: var(--text);
+  }
+
+  .hero-title .highlight {
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .hero-desc strong {
+    color: var(--text);
+  }
+
+  .hero-desc code {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    background: rgba(255,107,0,0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 6px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(255, 107, 0, 0.35);
+    transition: all 0.15s;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent2);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding-top: 24px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--faint);
+    margin-top: 2px;
+  }
+
+  /* ── Portrait Card ── */
+  .hero-right {
+    flex-shrink: 0;
+    width: 380px;
+  }
+
+  .portrait-card {
+    border-radius: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 14px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+  }
+
+  .portrait-card:hover {
+    border-color: rgba(255, 107, 0, 0.5);
+  }
+
+  .portrait-photo-box {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-deep);
+  }
+
+  .portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.4s ease;
+  }
+
+  .portrait-card:hover .portrait-img {
+    transform: scale(1.04);
+  }
+
+  .location-badge {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(12, 12, 16, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    backdrop-filter: blur(8px);
+  }
+
+  .loc-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10B981;
+  }
+
+  .portrait-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 4px 4px;
+  }
+
+  .portrait-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .portrait-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .handle-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255, 107, 0, 0.15);
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    color: var(--accent);
+  }
+
+  .portrait-role {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .portrait-dock {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .portrait-dock a {
+    display: block;
+    text-align: center;
+    padding: 6px 0;
+    border-radius: 8px;
+    background: var(--bg-deep);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+
+  .portrait-dock a:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* ── Socials Section ── */
+  .socials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 36px;
+  }
+
+  .social-card {
+    border-radius: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .social-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+  }
+
+  .ig-card:hover { border-color: rgba(225, 48, 108, 0.6); }
+  .threads-card:hover { border-color: rgba(255, 255, 255, 0.5); }
+
+  .social-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .social-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .social-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #fff;
+  }
+
+  .ig-icon {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  }
+
+  .threads-icon {
+    background: #fff;
+    color: #000;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .social-title-group h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .social-handle {
+    font-size: 12px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .ig-badge {
+    background: rgba(225, 48, 108, 0.15);
+    border: 1px solid rgba(225, 48, 108, 0.3);
+    color: #E1306C;
+  }
+
+  .threads-badge {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text);
+  }
+
+  .category-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    align-self: flex-start;
+  }
+
+  .ig-pill { background: rgba(225, 48, 108, 0.1); color: #E1306C; }
+  .threads-pill { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+
+  .quote-box {
+    border-radius: 10px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .quote-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--faint);
+  }
+
+  .quote-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .ig-link { color: #E1306C; }
+  .threads-link { color: #3B82F6; }
+
+  /* ── Triple Cloud Git Sync Card ── */
+  .git-sync-card {
+    grid-column: 1 / -1;
+    border-radius: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .git-sync-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .git-sync-head h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .git-sync-head p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .sync-badge {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #10B981;
+    white-space: nowrap;
+  }
+
+  .forges-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .forge-item {
+    border-radius: 12px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+
+  .forge-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .forge-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .forge-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .forge-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--border);
+    color: var(--muted);
+  }
+
+  .forge-handle {
+    font-size: 12px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+
+  .forge-role {
+    font-size: 11px;
+    color: var(--faint);
+  }
+
+  /* ── About Section ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .about-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .about-left h2 {
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .about-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .about-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .stack-card {
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stack-highlight {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .stack-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .skill-pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ── Projects Section ── */
+  .projects-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .project-card {
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 320px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  }
+
+  .project-card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .project-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .letter-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--bg-deep);
+    border: 1px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+  }
+
+  .live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #10B981;
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10B981;
+    animation: pulse 2s infinite;
+  }
+
+  .source-indicator {
+    font-size: 11px;
+    color: var(--faint);
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--bg-deep);
+  }
+
+  .project-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .project-subtitle {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .project-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .project-card-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .project-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .project-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .link-live {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .link-live:hover { text-decoration: underline; }
+
+  .link-repo {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .link-repo:hover { color: var(--text); }
+
+  .link-faint {
+    color: var(--faint);
+    font-size: 11px;
+  }
+
+  /* ── Contact Section ── */
+  .contact-card {
+    border-radius: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 60px 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .contact-title {
+    font-size: clamp(28px, 4.5vw, 48px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    color: var(--text);
+    max-width: 650px;
+    line-height: 1.15;
+  }
+
+  .contact-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.6;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(255, 107, 0, 0.4);
+    margin-top: 8px;
+    transition: all 0.15s;
+  }
+
+  .contact-btn:hover {
+    background: var(--accent2);
+    transform: translateY(-2px);
+  }
+
+  .contact-social-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--faint);
+  }
+
+  .contact-social-row a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.15s;
+  }
+
+  .contact-social-row a:hover { color: var(--accent); }
+
+  /* ── Footer ── */
+  .site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 80px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-deep);
+    font-size: 12px;
+    color: var(--faint);
+  }
+
+  .footer-left, .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-right a {
+    color: var(--faint);
+    text-decoration: none;
+  }
+
+  .footer-right a:hover { color: var(--muted); }
+
+  /* ── Responsive Mobile (max-width: 900px) ── */
+  @media (max-width: 900px) {
+    .hero-container {
+      flex-direction: column-reverse;
+      text-align: center;
+      gap: 36px;
+    }
+
+    .hero-left {
+      align-items: center;
+      text-align: center;
+    }
+
+    .status-pill {
+      align-self: center;
+    }
+
+    .hero-ctas {
+      justify-content: center;
+    }
+
+    .stats-bar {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .hero-right {
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .portrait-photo-box {
+      height: 280px;
+    }
+
+    .socials-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .forges-row {
+      grid-template-columns: 1fr;
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .about-right {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-header-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .site-footer {
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+  }
+</style>
+
+<script is:inline>
+  // Category Filter Functionality
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const cards = document.querySelectorAll('.project-card');
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        if (filter === 'all' || cat === filter) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
       });
     });
-  </script>
-</Base>
+  });
+</script>

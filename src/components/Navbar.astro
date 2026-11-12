@@ -1,84 +1,155 @@
 ---
 const navLinks = [
   { label: 'Projects', href: '#projects' },
-  { label: 'About & Stack', href: '#about' },
+  { label: 'About',    href: '#about' },
   { label: 'Socials',  href: '#socials' },
   { label: 'Contact',  href: '#contact' },
 ];
 ---
 
-<header
-  class="fixed top-0 left-0 right-0 z-50 h-[76px] flex items-center justify-between
-         px-6 sm:px-12 md:px-20 border-b border-[#222232]/80 bg-[#0C0C10]/80 backdrop-blur-md"
->
-  <a
-    href="/"
-    class="text-[22px] font-bold tracking-[-0.5px] text-white flex items-center gap-1
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] rounded-md"
-  >
-    zzdree<span class="text-[#FF6B00] text-2xl leading-none">.</span>
-  </a>
+<header id="site-nav">
+  <a href="/" class="nav-logo">zzdree<span class="accent">.</span></a>
 
-  <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+  <nav aria-label="Primary navigation">
     {navLinks.map(({ label, href }) => (
-      <a
-        href={href}
-        class="text-[14px] font-medium text-[#A6A6BC] hover:text-white transition-colors duration-150
-               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] rounded-sm"
-      >
-        {label}
-      </a>
+      <a href={href}>{label}</a>
     ))}
   </nav>
 
-  <div class="flex items-center gap-4">
-    <button
-      id="theme-toggle"
-      class="relative flex items-center justify-center w-12 h-6 rounded-full
-             bg-[#181824] border border-[#2B2B3D] p-1
-             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
-      aria-label="Toggle theme"
-    >
-      <svg
-        id="theme-thumb"
-        width="22" height="22"
-        class="rounded-full transition-transform duration-300 ease-out"
-        style="transform: translateX(4px)"
-        fill="#FF6B00"
-      >
-        <circle cx="11" cy="11" r="10" />
-      </svg>
+  <div class="nav-right">
+    <button id="theme-toggle" aria-label="Toggle theme">
+      <span id="theme-icon">☀</span>
     </button>
-
-    <a
-      href="mailto:hello@zzdree.my.id"
-      class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold
-             bg-[#FF6B00]/10 text-[#FF6B00] border border-[#FF6B00]/30 hover:bg-[#FF6B00] hover:text-white
-             active:scale-[0.98] transition-all duration-150
-             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
-    >
-      Let's Talk →
-    </a>
+    <a href="mailto:hello@zzdree.my.id" class="nav-cta">Let's Talk →</a>
   </div>
 </header>
 
+<style>
+  #site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 80px;
+    background: rgba(12, 12, 16, 0.85);
+    border-bottom: 1px solid #222232;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background 0.3s;
+  }
+
+  :global(html.light) #site-nav {
+    background: rgba(250, 250, 249, 0.90);
+    border-bottom-color: #E4E4E7;
+  }
+
+  .nav-logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  :global(html.light) .nav-logo { color: #0A0A0F; }
+
+  .nav-logo .accent { color: #FF6B00; }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  nav a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #A6A6BC;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  nav a:hover { color: #fff; }
+  :global(html.light) nav a { color: #52525B; }
+  :global(html.light) nav a:hover { color: #0A0A0F; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  #theme-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #222232;
+    background: #14141E;
+    color: #FF6B00;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  #theme-toggle:hover { border-color: #FF6B00; }
+  :global(html.light) #theme-toggle { background: #fff; border-color: #E4E4E7; color: #FF6B00; }
+
+  .nav-cta {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 107, 0, 0.4);
+    background: rgba(255, 107, 0, 0.1);
+    color: #FF6B00;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+
+  .nav-cta:hover { background: #FF6B00; color: #fff; }
+
+  @media (max-width: 768px) {
+    #site-nav { padding: 0 20px; }
+    nav { display: none; }
+  }
+</style>
+
 <script>
   const btn = document.getElementById('theme-toggle');
-  const body = document.documentElement;
-  function getTheme() {
-    return localStorage.getItem('zzdree-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  }
-  function setTheme(theme) {
-    body.setAttribute('data-theme', theme);
-    localStorage.setItem('zzdree-theme', theme);
-    const thumb = document.getElementById('theme-thumb');
-    if (thumb) {
-      thumb.style.transform = theme === 'light' ? 'translateX(22px)' : 'translateX(4px)';
-      thumb.setAttribute('fill', theme === 'light' ? '#D94F00' : '#FF6B00');
+  const icon = document.getElementById('theme-icon');
+  const html = document.documentElement;
+
+  function updateIcon() {
+    if (icon) {
+      icon.textContent = html.classList.contains('light') ? '☾' : '☀';
     }
   }
+
   if (btn) {
-    btn.addEventListener('click', () => setTheme(getTheme() === 'light' ? 'dark' : 'light'));
+    btn.addEventListener('click', () => {
+      const isLight = html.classList.contains('light');
+      if (isLight) {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        localStorage.setItem('zzdree-theme', 'dark');
+      } else {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        localStorage.setItem('zzdree-theme', 'light');
+      }
+      updateIcon();
+    });
   }
-  document.addEventListener('DOMContentLoaded', () => setTheme(getTheme()));
+
+  updateIcon();
 </script>
