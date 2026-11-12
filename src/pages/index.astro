@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import Navbar from '../components/Navbar.astro';
 
 const stats = [
-  { value: '12+',  label: 'Production Projects' },
-  { value: '176+', label: 'AI Skills Mastered' },
-  { value: '4',    label: 'CLI Agent Swarms' },
-  { value: '4.1K+', label: 'Instagram Community' },
+  { value: '12',   label: 'Projects shipped' },
+  { value: '176',  label: 'Agent skills installed' },
+  { value: '4',    label: 'CLI harnesses running' },
+  { value: '4,163', label: 'Instagram followers' },
 ];
 
 const forges = [
@@ -227,8 +227,8 @@ const projects: Project[] = [
           </p>
 
           <div class="hero-ctas">
-            <a href="#projects" class="btn-primary">Explore Projects (12) ↓</a>
-            <a href="#socials" class="btn-secondary">Verified Socials</a>
+            <a href="#projects" class="btn-primary">See all 12 builds</a>
+            <a href="#socials" class="btn-secondary">Read the real bios</a>
           </div>
 
           <div class="stats-bar">
@@ -600,19 +600,15 @@ const projects: Project[] = [
     align-self: flex-start;
   }
 
+  /* This dot marks a real state (available for work), so it stays. The glow
+     and the endless pulse go: they were a second bid for the eye over a fact
+     that does not change. */
   .status-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: var(--led);
-    box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.14);
     flex-shrink: 0;
-    animation: led-pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes led-pulse {
-    0%, 100% { box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.14); }
-    50%      { box-shadow: 0 0 0 6px rgba(48, 209, 88, 0.04); }
   }
 
   .hero-title {
@@ -721,7 +717,7 @@ const projects: Project[] = [
   }
 
   .stat-label {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     color: var(--muted);
     line-height: 1.35;
