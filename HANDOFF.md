@@ -22,7 +22,7 @@ D:\ANDREAS\zzdree-web\
 │   ├── zzdree-landing.figcraft# Native FigCraft design source of truth
 │   ├── MIX-SPEC.md            # Written spec of the active Qurifolio x banklycs mix
 │   ├── qurifolio_original.png # Original Dribbble reference shot
-│   └── current_render.png     # Rendered design snapshot
+│   └── current_render.png     # Full-page 1440px snapshot, regenerate after any visible change
 ├── public\
 │   ├── avatar_original.jpg    # CRITICAL: Untouched original color photo (backup)
 │   ├── avatar_bw.png          # High-contrast editorial B&W photo used in hero
@@ -57,6 +57,17 @@ To verify changes before declaring done:
 npm run build              # Must complete with 1 static route and 0 errors
 npx wrangler deploy        # Deploys directly to Cloudflare
 curl -sI https://zzdree.my.id/ # Must return HTTP 200 OK
+```
+
+The design snapshot at `design/current_render.png` is a 1440px full-page
+capture. Regenerate it whenever the page changes visibly, or it stops being
+usable as a reference:
+
+```bash
+npx --yes serve dist/client -l 4351        # in another shell
+# Playwright: viewport 1440x1000, wait ~1.2s, force img loading=eager,
+# scroll to bottom and back, then screenshot with fullPage:true
+python -c "import struct;d=open('design/current_render.png','rb').read(33);print(struct.unpack('>II',d[16:24]))"
 ```
 
 ---
