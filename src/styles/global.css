@@ -1,47 +1,68 @@
 @import "tailwindcss";
 
-/* ── Dark (default) ── */
+/* ── Pure Dark Charcoal (Qurifolio Strict Match - ZERO Blue) ── */
 :root {
-  --bg:       #0C0C10;
-  --bg-card:  #14141E;
-  --bg-deep:  #0A0A0E;
-  --border:   #222232;
-  --text:     #FFFFFF;
-  --muted:    #A6A6BC;
-  --faint:    #73738A;
-  --accent:   #FF6B00;
-  --accent2:  #E65A00;
-  --green:    #10B981;
-  --blue:     #3B82F6;
-  --pink:     #E1306C;
-  transition: background-color 0.3s, color 0.3s;
+  --bg:          #111113;
+  --bg-card:     #18181B;
+  --bg-elevated: #202024;
+  --bg-deep:     #0D0D0F;
+  --border:      #2A2A2E;
+  --border-subtle: #202024;
+  --text:        #FFFFFF;
+  --muted:       #8E8E93;
+  --faint:       #636366;
+  --accent:      #FF6200;
+  --accent-glow: rgba(255, 98, 0, 0.2);
+  --accent2:     #E55800;
+  --green:       #10B981;
+  --blue:        #3B82F6;
+  --pink:        #E1306C;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* ── Light override ── */
+/* ── Light Mode Override ── */
 html.light {
-  --bg:       #FAFAF9;
-  --bg-card:  #FFFFFF;
-  --bg-deep:  #F3F4F6;
-  --border:   #E4E4E7;
-  --text:     #0A0A0F;
-  --muted:    #52525B;
-  --faint:    #A1A1AA;
+  --bg:          #F4F4F6;
+  --bg-card:     #FFFFFF;
+  --bg-elevated: #FAFAFB;
+  --bg-deep:     #EBEBED;
+  --border:      #E0E0E4;
+  --border-subtle: #ECECEF;
+  --text:        #111113;
+  --muted:       #636366;
+  --faint:       #8E8E93;
+  --accent:      #FF6200;
+  --accent-glow: rgba(255, 98, 0, 0.1);
+  --accent2:     #E55800;
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 html {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
   color: var(--text);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--text);
-  transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-::selection { background: rgba(255,107,0,0.25); color: #fff; }
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: #FF620040;
+  color: #FFFFFF;
+}
