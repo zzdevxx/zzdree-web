@@ -37,6 +37,11 @@
   --led-text-solid: #4ADE80;
   --cat-cyan:      #32ADE6;
   --cat-purple:    #BF5AF2;
+  --cat-web:       #6FB8F5;  --cat-web-bg:      rgba(50, 173, 230, 0.12);  --cat-web-line:      rgba(50, 173, 230, 0.38);
+  --cat-hardware:  #FFA05C;  --cat-hardware-bg: rgba(255, 98, 0, 0.12);    --cat-hardware-line: rgba(255, 98, 0, 0.38);
+  --cat-ai:        #C99CF8;  --cat-ai-bg:       rgba(191, 90, 242, 0.12);  --cat-ai-line:       rgba(191, 90, 242, 0.38);
+  --cat-media:     #6FD9A8;  --cat-media-bg:    rgba(48, 209, 88, 0.12);   --cat-media-line:    rgba(48, 209, 88, 0.38);
+  --tag-lead-fg:   #FFB27A;  --tag-lead-bg:     rgba(255, 98, 0, 0.18);
   --radius-card:   12px;
   --radius-btn:    9px;
   --radius-field:  7px;
@@ -57,6 +62,11 @@ html.light {
   --led-text-solid: #15803D;
   --brand-ig:      #B31450;
   --brand-threads: #1D4ED8;
+  --cat-web:       #0B63A8;  --cat-web-bg:      rgba(50, 173, 230, 0.10);  --cat-web-line:      rgba(11, 99, 168, 0.35);
+  --cat-hardware:  #B84400;  --cat-hardware-bg: rgba(255, 98, 0, 0.10);    --cat-hardware-line: rgba(184, 68, 0, 0.35);
+  --cat-ai:        #7B2FBF;  --cat-ai-bg:       rgba(191, 90, 242, 0.10);  --cat-ai-line:       rgba(123, 47, 191, 0.35);
+  --cat-media:     #16653C;  --cat-media-bg:    rgba(48, 209, 88, 0.10);   --cat-media-line:    rgba(22, 101, 60, 0.35);
+  --tag-lead-fg:   #8A2E00;  --tag-lead-bg:     rgba(255, 98, 0, 0.12);
 }
 
 /* Keyboard-only bypass of the nav. Hidden until focused, then pinned to the
