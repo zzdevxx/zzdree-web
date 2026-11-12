@@ -1,22 +1,27 @@
-## Development
+# AGENTS.md — Universal Agent Guide for zzdree-web
 
-When starting the dev server, use background mode:
+> **Platform Compatibility:** Claude Code (`CLAUDE.md`), Antigravity (`AGENTS.md`), Cursor (`.cursorrules`), OpenCode, and free-pi.
 
-```
-astro dev --background
-```
+## Mission & Scope
+You are maintaining or extending `zzdree-web`, the flagship personal landing page for **Andreas Restuawanta Christwara** (`zzdree`).
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## Core Invariants
+1. **Design System:** Strictly adhere to the pure dark charcoal palette (`#111113`, cards `#18181B`, border `#2A2A2E`, accent `#FF6200`). Do not add generic blue/purple neon gradients.
+2. **Anti-Slop Compliance:**
+   - No em dashes (`—`) in user-facing copy.
+   - Tabular numerals on all metric elements (`.tabular` or `tabular-nums`).
+   - 5-state interactive contract on all clickable components (default, hover, focus-visible, active, disabled).
+   - Real data only (no placeholder testimonials, fake metrics, or unverified claims).
+3. **Build & Deployment:**
+   - Build command: `npm run build`
+   - Output directory: `dist/client` (configured in `wrangler.jsonc`)
+   - Deployment: `npx wrangler deploy`
+   - Production URL: `https://zzdree.my.id`
+4. **Git Sync:** Triple cloud push to `origin` (GitHub), `gitlab`, and `codeberg`.
 
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+## Relevant Files
+- `src/pages/index.astro` — Main single-page application.
+- `src/styles/global.css` — CSS design tokens & theme overrides.
+- `src/components/Navbar.astro` — Fixed header and dark/light mode toggle.
+- `src/layouts/Base.astro` — Document skeleton & head tags.
+- `HANDOFF.md` — Detailed handoff notes and asset registry.

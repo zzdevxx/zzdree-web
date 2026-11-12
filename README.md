@@ -1,43 +1,80 @@
-# zzdree.my.id
+# zzdree.my.id — Personal Portfolio & Systems Hub
 
-Personal landing page for Andreas Restuawanta Christwara — builder of digital tools,
-agentic systems, and things that actually work.
+Personal landing page and digital hub for **Andreas Restuawanta Christwara** (`zzdree`) — Computer engineer, stage lighting architect (ZZLUXORA v10), fullstack developer, and multimedia specialist based in Semarang, Indonesia.
 
-**Live:** [zzdree.my.id](https://zzdree.my.id)
+- **Primary Domain:** [https://zzdree.my.id](https://zzdree.my.id) (Cloudflare SSL Active)
+- **Fallback URL:** [https://zzdree-web.zzdree.workers.dev](https://zzdree-web.zzdree.workers.dev)
+- **AI Discovery Profile:** [https://zzdree.my.id/llms.txt](https://zzdree.my.id/llms.txt)
 
-## Stack
+---
 
-| Layer    | Technology                             |
-|----------|----------------------------------------|
-| Framework| Astro 5 (static output)                |
-| Styling  | Tailwind CSS v4 (`@theme`)             |
-| Hosting  | Cloudflare Pages via Wrangler          |
-| Domain   | zzdree.my.id (IDWebhost → Cloudflare)  |
+## Architecture & Technology Stack
 
-## Development
+| Domain | Technology / Specification |
+|---|---|
+| **Core Framework** | Astro 5 (Static Output Mode) |
+| **Styling & Design System** | Tailwind CSS v4 (`@tailwindcss/vite`), Pure Charcoal Palette (`#111113`) |
+| **Hosting & Edge Delivery** | Cloudflare Pages / Workers Static Assets (`wrangler 4.x`) |
+| **Domain Registrar** | IDWebhost (Nameservers: `kallie.ns.cloudflare.com`, `merlin.ns.cloudflare.com`) |
+| **Triple Cloud Git Sync** | GitHub (`origin`), GitLab (`gitlab`), Codeberg (`codeberg`) via `@zzdevxx` |
+| **Design Source of Truth** | FigCraft native document (`design/zzdree-landing.figcraft`) |
+
+---
+
+## Design System & Anti-Slop Specification
+
+- **Aesthetic Direction:** Qurifolio Style (Pure Charcoal Grey & Tangerine Orange)
+- **Background Canvas:** `#111113` (Zero blue / navy / purple tint)
+- **Surface & Cards:** Solid Neutral Dark `#18181B` / `#202024` with crisp 1px borders (`#2A2A2E`)
+- **Accent Hue:** Radiant Tangerine Orange (`#FF6200` / `#FF6B00`)
+- **Typography:** Inter (Sans-serif display & body) + JetBrains Mono (Metadata & handles)
+- **Avatar Asset:** Editorial grade high-contrast black & white (`public/avatar_bw.png`), original preserved at `public/avatar_original.jpg`
+- **Quality Gates:** 100% compliant with Sovereign Anti-Slop Directive (Zero em dashes, tabular numerals on metrics, 5-state interactive contract).
+
+---
+
+## Featured Portfolio Showcase (12 Projects)
+
+1. **ZZLUXORA v10** — Flagship Skripsi Project (Stage lighting console, real-time audio FFT DSP, PySide6, 177 tests).
+2. **GIA Deliksari Web** — Production Church Portal live at [giadeliksari.my.id](https://giadeliksari.my.id) (Next.js 16, Cloudflare D1).
+3. **Banklycs Engine** — Worship lyrics engine managing 24,520 songs with ProPresenter 7 protobuf injection.
+4. **Jelajah Rembang** — Bilingual civic & tourism exploration portal for Rembang Regency (Astro 7, Cloudflare).
+5. **ESP32 Art-Net DMX** — Microcontroller transceiver firmware bridging Art-Net 4 UDP to RS-485 DMX512.
+6. **9Router & Proxy Farm** — Local AI multi-agent gateway with OpenAI-compatible REST API & 11.69B+ token history.
+7. **CBT Online School** — Live computer-based examination platform for PKBM Eagle School.
+8. **ZZ-Spectra 3D** — WebGL real-time 3D audio spectrum visualizer (Three.js r185).
+9. **Agent Memory Engine** — Cross-session episodic memory engine for AI coding agents with SQLite FTS5.
+10. **IP26 Live Production** — Auditorium broadcast multimedia pipeline at UNNES Semarang.
+11. **EraseDrop** — 100% client-side in-browser AI background remover.
+12. **Ciremai Cashier (POS)** — Real-time restaurant POS with Supabase cloud sync.
+
+---
+
+## Local Development & Commands
 
 ```bash
+# Install dependencies
 npm install
-npm run dev        # localhost:4321
-npm run build      # production build → dist/
-npm run preview    # preview dist/ locally
+
+# Start local development server (http://localhost:4321)
+npm run dev
+
+# Build for production (outputs static assets to dist/client)
+npm run build
+
+# Preview production build locally
+npm run preview
+
+# Deploy manually via Wrangler
+npx wrangler deploy
 ```
 
-## Deploy
+---
+
+## Multi-Remote Git Sync
 
 ```bash
-npx wrangler pages deploy dist --project-name zzdree-web
+git push origin main    # GitHub
+git push gitlab main    # GitLab
+git push codeberg main  # Codeberg
 ```
-
-Or push to `main` — Cloudflare Pages CI picks it up automatically once
-the project is connected.
-
-## DNS Setup (zzdree.my.id → Cloudflare Pages)
-
-1. Add CNAME `@` → `zzdree-web.pages.dev` in Cloudflare DNS
-2. Add custom domain `zzdree.my.id` in Cloudflare Pages settings
-3. SSL auto-provisioned by Cloudflare
-
-## Design
-
-FigCraft source: `design/zzdree-landing.figcraft`
