@@ -9,11 +9,13 @@
   --border:      #2A2A2E;
   --border-subtle: #202024;
   --text:        #FFFFFF;
-  --muted:       #8E8E93;
-  --faint:       #636366;
+  --muted:       #ABABB2;
+  --faint:       #9A9AA0;
   --accent:      #FF6200;
+  /* solid fill behind white text: darkened for WCAG AA on 13-15px labels */
+  --accent-solid: #C24700;
   --accent-glow: rgba(255, 98, 0, 0.2);
-  --accent2:     #E55800;
+  --accent2:     #B84400;
   --green:       #10B981;
   --blue:        #3B82F6;
   --pink:        #E1306C;
@@ -29,6 +31,10 @@
   --stroke-soft:   #232327;
   --led:           #30D158;
   --led-dim:       #14291C;
+  --brand-ig:      #FF5C93;
+  --brand-threads: #60A5FA;
+  --led-text:      #30D158;
+  --led-text-solid: #4ADE80;
   --cat-cyan:      #32ADE6;
   --cat-purple:    #BF5AF2;
   --radius-card:   12px;
@@ -47,6 +53,10 @@ html.light {
   --stroke:      #DEDEE3;
   --stroke-soft: #E8E8EC;
   --led-dim:     #E4F8EA;
+  --led-text:    #1A7F37;
+  --led-text-solid: #15803D;
+  --brand-ig:      #B31450;
+  --brand-threads: #1D4ED8;
 }
 
 /* ── Light Mode Override ── */
@@ -58,11 +68,12 @@ html.light {
   --border:      #E0E0E4;
   --border-subtle: #ECECEF;
   --text:        #111113;
-  --muted:       #636366;
-  --faint:       #8E8E93;
-  --accent:      #FF6200;
+  --muted:       #4A4A52;
+  --faint:       #5C5C64;
+  --accent:      #B84400;
+  --accent-solid: #C24700;
   --accent-glow: rgba(255, 98, 0, 0.1);
-  --accent2:     #E55800;
+  --accent2:     #A33D00;
 }
 
 *, *::before, *::after {

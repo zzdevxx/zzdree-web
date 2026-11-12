@@ -475,7 +475,7 @@ const projects: Project[] = [
           <article class="project-card" data-category={p.category} data-search={`${p.name} ${p.subtitle} ${p.description} ${p.tags.join(' ')}`.toLowerCase()}>
             <div class="project-card-top">
               <div class="project-card-head">
-                <div class="letter-badge" style={`color: ${p.letterColor}; border-color: ${p.letterColor}44;`}>
+                <div class="letter-badge" style={`background: ${p.letterColor}; border-color: ${p.letterColor};`}>
                   {p.letter}
                 </div>
                 {p.liveUrl ? (
@@ -638,7 +638,7 @@ const projects: Project[] = [
     border-radius: 999px;
     background: var(--bg-card);
     border: 1px solid var(--stroke);
-    color: #B0B0B6;
+    color: var(--muted);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.2px;
@@ -703,7 +703,7 @@ const projects: Project[] = [
     justify-content: center;
     height: 44px;
     padding: 0 24px;
-    background: var(--accent);
+    background: var(--accent-solid);
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 700;
@@ -726,7 +726,7 @@ const projects: Project[] = [
     padding: 0 22px;
     background: var(--bg-card);
     border: 1px solid var(--stroke);
-    color: #D1D1D6;
+    color: var(--muted);
     font-size: 13px;
     font-weight: 600;
     border-radius: var(--radius-btn);
@@ -903,7 +903,7 @@ const projects: Project[] = [
   }
 
   .portrait-dock a:hover {
-    background: var(--accent);
+    background: var(--accent-solid);
     color: #FFFFFF;
   }
 
@@ -991,7 +991,7 @@ const projects: Project[] = [
   .ig-badge {
     background: rgba(225, 48, 108, 0.15);
     border: 1px solid rgba(225, 48, 108, 0.3);
-    color: #E1306C;
+    color: var(--brand-ig);
   }
 
   .threads-badge {
@@ -1008,8 +1008,8 @@ const projects: Project[] = [
     align-self: flex-start;
   }
 
-  .ig-pill { background: rgba(225, 48, 108, 0.1); color: #E1306C; }
-  .threads-pill { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+  .ig-pill { background: rgba(225, 48, 108, 0.1); color: var(--brand-ig); }
+  .threads-pill { background: rgba(59, 130, 246, 0.1); color: var(--brand-threads); }
 
   .quote-box {
     border-radius: 10px;
@@ -1047,8 +1047,8 @@ const projects: Project[] = [
     transition: opacity 0.15s;
   }
 
-  .ig-link { color: #E1306C; }
-  .threads-link { color: #3B82F6; }
+  .ig-link { color: var(--brand-ig); }
+  .threads-link { color: var(--brand-threads); }
 
   /* ── Triple Cloud Git Sync Card ── */
   .git-sync-card {
@@ -1084,7 +1084,7 @@ const projects: Project[] = [
   .sync-badge {
     background: rgba(16, 185, 129, 0.15);
     border: 1px solid rgba(16, 185, 129, 0.3);
-    color: #10B981;
+    color: var(--led-text-solid);
     white-space: nowrap;
   }
 
@@ -1307,7 +1307,7 @@ const projects: Project[] = [
   .tab-btn:hover { color: var(--text); }
 
   .tab-btn.active {
-    background: var(--accent);
+    background: var(--accent-solid);
     color: #FFFFFF;
     font-weight: 700;
   }
@@ -1364,13 +1364,19 @@ const projects: Project[] = [
     width: 30px;
     height: 30px;
     border-radius: 7px;
-    background: var(--bg-deep);
     border: 1px solid;
+    color: #000000;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 900;
     font-size: 13px;
+  }
+
+  /* Category hues are mid-tone, so a near-black glyph reads on every
+     one of them in both themes. White does not. */
+  :global(html.light) .letter-badge {
+    filter: none;
   }
 
   .live-indicator {
@@ -1384,7 +1390,7 @@ const projects: Project[] = [
     font-size: 8px;
     font-weight: 700;
     letter-spacing: 0.5px;
-    color: var(--led);
+    color: var(--led-text);
   }
 
   .live-dot {
@@ -1403,7 +1409,7 @@ const projects: Project[] = [
     font-size: 8px;
     font-weight: 700;
     letter-spacing: 0.5px;
-    color: var(--faint);
+    color: var(--muted);
   }
 
   .projects-empty {
@@ -1522,7 +1528,7 @@ const projects: Project[] = [
     align-items: center;
     justify-content: center;
     padding: 14px 32px;
-    background: var(--accent);
+    background: var(--accent-solid);
     color: #FFFFFF;
     font-size: 15px;
     font-weight: 700;
