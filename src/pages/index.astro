@@ -140,7 +140,7 @@ const projects: Project[] = [
       'Computer-based testing and examination platform developed for PKBM Eagle School with secure session management and Cloudflare D1 storage.',
     tags: ['Next.js 15', 'React 19', 'Cloudflare D1', 'Auth'],
     liveUrl: 'https://cbt-online.zzdree.workers.dev',
-    repoUrl: 'https://github.com/zzdevxx/cbt-online',
+
   },
   {
     id: 'zz-spectra',
@@ -150,8 +150,7 @@ const projects: Project[] = [
     description:
       'Real-time 3D audio spectrum visualizer in the browser utilizing Three.js WebGPU shaders and Web Audio API for responsive frequency analysis.',
     tags: ['Three.js r185', 'Vite 8', 'WebGL', 'Web Audio'],
-    liveUrl: 'https://zzdevxx.github.io/zz-spectra',
-    repoUrl: 'https://github.com/zzdevxx/zz-spectra',
+
   },
   {
     id: 'agent-memory',
@@ -161,7 +160,7 @@ const projects: Project[] = [
     description:
       'Persistent memory engine for AI coding agents across sessions and machines. Markdown source-of-truth mirrored with SQLite FTS5 search index.',
     tags: ['Python', 'SQLite FTS5', 'Git Hooks', 'CLI'],
-    repoUrl: 'https://github.com/zzdevxx/agent-memory',
+    repoUrl: 'https://github.com/zzdevxx/kana-memory',
   },
   {
     id: 'ip26-production',
@@ -463,12 +462,16 @@ const projects: Project[] = [
                 ))}
               </div>
 
-              <div class="project-links">
-                {p.liveUrl && (
-                  <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" class="link-live">Live site</a>
-                )}
-                <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" class="link-repo">Source</a>
-              </div>
+              {(p.liveUrl || p.repoUrl) && (
+                <div class="project-links">
+                  {p.liveUrl && (
+                    <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" class="link-live">Live site</a>
+                  )}
+                  {p.repoUrl && (
+                    <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" class="link-repo">Source</a>
+                  )}
+                </div>
+              )}
             </div>
           </article>
         ))}
@@ -1432,6 +1435,7 @@ const projects: Project[] = [
     justify-content: space-between;
     font-size: 12px;
     font-weight: 600;
+    margin-top: auto;
   }
 
   .link-live {
