@@ -76,6 +76,13 @@ curl -sI https://zzdree.my.id/ # Must return HTTP 200 OK
 - Canvas `#0A0A0F`, card `#141417`, border `#2A2A2E`, aksen tunggal orange `#FF6200`
 - Hero 2 kolom dengan portrait card, About 2 kolom, grid proyek 3 kolom
 
+**Kontrak warna aksen (jangan disatukan lagi):**
+- `--accent` = hue orange untuk teks, border, dan label. Di mode terang bernilai `#B84400` karena `#FF6200` gagal AA di latar putih.
+- `--accent-solid` = orange yang digelapkan (`#C24700`) khusus untuk mengisi tombol yang memuat teks putih. Jangan pakai `--accent-solid` sebagai warna teks.
+- Alasan: putih di atas `#FF6200` hanya mencapai 3.0:1, di bawah ambang WCAG AA 4.5:1 untuk label 13-15px.
+
+**Status aksesibilitas (terverifikasi):** seluruh 261 node teks lolos WCAG AA di tema terang dan gelap pada lebar 1440 dan 390, tanpa overflow horizontal. Audit ulang dengan Playwright bila token diubah.
+
 **Yang diambil dari banklycs:**
 - Brand badge `[Z]` di navbar, tombol GitHub outline
 - Status pill dengan LED hijau berdenyut di permukaan gelap
