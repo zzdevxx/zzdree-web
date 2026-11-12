@@ -20,6 +20,7 @@ D:\ANDREAS\zzdree-web\
 ├── package.json               # Dependencies (@astrojs/cloudflare, tailwindcss v4)
 ├── design\
 │   ├── zzdree-landing.figcraft# Native FigCraft design source of truth
+│   ├── MIX-SPEC.md            # Written spec of the active Qurifolio x banklycs mix
 │   ├── qurifolio_original.png # Original Dribbble reference shot
 │   └── current_render.png     # Rendered design snapshot
 ├── public\
@@ -41,7 +42,7 @@ D:\ANDREAS\zzdree-web\
 ## 3. Important Invariants (DO NOT BREAK)
 1. **Never overwrite `public/avatar_original.jpg`**: This is the owner's original photo backup.
 2. **Assets Directory in `wrangler.jsonc`**: Must remain `"./dist/client"`. Setting it to `"./dist"` breaks routing with 404 because Astro puts client assets under `dist/client/`.
-3. **No Blue/Indigo Palette Regressions**: The user explicitly rejected blue/navy tones. Keep the canvas pure charcoal (`#111113`) with orange accents (`#FF6200`).
+3. **No Blue/Indigo Palette Regressions**: The user explicitly rejected blue/navy tones. Keep the canvas pure charcoal (`#0A0A0F` / `#111113`) with orange accents (`#FF6200`). The Pro7 blue `#007AFF` must never become a surface colour.
 4. **Triple Cloud Remote Sync**: Push commits to all 3 remotes (`origin`, `gitlab`, `codeberg`) via `@zzdevxx`.
 5. **Real Social Information**:
    - Instagram: `@zzdree_`, 4,163 Followers, `"JESUS IS KING OF KINGS!" Proverbs 21:21 • Part of @rembang.raceway`
@@ -57,3 +58,55 @@ npm run build              # Must complete with 1 static route and 0 errors
 npx wrangler deploy        # Deploys directly to Cloudflare
 curl -sI https://zzdree.my.id/ # Must return HTTP 200 OK
 ```
+
+---
+
+## 5. Design System: Qurifolio x banklycs Mix (SELESAI & LIVE)
+
+> **Keputusan pemilik:** percobaan adopsi penuh gaya ProPresenter 7 (commit `eccff3e`)
+> **ditolak** dan sudah di-revert (`844e6b7`). Layout asli Qurifolio dipertahankan; dari
+> `banklycs-download` hanya diambil komponen yang punya nilai fungsional.
+
+**Sumber kebenaran desain:**
+- Frame FigCraft: `zzdree Mix (Qurifolio x banklycs) 1440` (id `4294967377`) di `design/zzdree-landing.figcraft`
+- Spesifikasi tertulis: `design/MIX-SPEC.md`
+- Frame lama `Landing Page - Desktop 1440` (id `2`) dan frame Pro7 (id `4294967358`) dibiarkan utuh sebagai referensi historis, jangan dihapus
+
+**Yang dipertahankan dari desain awal:**
+- Canvas `#0A0A0F`, card `#141417`, border `#2A2A2E`, aksen tunggal orange `#FF6200`
+- Hero 2 kolom dengan portrait card, About 2 kolom, grid proyek 3 kolom
+
+**Yang diambil dari banklycs:**
+- Brand badge `[Z]` di navbar, tombol GitHub outline
+- Status pill dengan LED hijau berdenyut di permukaan gelap
+- 4 stat card berbingkai dengan angka tabular
+- Console toolbar projects: search live, segmented tabs, counter LED
+- Badge mono uppercase `LIVE` / `SOURCE` di kartu proyek
+
+**Token baru di `global.css`:** `--mono`, `--canvas`, `--panel`, `--panel-head`,
+`--field`, `--stroke`, `--stroke-soft`, `--led`, `--led-dim`, `--cat-cyan`,
+`--cat-purple`, `--radius-card/btn/field/badge`, `--container`, `--gutter`,
+plus utility `.container-mix`, `.mono-label`, `.led-dot`, `.tabular-num`.
+
+**Perilaku projects section (`src/pages/index.astro`):**
+- Filter kategori dan search berjalan bersamaan (AND), bukan saling menimpa
+- Shortcut `/` memfokuskan search, `Escape` mengosongkan dan mengembalikan 12 kartu
+- Counter teks ikut berubah (`N projects`) dan empty state muncul saat 0 hasil
+- Setiap kartu punya atribut `data-search` yang menggabungkan nama, subtitle, deskripsi, dan tag
+
+**Yang sengaja TIDAK diadopsi:** palet biru Pro7 (`#007AFF`) sebagai warna permukaan,
+Acrylic glassmorphism berat, Live Console Simulator penuh, dan analogi navigasi Sidebar.
+Alasannya: bertentangan dengan invariant #3 dan menutupi identitas visual pemilik.
+
+**Verifikasi yang sudah dilakukan:**
+- `npm run build` sukses, 1 route, 0 error
+- Filter 12 -> 3 (hardware), search `cloudflare` dalam hardware -> 0 hasil
+- Search `zzluxora` -> 1 hasil, tanpa hasil -> empty state tampil
+- `Escape` reset ke 12, `/` memfokuskan search
+- Mode terang: header dan profile card sudah diperbaiki kontrasnya
+- Mobile 390px: 0 px overflow horizontal, toolbar jadi 2 baris
+
+**Catatan terbuka:** lima tab filter tidak muat penuh di 390px dan perlu di-scroll
+horizontal. Ini perilaku yang dipilih, bukan bug. Kalau ingin diringkas di mobile,
+ubah label jadi `All / Web / Hardware / Lainnya` pada breakpoint 900px.
+

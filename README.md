@@ -23,13 +23,15 @@ Personal landing page and digital hub for **Andreas Restuawanta Christwara** (`z
 
 ## Design System & Anti-Slop Specification
 
-- **Aesthetic Direction:** Qurifolio Style (Pure Charcoal Grey & Tangerine Orange)
-- **Background Canvas:** `#111113` (Zero blue / navy / purple tint)
-- **Surface & Cards:** Solid Neutral Dark `#18181B` / `#202024` with crisp 1px borders (`#2A2A2E`)
-- **Accent Hue:** Radiant Tangerine Orange (`#FF6200` / `#FF6B00`)
-- **Typography:** Inter (Sans-serif display & body) + JetBrains Mono (Metadata & handles)
+- **Aesthetic Direction:** Qurifolio Style (Pure Charcoal Grey & Tangerine Orange) with functional components ported from the banklycs ProPresenter 7 console portal. Full spec in `design/MIX-SPEC.md`.
+- **Background Canvas:** `#0A0A0F` (Zero blue / navy / purple tint). Pro7 blue `#007AFF` is never used as a surface colour.
+- **Surface & Cards:** Panel `#141417`, field `#1C1C1F`, elevated `#202024`, with crisp 1px borders (`#2A2A2E`)
+- **Accent Hue:** Radiant Tangerine Orange (`#FF6200` / `#E55800` hover) as the single accent
+- **Status System:** LED green `#30D158` for live/pulse indicators, category accents `#32ADE6` and `#BF5AF2` only as per-category labels
+- **Typography:** Inter (Sans-serif display & body) + JetBrains Mono (metadata, console labels, counters)
+- **Console Components:** brand badge `[Z]`, LED status pill, glass stat cards, projects console toolbar with live search and segmented tabs
 - **Avatar Asset:** Editorial grade high-contrast black & white (`public/avatar_bw.png`), original preserved at `public/avatar_original.jpg`
-- **Quality Gates:** 100% compliant with Sovereign Anti-Slop Directive (Zero em dashes, tabular numerals on metrics, 5-state interactive contract).
+- **Quality Gates:** 100% compliant with Sovereign Anti-Slop Directive (Zero em dashes, tabular numerals on metrics, 5-state interactive contract, WCAG 2.2 AA focus-visible).
 
 ---
 
