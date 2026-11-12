@@ -432,27 +432,47 @@ const projects: Project[] = [
 
     <!-- ─── PROJECTS SHOWCASE ─── -->
     <section id="projects" class="section-container" aria-label="Projects">
-      <div class="projects-header-row">
-        <div>
-          <span class="eyebrow">COMPLETE PORTFOLIO</span>
-          <h2>Selected Works & Products.</h2>
-          <p class="section-desc">
-            12+ real projects from workspace D:\ANDREAS. Includes production deployments, skripsi hardware, and AI agent engines.
-          </p>
+      <div class="section-header">
+        <span class="mono-label">PRODUCTION SYSTEMS</span>
+        <h2>Selected Works & Products.</h2>
+        <p class="section-desc">
+          12+ real projects shipped from the workspace. Production deployments, skripsi hardware, and AI agent engines.
+        </p>
+      </div>
+
+      <div class="console-toolbar">
+        <div class="console-search">
+          <svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5" />
+            <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <input
+            id="project-search"
+            type="search"
+            class="console-input"
+            placeholder="Cari project, stack, kategori..."
+            aria-label="Cari project"
+            autocomplete="off"
+          />
         </div>
 
-        <div class="filter-tabs" id="filter-container">
-          <button class="tab-btn active" data-filter="all">All (12)</button>
-          <button class="tab-btn" data-filter="web">Live Web (5)</button>
-          <button class="tab-btn" data-filter="hardware">Hardware & DSP (3)</button>
-          <button class="tab-btn" data-filter="ai">AI Swarms (2)</button>
-          <button class="tab-btn" data-filter="media">Media Tools (2)</button>
+        <div class="filter-tabs" id="filter-container" role="tablist" aria-label="Filter kategori project">
+          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All (12)</button>
+          <button class="tab-btn" data-filter="web" role="tab" aria-selected="false">Web (5)</button>
+          <button class="tab-btn" data-filter="hardware" role="tab" aria-selected="false">Hardware (3)</button>
+          <button class="tab-btn" data-filter="ai" role="tab" aria-selected="false">AI (2)</button>
+          <button class="tab-btn" data-filter="media" role="tab" aria-selected="false">Media (2)</button>
+        </div>
+
+        <div class="console-count">
+          <span class="led-dot"></span>
+          <span class="tabular-num" id="project-count">12 projects</span>
         </div>
       </div>
 
       <div class="projects-grid" id="projects-grid">
         {projects.map((p) => (
-          <article class="project-card" data-category={p.category}>
+          <article class="project-card" data-category={p.category} data-search={`${p.name} ${p.subtitle} ${p.description} ${p.tags.join(' ')}`.toLowerCase()}>
             <div class="project-card-top">
               <div class="project-card-head">
                 <div class="letter-badge" style={`color: ${p.letterColor}; border-color: ${p.letterColor}44;`}>
@@ -461,10 +481,10 @@ const projects: Project[] = [
                 {p.liveUrl ? (
                   <span class="live-indicator">
                     <span class="live-dot"></span>
-                    Live Production
+                    LIVE
                   </span>
                 ) : (
-                  <span class="source-indicator">Source Code</span>
+                  <span class="source-indicator">SOURCE</span>
                 )}
               </div>
 
@@ -482,16 +502,20 @@ const projects: Project[] = [
 
               <div class="project-links">
                 {p.liveUrl ? (
-                  <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" class="link-live">Open Live App ↗</a>
+                  <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" class="link-live">Open live app</a>
                 ) : (
-                  <span class="link-faint">Hardware / Local</span>
+                  <span class="link-faint">Hardware / local</span>
                 )}
-                <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" class="link-repo">Repository ↗</a>
+                <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" class="link-repo">Repository</a>
               </div>
             </div>
           </article>
         ))}
       </div>
+
+      <p class="projects-empty" id="projects-empty" hidden>
+        Tidak ada project yang cocok.
+      </p>
     </section>
 
     <!-- ─── CONTACT SECTION ─── -->
@@ -552,27 +576,29 @@ const projects: Project[] = [
 
   .eyebrow {
     display: inline-block;
-    font-size: 11px;
+    font-family: var(--mono);
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
     color: var(--accent);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .section-header h2 {
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 900;
+    font-size: clamp(26px, 3.4vw, 34px);
+    font-weight: 800;
     letter-spacing: -1px;
     color: var(--text);
     margin-bottom: 8px;
+    line-height: 1.15;
   }
 
   .section-desc {
-    font-size: 14px;
+    font-size: 13px;
     color: var(--muted);
     max-width: 600px;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
   .white-text { color: var(--text); }
@@ -608,27 +634,30 @@ const projects: Project[] = [
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
+    padding: 7px 14px 7px 12px;
     border-radius: 999px;
-    background: rgba(255, 98, 0, 0.1);
-    border: 1px solid rgba(255, 98, 0, 0.25);
-    color: var(--accent);
-    font-size: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--stroke);
+    color: #B0B0B6;
+    font-size: 11px;
     font-weight: 600;
+    letter-spacing: 0.2px;
     align-self: flex-start;
   }
 
   .status-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 2s infinite;
+    background: var(--led);
+    box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.14);
+    flex-shrink: 0;
+    animation: led-pulse 2s ease-in-out infinite;
   }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.85); }
+  @keyframes led-pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.14); }
+    50%      { box-shadow: 0 0 0 6px rgba(48, 209, 88, 0.04); }
   }
 
   .hero-title {
@@ -672,15 +701,16 @@ const projects: Project[] = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 13px 26px;
+    height: 44px;
+    padding: 0 24px;
     background: var(--accent);
     color: #FFFFFF;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    border-radius: 10px;
+    border-radius: var(--radius-btn);
     text-decoration: none;
-    box-shadow: 0 4px 18px rgba(255, 98, 0, 0.35);
-    transition: all 0.15s;
+    box-shadow: 0 4px 18px rgba(255, 98, 0, 0.3);
+    transition: background 0.15s, transform 0.15s;
   }
 
   .btn-primary:hover {
@@ -692,15 +722,16 @@ const projects: Project[] = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 13px 26px;
+    height: 44px;
+    padding: 0 22px;
     background: var(--bg-card);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 14px;
+    border: 1px solid var(--stroke);
+    color: #D1D1D6;
+    font-size: 13px;
     font-weight: 600;
-    border-radius: 10px;
+    border-radius: var(--radius-btn);
     text-decoration: none;
-    transition: all 0.15s;
+    transition: border-color 0.15s, color 0.15s;
   }
 
   .btn-secondary:hover {
@@ -711,31 +742,34 @@ const projects: Project[] = [
   .stats-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    padding-top: 22px;
-    margin-top: 6px;
-    border-top: 1px solid var(--border);
+    gap: 10px;
+    margin-top: 8px;
   }
 
   .stat-item {
     display: flex;
     flex-direction: column;
+    gap: 3px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--stroke);
   }
 
   .stat-num {
-    font-size: 26px;
-    font-weight: 900;
+    font-size: 22px;
+    font-weight: 800;
     color: var(--text);
-    letter-spacing: -0.5px;
+    letter-spacing: -0.6px;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
   }
 
   .stat-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--faint);
-    margin-top: 2px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.35;
   }
 
   /* ── Portrait Card ── */
@@ -787,7 +821,7 @@ const projects: Project[] = [
     gap: 6px;
     padding: 6px 12px;
     border-radius: 8px;
-    background: rgba(17, 17, 19, 0.9);
+    background: rgba(17, 17, 19, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.15);
     font-size: 11px;
     font-weight: 600;
@@ -799,7 +833,16 @@ const projects: Project[] = [
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #10B981;
+    background: var(--led);
+  }
+
+  .portrait-photo-box {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #141417;
   }
 
   .portrait-info {
@@ -1183,70 +1226,131 @@ const projects: Project[] = [
   }
 
   /* ── Projects Section ── */
-  .projects-header-row {
+  .console-toolbar {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 36px;
+    gap: 12px;
     flex-wrap: wrap;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    margin-bottom: 28px;
   }
+
+  .console-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 240px;
+    max-width: 300px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    width: 13px;
+    height: 13px;
+    color: var(--faint);
+    pointer-events: none;
+  }
+
+  .console-input {
+    width: 100%;
+    height: 32px;
+    padding: 0 10px 0 31px;
+    border-radius: var(--radius-field);
+    background: var(--field);
+    border: 1px solid var(--stroke-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .console-input::placeholder { color: #6B6B72; }
+  .console-input:focus { border-color: var(--accent); }
+
+  .console-input::-webkit-search-cancel-button { display: none; }
 
   .filter-tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: var(--radius-field);
+    background: var(--panel-head);
+    border: 1px solid var(--stroke);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
+  .filter-tabs::-webkit-scrollbar { display: none; }
+
   .tab-btn {
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    height: 26px;
+    padding: 0 12px;
+    border-radius: 5px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
     color: var(--muted);
+    white-space: nowrap;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: color 0.1s, background 0.1s;
   }
 
   .tab-btn:hover { color: var(--text); }
 
   .tab-btn.active {
     background: var(--accent);
-    border-color: var(--accent);
     color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(255, 98, 0, 0.35);
+    font-weight: 700;
+  }
+
+  .console-count {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
   }
 
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 16px;
   }
 
   .project-card {
-    border-radius: 16px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 22px;
+    border-radius: var(--radius-card);
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    padding: 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 320px;
-    transition: all 0.25s ease;
+    gap: 14px;
+    min-height: 260px;
+    transition: border-color 0.18s, transform 0.18s;
   }
 
   .project-card:hover {
     border-color: var(--accent);
     transform: translateY(-3px);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
   }
 
   .project-card-top {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .project-card-head {
@@ -1257,45 +1361,59 @@ const projects: Project[] = [
   }
 
   .letter-badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
     background: var(--bg-deep);
     border: 1px solid;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 900;
-    font-size: 16px;
+    font-size: 13px;
   }
 
   .live-indicator {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 700;
+    gap: 5px;
     padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, 0.15);
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    color: #10B981;
+    border-radius: var(--radius-badge);
+    background: var(--led-dim);
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--led);
   }
 
   .live-dot {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
-    background: #10B981;
-    animation: pulse 2s infinite;
+    background: var(--led);
+    flex-shrink: 0;
   }
 
   .source-indicator {
-    font-size: 11px;
-    color: var(--faint);
     padding: 3px 8px;
-    border-radius: 6px;
-    background: var(--bg-deep);
+    border-radius: var(--radius-badge);
+    background: var(--bg-elevated);
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--faint);
+  }
+
+  .projects-empty {
+    margin-top: 20px;
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--faint);
+    border: 1px dashed var(--stroke);
+    border-radius: var(--radius-card);
   }
 
   .project-title {
@@ -1524,9 +1642,22 @@ const projects: Project[] = [
       grid-template-columns: 1fr;
     }
 
-    .projects-header-row {
-      flex-direction: column;
-      align-items: flex-start;
+    .console-toolbar {
+      gap: 10px;
+    }
+
+    .console-search {
+      max-width: none;
+      flex: 1 1 100%;
+    }
+
+    .filter-tabs {
+      flex: 1 1 100%;
+      justify-content: flex-start;
+    }
+
+    .console-count {
+      margin-left: auto;
     }
 
     .site-footer {
@@ -1539,25 +1670,79 @@ const projects: Project[] = [
 </style>
 
 <script is:inline>
-  // Category Filter Functionality
-  const tabButtons = document.querySelectorAll('.tab-btn');
-  const cards = document.querySelectorAll('.project-card');
+  // Project filter + live search + counter
+  (function initProjectConsole() {
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.project-card');
+    const search = document.getElementById('project-search');
+    const countEl = document.getElementById('project-count');
+    const emptyEl = document.getElementById('projects-empty');
 
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      tabButtons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+    let activeFilter = 'all';
+    let query = '';
 
-      const filter = btn.getAttribute('data-filter');
+    function apply() {
+      let visible = 0;
 
       cards.forEach((card) => {
         const cat = card.getAttribute('data-category');
-        if (filter === 'all' || cat === filter) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
+        const haystack = card.getAttribute('data-search') || '';
+        const matchCat = activeFilter === 'all' || cat === activeFilter;
+        const matchQuery = !query || haystack.includes(query);
+        const show = matchCat && matchQuery;
+
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+
+      if (countEl) {
+        countEl.textContent = visible + ' project' + (visible === 1 ? '' : 's');
+      }
+
+      if (emptyEl) {
+        emptyEl.hidden = visible > 0;
+      }
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        activeFilter = btn.getAttribute('data-filter') || 'all';
+        apply();
       });
     });
-  });
+
+    if (search) {
+      search.addEventListener('input', (e) => {
+        query = (e.target.value || '').trim().toLowerCase();
+        apply();
+      });
+    }
+
+    // "/" focuses the search field, Escape clears it
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') {
+        if (e.key === 'Escape' && search) {
+          search.value = '';
+          query = '';
+          apply();
+          search.blur();
+        }
+        return;
+      }
+      if (e.key === '/' && search) {
+        e.preventDefault();
+        search.focus();
+        search.select();
+      }
+    });
+
+    apply();
+  })();
 </script>

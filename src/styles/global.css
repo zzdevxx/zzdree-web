@@ -18,6 +18,35 @@
   --blue:        #3B82F6;
   --pink:        #E1306C;
   transition: background-color 0.25s ease, color 0.25s ease;
+
+  /* ── Mix tokens: Qurifolio palette + banklycs functional accents ── */
+  --mono:          'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --canvas:        #0A0A0F;
+  --panel:         #141417;
+  --panel-head:    #1A1A1D;
+  --field:         #1C1C1F;
+  --stroke:        #2A2A2E;
+  --stroke-soft:   #232327;
+  --led:           #30D158;
+  --led-dim:       #14291C;
+  --cat-cyan:      #32ADE6;
+  --cat-purple:    #BF5AF2;
+  --radius-card:   12px;
+  --radius-btn:    9px;
+  --radius-field:  7px;
+  --radius-badge:  4px;
+  --container:     1240px;
+  --gutter:        100px;
+}
+
+html.light {
+  --canvas:      #F4F4F6;
+  --panel:       #FFFFFF;
+  --panel-head:  #FAFAFB;
+  --field:       #F0F0F2;
+  --stroke:      #DEDEE3;
+  --stroke-soft: #E8E8EC;
+  --led-dim:     #E4F8EA;
 }
 
 /* ── Light Mode Override ── */
@@ -65,4 +94,70 @@ body {
 ::selection {
   background-color: #FF620040;
   color: #FFFFFF;
+}
+
+/* ── Mix utilities ── */
+.container-mix {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mono-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tabular-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* LED dot */
+.led-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--led);
+  box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.14);
+  flex-shrink: 0;
+}
+
+.led-dot.is-pulsing {
+  animation: led-pulse 2s ease-in-out infinite;
+}
+
+@keyframes led-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.14); }
+  50%      { box-shadow: 0 0 0 6px rgba(48, 209, 88, 0.04); }
+}
+
+/* Focus contract: WCAG 2.2 AA */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 1200px) {
+  :root { --gutter: 48px; }
+}
+
+@media (max-width: 768px) {
+  :root { --gutter: 24px; }
 }
