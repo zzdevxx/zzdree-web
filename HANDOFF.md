@@ -7,16 +7,16 @@
 ---
 
 ## 1. Executive Summary for Next Agent
-`zzdree-web` is the personal portfolio and digital identity landing page for **Andreas Restuawanta Christwara** (`zzdree`). It is live on Cloudflare Pages attached to the custom domain `zzdree.my.id`. The design strictly follows the **Qurifolio aesthetic** with a pure dark charcoal palette (`#111113`) and radiant tangerine orange (`#FF6200`), free of AI slop clichés.
+`zzdree-web` is the personal portfolio and digital identity landing page for **Andreas Restuawanta Christwara** (`zzdree`). It is live on Cloudflare Workers with Static Assets attached to the custom domain `zzdree.my.id`, including edge proxy routes for `/banklycs/` and `/zzluxora/`. The design strictly follows the pure dark charcoal palette (`#111113`) and radiant tangerine orange (`#FF6200`), free of AI slop patterns.
 
 ---
 
 ## 2. Key Files & Structure
 
 ```
-D:\ANDREAS\zzdree-web\
-├── astro.config.mjs           # Astro 5 config with static output & cloudflare adapter
-├── wrangler.jsonc             # Wrangler config pointing assets to ./dist/client
+D:\ANDREAS\PERSONAL\zzdree-web\
+├── astro.config.mjs           # Astro 7 config with static output & cloudflare adapter
+├── wrangler.jsonc             # Wrangler config (src/worker.ts + ASSETS ./dist/client)
 ├── package.json               # Dependencies (@astrojs/cloudflare, tailwindcss v4)
 ├── design\
 │   ├── zzdree-landing.figcraft# Native FigCraft design source of truth

@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<Base
+  title="Terms and Conditions | zzdree.my.id"
+  description="Terms and Conditions governing use of zzdree.my.id documentation, portals, and software releases."
+>
+  <Navbar />
+  <main id="main" class="legal-shell">
+    <article class="legal-card">
+      <p class="legal-meta">EFFECTIVE DATE: 26 NOVEMBER 2026 | ZZDREE.MY.ID</p>
+      <h1>Terms &amp; Conditions (Syarat &amp; Ketentuan)</h1>
+
+      <section>
+        <h2>1. Acceptance of Terms</h2>
+        <p>
+          By browsing <strong>https://zzdree.my.id</strong>, inspecting linked source code, or
+          downloading installers distributed via <code>/banklycs/</code> and <code>/zzluxora/</code>,
+          you agree to these Terms and Conditions and the specific open-source or proprietary
+          license included inside each repository.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Software Licenses</h2>
+        <p>
+          Each repository states its own license inside its <code>LICENSE</code> file (such as
+          Apache-2.0 for <code>zzluxora</code>, <code>zzluxora-download</code>, and
+          <code>esp32-artnet-dmx</code>; MIT for <code>zz-fixture</code> and web tools). Unless
+          explicitly granted, academic thesis manuscripts and private repositories remain reserved to
+          their author.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Stage Hardware &amp; Live Production Disclaimer</h2>
+        <p>
+          Software tools such as ZZLUXORA and Banklycs control stage DMX512 hardware and projection
+          displays. Operators remain responsible for validating wiring, electrical isolation, power
+          budgets, and offline backups prior to live events or worship services.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Warranty Disclaimer</h2>
+        <p>
+          Web portals, simulators, and downloadable binaries are provided on an "as is" basis without
+          warranties of fitness for a particular event environment.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Contact &amp; Privacy</h2>
+        <p>
+          Questions regarding licensing or portal operation may be directed to
+          <a href="mailto:hello@zzdree.my.id">hello@zzdree.my.id</a>. See also
+          <a href="/privacy">Privacy Policy</a> and <a href="/data-deletion">Data Deletion</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .legal-shell { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
+  .legal-card {
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius-card);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .legal-meta { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.6px; }
+  h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; color: var(--text); }
+  h2 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  p { font-size: 14px; line-height: 1.65; color: var(--muted); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: var(--mono); font-size: 12px; color: var(--text); }
+</style>

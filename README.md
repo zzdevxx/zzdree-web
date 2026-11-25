@@ -12,9 +12,9 @@ Personal landing page and digital hub for **Andreas Restuawanta Christwara** (`z
 
 | Domain | Technology / Specification |
 |---|---|
-| **Core Framework** | Astro 5 (Static Output Mode) |
+| **Core Framework** | Astro 7 (Static Output Mode + Edge Proxy Worker) |
 | **Styling & Design System** | Tailwind CSS v4 (`@tailwindcss/vite`), Pure Charcoal Palette (`#111113`) |
-| **Hosting & Edge Delivery** | Cloudflare Pages / Workers Static Assets (`wrangler 4.x`) |
+| **Hosting & Edge Delivery** | Cloudflare Workers Static Assets + Reverse Proxy (`wrangler 4.x`) |
 | **Domain Registrar** | IDWebhost (Nameservers: `kallie.ns.cloudflare.com`, `merlin.ns.cloudflare.com`) |
 | **Triple Cloud Git Sync** | GitHub (`origin`), GitLab (`gitlab`), Codeberg (`codeberg`) via `@zzdevxx` |
 | **Design Source of Truth** | FigCraft native document (`design/zzdree-landing.figcraft`) |
@@ -35,13 +35,16 @@ Personal landing page and digital hub for **Andreas Restuawanta Christwara** (`z
 
 ---
 
-## Featured Portfolio Showcase (12 Projects)
+## Portfolio Showcase (27 Projects) & Subpath Portals
 
-1. **ZZLUXORA v10** — Flagship Skripsi Project (Stage lighting console, real-time audio FFT DSP, PySide6, 177 tests).
-2. **GIA Deliksari Web** — Production Church Portal live at [giadeliksari.my.id](https://giadeliksari.my.id) (Next.js 16, Cloudflare D1).
-3. **Banklycs Engine** — Worship lyrics engine managing 24,520 songs with ProPresenter 7 protobuf injection.
-4. **Jelajah Rembang** — Bilingual civic & tourism exploration portal for Rembang Regency (Astro 7, Cloudflare).
-5. **ESP32 Art-Net DMX** — Microcontroller transceiver firmware bridging Art-Net 4 UDP to RS-485 DMX512.
+- **`/banklycs/`** (`zzdree.my.id/banklycs/`) - Proxied portal to [banklycs-download](https://github.com/zzdevxx/banklycs-download) (.NET 10 + WebView2, 54,204 songs SQLite FTS5).
+- **`/zzluxora/`** (`zzdree.my.id/zzluxora/`) - Proxied portal to [zzluxora-download](https://github.com/zzdevxx/zzluxora-download) (ZZLUXORA `v10.0`, RGBW/DMX512 simulator).
+
+1. **ZZLUXORA** - Stage lighting console (`v10.0`), STFT Hann DSP, PySide6, Art-Net 4 DMX512, linked to `esp32-artnet-dmx`, `zz-fixture`, and `zzluxora-thesis`.
+2. **GIA Deliksari Web** - Production Church Portal live at [giadeliksari.my.id](https://giadeliksari.my.id) (Next.js 16, Cloudflare D1).
+3. **Banklycs Studio** - Worship lyrics projection workstation in .NET 10 & WebView2 managing 54,204 songs in SQLite FTS5.
+4. **Jelajah Rembang** - Bilingual civic & tourism exploration portal for Rembang Regency (Astro 7, Cloudflare Workers).
+5. **ESP32 Art-Net DMX** - Microcontroller transceiver firmware bridging Art-Net 4 UDP to RS-485 DMX512.
 6. **9Router & Proxy Farm** — Local AI multi-agent gateway with OpenAI-compatible REST API & 11.69B+ token history.
 7. **CBT Online School** — Live computer-based examination platform for PKBM Eagle School.
 8. **ZZ-Spectra 3D** — WebGL real-time 3D audio spectrum visualizer (Three.js r185).

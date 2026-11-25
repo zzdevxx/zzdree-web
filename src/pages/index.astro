@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Navbar from '../components/Navbar.astro';
+import { CATEGORY_COUNTS, PORTFOLIO_METRICS, PROJECTS } from '../data/projects';
 
 const stats = [
-  { value: '12',   label: 'Projects shipped' },
-  { value: '176',  label: 'Agent skills installed' },
-  { value: '4',    label: 'CLI harnesses running' },
-  { value: '4,163', label: 'Instagram followers' },
+  { value: PORTFOLIO_METRICS.totalProjects, label: 'Projects cataloged' },
+  { value: PORTFOLIO_METRICS.agentSkills,   label: 'Agent skills installed' },
+  { value: PORTFOLIO_METRICS.cliHarnesses,  label: 'CLI harnesses running' },
+  { value: PORTFOLIO_METRICS.igFollowers,   label: 'Instagram followers' },
 ];
 
 const forges = [
@@ -37,161 +38,22 @@ const stackCategories = [
   {
     category: 'Hardware & Stage Lighting',
     note: 'Thesis build at UNNES, running live on Sundays',
-    skills: ['PySide6 / Qt', 'NumPy FFT DSP', 'Art-Net 4', 'DMX512-A', 'ESP32 FreeRTOS'],
+    skills: ['PySide6 / Qt', 'NumPy STFT DSP', 'Art-Net 4', 'DMX512-A', 'ESP32 FreeRTOS'],
   },
   {
     category: 'Fullstack & Cloud Edge',
-    note: 'Everything here is deployed on Cloudflare Workers',
-    skills: ['Next.js 16', 'React 19', 'Astro 5', 'Tailwind CSS v4', 'Cloudflare Workers/D1'],
+    note: 'Deployed on Cloudflare Workers, D1 & Edge Proxy',
+    skills: ['Next.js 16', 'React 19', 'Astro 7', 'Tailwind CSS v4', 'Cloudflare Workers/D1'],
   },
   {
     category: 'AI & Multi-Agent Swarms',
-    note: 'Four harnesses, one shared memory',
-    skills: ['Claude Code', 'Gemini 4', 'Grok 4.7', 'MCP Protocols', 'SQLite FTS5'],
+    note: 'Five harnesses, one shared memory',
+    skills: ['Claude Code', 'Antigravity', 'ZCode', 'MCP Protocols', 'SQLite FTS5'],
   },
   {
     category: 'Languages & Core Runtimes',
-    note: 'What I reach for before adding a dependency',
-    skills: ['Python 3.14', 'C# (.NET)', 'C++ / Arduino', 'TypeScript', 'Node.js 24'],
-  },
-];
-
-export interface Project {
-  id: string;
-  category: 'web' | 'hardware' | 'ai' | 'media';
-  name: string;
-  subtitle: string;
-  description: string;
-  tags: string[];
-  liveUrl?: string;
-  repoUrl: string;
-}
-
-const projects: Project[] = [
-  {
-    id: 'zzluxora',
-    category: 'hardware',
-    name: 'ZZLUXORA v10',
-    subtitle: 'Flagship Skripsi Project: Stage Lighting Console',
-    description:
-      'Professional audio-reactive stage lighting console with real-time FFT DSP, PySide6 GUI, and 177 automated test suites. Built for live concert environments.',
-    tags: ['Python', 'PySide6 / Qt', 'NumPy', 'Art-Net DMX'],
-    repoUrl: 'https://github.com/zzdevxx/zzluxora-v10',
-  },
-  {
-    id: 'gia-deliksari',
-    category: 'web',
-    name: 'GIA Deliksari Web',
-    subtitle: 'Live Church Portal & Operations',
-    description:
-      'Official public web portal and church operational management system for Gereja Isa Almasih Deliksari Semarang, deployed on Cloudflare with D1 database.',
-    tags: ['Next.js 16', 'React 19', 'Cloudflare D1', 'Tailwind v4'],
-    liveUrl: 'https://giadeliksari.my.id',
-    repoUrl: 'https://github.com/zzdevxx/gia-deliksari-web',
-  },
-  {
-    id: 'banklycs',
-    category: 'hardware',
-    name: 'Banklycs Engine',
-    subtitle: 'Worship Lyrics Engine & ProPresenter 7',
-    description:
-      'High-performance native server managing 24,520 songs, equipped with on-demand protobuf injection directly into ProPresenter 7 and SQLite FTS5 index.',
-    tags: ['C#', 'SQLite FTS5', 'Protobuf', 'ProPresenter 7'],
-    liveUrl: 'https://zzdevxx.github.io/banklycs-download',
-    repoUrl: 'https://github.com/zzdevxx/banklycs',
-  },
-  {
-    id: 'jelajah-rembang',
-    category: 'web',
-    name: 'Jelajah Rembang',
-    subtitle: 'Civic Tourism Portal: Bilingual ID/EN',
-    description:
-      'Bilingual exploration platform for Rembang Regency featuring interactive tourist destination directories, local culinary guides, and fast edge delivery.',
-    tags: ['Astro 7', 'Tailwind v4', 'Cloudflare Pages'],
-    liveUrl: 'https://jelajah-rembang.zzdree.workers.dev',
-    repoUrl: 'https://github.com/zzdevxx/jelajah-rembang',
-  },
-  {
-    id: 'esp32-artnet',
-    category: 'hardware',
-    name: 'ESP32 Art-Net DMX Node',
-    subtitle: 'Hardware Transceiver Firmware',
-    description:
-      'High-performance DIY Wireless Art-Net 4 to DMX512-A converter node powered by ESP32 Dual-Core (FreeRTOS SMP), captive portal, and 16x2 LCD status monitor.',
-    tags: ['C++ / Arduino', 'FreeRTOS', 'ESP32', 'RS-485'],
-    repoUrl: 'https://github.com/zzdevxx/esp32-artnet-dmx',
-  },
-  {
-    id: 'proxy-9router',
-    category: 'ai',
-    name: '9Router & Proxy Farm',
-    subtitle: 'Local AI Swarm Gateway',
-    description:
-      'Local multi-agent AI gateway with OpenAI-compatible REST API, 11.69B+ token history, automated proxy rotation, and integration across 4 CLI agent harnesses.',
-    tags: ['TypeScript', 'MCP Protocols', 'SQLite', 'Python'],
-    repoUrl: 'https://github.com/zzdevxx/proxy-farm-9router',
-  },
-  {
-    id: 'cbt-online',
-    category: 'web',
-    name: 'CBT Online School',
-    subtitle: 'Live Examination Platform',
-    description:
-      'Computer-based testing and examination platform developed for PKBM Eagle School with secure session management and Cloudflare D1 storage.',
-    tags: ['Next.js 15', 'React 19', 'Cloudflare D1', 'Auth'],
-    liveUrl: 'https://cbt-online.zzdree.workers.dev',
-
-  },
-  {
-    id: 'zz-spectra',
-    category: 'media',
-    name: 'ZZ-Spectra 3D',
-    subtitle: 'Audio Spectrum Visualizer',
-    description:
-      'Real-time 3D audio spectrum visualizer in the browser utilizing Three.js WebGPU shaders and Web Audio API for responsive frequency analysis.',
-    tags: ['Three.js r185', 'Vite 8', 'WebGL', 'Web Audio'],
-
-  },
-  {
-    id: 'agent-memory',
-    category: 'ai',
-    name: 'Agent Memory Engine',
-    subtitle: 'Episodic Memory for Coding Agents',
-    description:
-      'Persistent memory engine for AI coding agents across sessions and machines. Markdown source-of-truth mirrored with SQLite FTS5 search index.',
-    tags: ['Python', 'SQLite FTS5', 'Git Hooks', 'CLI'],
-    repoUrl: 'https://github.com/zzdevxx/kana-memory',
-  },
-  {
-    id: 'ip26-production',
-    category: 'media',
-    name: 'IP26 Live Production',
-    subtitle: 'Auditorium Broadcast Pipeline',
-    description:
-      'Broadcast multimedia pipeline, run-of-show orchestration, and live media documentation engine for IP26 at Auditorium UNNES Semarang.',
-    tags: ['Supabase', 'Cloudflare', 'Live Broadcast', 'HTML5'],
-    liveUrl: 'https://ip26-production.zzdree.workers.dev',
-    repoUrl: 'https://github.com/zzdevxx/ip26-production',
-  },
-  {
-    id: 'erase-drop',
-    category: 'web',
-    name: 'EraseDrop',
-    subtitle: 'Client-Side AI Background Remover',
-    description:
-      'In-browser AI background remover with 100% client-side WebAssembly execution, zero server uploads, and unlimited processing speed.',
-    tags: ['JavaScript', 'WASM', 'WebGL', 'GitHub Pages'],
-    repoUrl: 'https://github.com/zzdevxx/erase-drop',
-  },
-  {
-    id: 'ciremai-cashier',
-    category: 'web',
-    name: 'Ciremai Cashier (POS)',
-    subtitle: 'Real-Time Restaurant POS',
-    description:
-      'Lightweight point-of-sale and self-order web app engineered for RM. Ciremai Semarang with real-time Supabase cloud sync and offline resilience.',
-    tags: ['Vanilla JS', 'Supabase', 'GitHub Pages', 'POS'],
-    repoUrl: 'https://github.com/zzdevxx/ciremai-cashier',
+    note: 'Core native and web toolchains',
+    skills: ['Python 3.15', 'C# (.NET 10)', 'C++ / Arduino', 'TypeScript', 'Node.js 26'],
   },
 ];
 ---
@@ -222,8 +84,9 @@ const projects: Project[] = [
           </p>
 
           <div class="hero-ctas">
-            <a href="#projects" class="btn-primary">See all 12 builds</a>
-            <a href="#socials" class="btn-secondary">Read the real bios</a>
+            <a href="#projects" class="btn-primary">See all {PORTFOLIO_METRICS.totalProjects} builds</a>
+            <a href="/zzluxora/" class="btn-secondary">ZZLUXORA v10.0</a>
+            <a href="/banklycs/" class="btn-secondary">Banklycs Portal</a>
           </div>
 
           <div class="stats-bar">
@@ -371,10 +234,10 @@ const projects: Project[] = [
           <div class="about-paragraphs">
             <p>
               I specialize in end-to-end systems that bridge hardware protocols and cloud software.
-              My flagship skripsi project at Universitas Negeri Semarang (UNNES) developed <strong class="white-text">ZZLUXORA v10</strong>: a stage lighting console capable of real-time audio FFT DSP and Art-Net DMX transmission with zero perceptible latency.
+              My flagship skripsi project at Universitas Negeri Semarang (UNNES) developed <strong class="white-text">ZZLUXORA</strong>: a stage lighting console (v10.0) capable of real-time STFT Hann audio DSP and Art-Net DMX transmission with zero perceptible latency.
             </p>
             <p>
-              In production, I operate live church portals like <strong class="white-text">GIA Deliksari</strong> on Cloudflare Workers + D1, and deploy multi-agent swarms using 176+ specialized skills across 4 CLI agent harnesses.
+              In production, I operate live church portals like <strong class="white-text">GIA Deliksari</strong> on Cloudflare Workers + D1, and deploy multi-agent swarms using 202+ specialized skills across 5 CLI agent harnesses.
             </p>
           </div>
         </div>
@@ -400,7 +263,7 @@ const projects: Project[] = [
       <div class="section-header">
         <h2>Selected Works & Products.</h2>
         <p class="section-desc">
-          12+ real projects shipped from the workspace. Production deployments, skripsi hardware, and AI agent engines.
+          {PORTFOLIO_METRICS.totalProjects} shipped engineering builds from the workspace. Production cloud portals, stage DMX hardware, and AI toolchains.
         </p>
       </div>
 
@@ -421,57 +284,74 @@ const projects: Project[] = [
         </div>
 
         <div class="filter-tabs" id="filter-container" role="tablist" aria-label="Filter kategori project">
-          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All (12)</button>
-          <button class="tab-btn" data-filter="web" role="tab" aria-selected="false">Web (5)</button>
-          <button class="tab-btn" data-filter="hardware" role="tab" aria-selected="false">Hardware (3)</button>
-          <button class="tab-btn" data-filter="ai" role="tab" aria-selected="false">AI (2)</button>
-          <button class="tab-btn" data-filter="media" role="tab" aria-selected="false">Media (2)</button>
+          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All ({CATEGORY_COUNTS.all})</button>
+          <button class="tab-btn" data-filter="web" role="tab" aria-selected="false">Web ({CATEGORY_COUNTS.web})</button>
+          <button class="tab-btn" data-filter="hardware" role="tab" aria-selected="false">Hardware ({CATEGORY_COUNTS.hardware})</button>
+          <button class="tab-btn" data-filter="ai" role="tab" aria-selected="false">AI ({CATEGORY_COUNTS.ai})</button>
+          <button class="tab-btn" data-filter="media" role="tab" aria-selected="false">Media ({CATEGORY_COUNTS.media})</button>
+          <button class="tab-btn" data-filter="archived" role="tab" aria-selected="false">Archive ({CATEGORY_COUNTS.archived})</button>
         </div>
 
         <div class="console-count">
           <span class="led-dot"></span>
-          <span class="tabular-num" id="project-count" aria-hidden="true">12 projects</span>
+          <span class="tabular-num" id="project-count" aria-hidden="true">{CATEGORY_COUNTS.all} projects</span>
         </div>
       </div>
 
       <div class="projects-grid" id="projects-grid">
-        {projects.map((p) => (
-          <article class="project-card" data-category={p.category} data-search={`${p.name} ${p.subtitle} ${p.description} ${p.tags.join(' ')}`.toLowerCase()}>
+        {PROJECTS.map((p) => (
+          <article
+            class="project-card"
+            data-category={p.category}
+            data-archived={p.archived ? 'true' : 'false'}
+            data-search={`${p.title} ${p.subtitle} ${p.summary} ${p.leadTag} ${p.tags.join(' ')}`.toLowerCase()}
+          >
             <div class="project-card-top">
               <div class="project-card-head">
                 <span class={`cat-tag cat-${p.category}`}>{p.category}</span>
-                {p.liveUrl ? (
+                {p.status === 'live' ? (
                   <span class="live-indicator">
                     <span class="live-dot"></span>
-                    LIVE
+                    {p.statusLabel}
                   </span>
                 ) : (
-                  <span class="source-indicator">SOURCE</span>
+                  <span class="source-indicator">{p.statusLabel}</span>
                 )}
               </div>
 
-              <h3 class="project-title">{p.name}</h3>
+              <h3 class="project-title">
+                <a href={`/projects/${p.slug}`} class="card-title-link">{p.title}</a>
+              </h3>
               <span class="project-subtitle">{p.subtitle}</span>
-              <p class="project-desc">{p.description}</p>
+              <p class="project-desc">{p.summary}</p>
             </div>
 
             <div class="project-card-bottom">
               <div class="project-tags">
-                {p.tags.slice(0, 3).map((t, i) => (
-                  <span class={i === 0 ? 'project-tag tag-lead' : 'project-tag'}>{t}</span>
+                <span class="project-tag tag-lead">{p.leadTag}</span>
+                {p.tags.slice(0, 2).map((t) => (
+                  <span class="project-tag">{t}</span>
                 ))}
               </div>
 
-              {(p.liveUrl || p.repoUrl) && (
-                <div class="project-links">
+              <div class="project-links">
+                <div class="project-links-main">
                   {p.liveUrl && (
-                    <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" class="link-live">Live site</a>
+                    <a
+                      href={p.liveUrl}
+                      target={p.liveUrl.startsWith('http') ? '_blank' : undefined}
+                      rel={p.liveUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      class="link-live"
+                    >
+                      {p.liveLabel || 'Live site'}
+                    </a>
                   )}
                   {p.repoUrl && (
                     <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" class="link-repo">Source</a>
                   )}
                 </div>
-              )}
+                <a href={`/projects/${p.slug}`} class="link-repo">Details</a>
+              </div>
             </div>
           </article>
         ))}
@@ -516,9 +396,19 @@ const projects: Project[] = [
       <span>Semarang, Indonesia</span>
     </div>
     <div class="footer-right">
-      <a href="/llms.txt">/llms.txt (AI Discovery)</a>
+      <a href="/banklycs/">/banklycs/</a>
       <span aria-hidden="true">•</span>
-      <span>Astro 5 + Cloudflare Pages</span>
+      <a href="/zzluxora/">/zzluxora/</a>
+      <span aria-hidden="true">•</span>
+      <a href="/privacy">Privacy</a>
+      <span aria-hidden="true">•</span>
+      <a href="/terms">Terms</a>
+      <span aria-hidden="true">•</span>
+      <a href="/data-deletion">Data Deletion</a>
+      <span aria-hidden="true">•</span>
+      <a href="/llms.txt">/llms.txt</a>
+      <span aria-hidden="true">•</span>
+      <span>Astro 7 + Cloudflare Workers</span>
     </div>
   </footer>
 </Base>
@@ -1382,6 +1272,15 @@ const projects: Project[] = [
     color: var(--text);
   }
 
+  .card-title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card-title-link:hover {
+    color: var(--accent);
+  }
+
   .project-subtitle {
     font-size: 12px;
     font-weight: 600;
@@ -1433,9 +1332,17 @@ const projects: Project[] = [
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     font-size: 12px;
     font-weight: 600;
     margin-top: auto;
+  }
+
+  .project-links-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
   .link-live {
@@ -1536,6 +1443,8 @@ const projects: Project[] = [
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
     padding: 24px 80px;
     border-top: 1px solid var(--border);
     background: var(--bg-deep);
@@ -1546,7 +1455,10 @@ const projects: Project[] = [
   .footer-left, .footer-right {
     display: flex;
     align-items: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 12px;
+    max-width: 100%;
   }
 
   .footer-right a {
@@ -1693,8 +1605,11 @@ const projects: Project[] = [
 
       cards.forEach((card) => {
         const cat = card.getAttribute('data-category');
+        const isArchived = card.getAttribute('data-archived') === 'true';
         const haystack = card.getAttribute('data-search') || '';
-        const matchCat = activeFilter === 'all' || cat === activeFilter;
+        const matchCat =
+          activeFilter === 'all' ||
+          (activeFilter === 'archived' ? isArchived : cat === activeFilter);
         const matchQuery = !query || haystack.includes(query);
         const show = matchCat && matchQuery;
 

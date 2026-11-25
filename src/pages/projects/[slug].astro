@@ -1,0 +1,288 @@
+---
+import Base from '../../layouts/Base.astro';
+import Navbar from '../../components/Navbar.astro';
+import { PROJECTS } from '../../data/projects';
+
+export function getStaticPaths() {
+  return PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const currentIndex = PROJECTS.findIndex((p) => p.slug === project.slug);
+const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+---
+
+<Base
+  title={`${project.title} | zzdree.my.id`}
+  description={project.summary}
+>
+  <Navbar />
+  <main id="main" class="detail-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/#projects">Projects</a>
+      <span>/</span>
+      <span>{project.slug}</span>
+    </nav>
+
+    <article class="detail-card">
+      <div class="detail-head">
+        <div class="detail-badges">
+          <span class={`cat-badge cat-${project.category}`}>{project.category.toUpperCase()}</span>
+          <span class={project.status === 'live' ? 'status-badge status-live' : 'status-badge'}>
+            {project.statusLabel}
+          </span>
+        </div>
+        <h1>{project.title}</h1>
+        <p class="detail-subtitle">{project.subtitle}</p>
+      </div>
+
+      <p class="detail-summary">{project.summary}</p>
+
+      <div class="detail-tags" aria-label="Technology stack">
+        <span class="tag-pill tag-lead">{project.leadTag}</span>
+        {project.tags.map((tag) => (
+          <span class="tag-pill">{tag}</span>
+        ))}
+      </div>
+
+      <section class="detail-section">
+        <h2>Architecture Notes</h2>
+        <ul class="detail-list">
+          {project.architectureNotes.map((note) => (
+            <li>{note}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="detail-actions" aria-label="Project links">
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            class="btn-primary"
+            target={project.liveUrl.startsWith('http') ? '_blank' : undefined}
+            rel={project.liveUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            {project.liveLabel || 'Open Live Site'}
+          </a>
+        )}
+        {project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            class="btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Repository
+          </a>
+        )}
+        {project.mirrorUrls?.map((m) => (
+          <a href={m.href} class="btn-secondary" target="_blank" rel="noopener noreferrer">
+            {m.label} Mirror
+          </a>
+        ))}
+      </section>
+
+      {project.relatedLinks && project.relatedLinks.length > 0 && (
+        <section class="detail-section">
+          <h2>Connected Ecosystem</h2>
+          <div class="related-grid">
+            {project.relatedLinks.map((link) => (
+              <a
+                href={link.href}
+                class="related-link"
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+
+    <div class="detail-nav-row">
+      <a href="/#projects" class="back-link">All Projects</a>
+      <a href={`/projects/${nextProject.slug}`} class="back-link">
+        Next: {nextProject.title}
+      </a>
+    </div>
+  </main>
+
+  <footer class="sub-footer">
+    <span>zzdree.my.id</span>
+    <nav class="footer-legal" aria-label="Legal and Portals">
+      <a href="/banklycs/">/banklycs/</a>
+      <a href="/zzluxora/">/zzluxora/</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/data-deletion">Data Deletion</a>
+    </nav>
+  </footer>
+</Base>
+
+<style>
+  .detail-shell {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 36px 24px 72px;
+  }
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  .detail-card {
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius-card);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cat-badge, .status-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    padding: 4px 9px;
+    border-radius: var(--radius-badge);
+    border: 1px solid var(--stroke);
+  }
+  .cat-web      { color: var(--cat-web);      border-color: var(--cat-web-line);      background: var(--cat-web-bg); }
+  .cat-hardware { color: var(--cat-hardware); border-color: var(--cat-hardware-line); background: var(--cat-hardware-bg); }
+  .cat-ai       { color: var(--cat-ai);       border-color: var(--cat-ai-line);       background: var(--cat-ai-bg); }
+  .cat-media    { color: var(--cat-media);    border-color: var(--cat-media-line);    background: var(--cat-media-bg); }
+  .status-badge { background: var(--bg-elevated); color: var(--muted); }
+  .status-live  { background: var(--led-dim); color: var(--led-text); border-color: transparent; }
+
+  .detail-head h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .detail-subtitle {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .detail-summary {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: var(--radius-badge);
+    border: 1px solid var(--border);
+    background: var(--bg-deep);
+    color: var(--muted);
+  }
+  .tag-lead {
+    color: var(--tag-lead-fg);
+    border-color: var(--tag-lead-fg);
+    background: var(--tag-lead-bg);
+    font-weight: 700;
+  }
+  .detail-section h2 {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .detail-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+  .detail-actions, .related-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-primary, .btn-secondary, .related-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: var(--radius-btn);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--accent-solid);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: var(--accent2); }
+  .btn-secondary, .related-link {
+    border: 1px solid var(--stroke);
+    background: var(--bg-elevated);
+    color: var(--text);
+  }
+  .btn-secondary:hover, .related-link:hover { border-color: var(--accent); }
+  .detail-nav-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .back-link {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent); }
+  .sub-footer {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 24px 36px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer-legal { display: flex; flex-wrap: wrap; gap: 14px; }
+  .footer-legal a { color: var(--muted); text-decoration: none; }
+  .footer-legal a:hover { color: var(--accent); }
+</style>

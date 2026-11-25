@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<Base
+  title="Privacy Policy | zzdree.my.id"
+  description="Privacy Policy and personal data handling notice for zzdree.my.id and connected project release portals."
+>
+  <Navbar />
+  <main id="main" class="legal-shell">
+    <article class="legal-card">
+      <p class="legal-meta">EFFECTIVE DATE: 26 NOVEMBER 2026 | UU PDP NO. 27/2022 &amp; GDPR</p>
+      <h1>Privacy Policy (Kebijakan Privasi)</h1>
+
+      <section>
+        <h2>1. Scope and Controller</h2>
+        <p>
+          This policy applies to the personal portfolio site <strong>https://zzdree.my.id</strong>
+          and its subpath software portals (<code>/banklycs/</code> and <code>/zzluxora/</code>),
+          operated by Andreas Restuawanta Christwara (Semarang, Indonesia).
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Data Stored in Your Browser</h2>
+        <p>
+          This static website does not require user accounts, tracking cookies, or third-party
+          advertising SDKs. Only an optional theme selection (<code>dark</code> or <code>light</code>)
+          is stored locally in browser <code>localStorage</code> under key <code>theme</code> so your
+          preference persists across visits.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Edge Routing and Desktop Portals</h2>
+        <p>
+          Requests to <code>/banklycs/</code> and <code>/zzluxora/</code> are served through Cloudflare
+          Workers proxy routing to static GitHub Pages release portals. Desktop installers distributed
+          on those pages (Banklycs and ZZLUXORA) store local showfiles, audio tracks, and databases on
+          your own machine without transmitting telemetry to our servers.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. External Requests and Metadata</h2>
+        <p>
+          When visitors click download links, check GitHub Releases metadata from client scripts, or
+          navigate to linked repositories, standard HTTP headers (IP address and user agent) are
+          processed by Cloudflare, GitHub, GitLab, or Vercel under their respective infrastructure
+          policies.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. User Rights &amp; Data Deletion</h2>
+        <p>
+          Under Indonesia Law No. 27 of 2022 (UU PDP) and GDPR Article 17, you can request access,
+          correction, or deletion of any correspondence or inquiry data sent via email. Submit requests
+          through the <a href="/data-deletion">Data Deletion page</a> or email
+          <a href="mailto:hello@zzdree.my.id">hello@zzdree.my.id</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .legal-shell { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
+  .legal-card {
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius-card);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .legal-meta { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.6px; }
+  h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; color: var(--text); }
+  h2 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  p { font-size: 14px; line-height: 1.65; color: var(--muted); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: var(--mono); font-size: 12px; color: var(--text); }
+</style>

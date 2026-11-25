@@ -1,10 +1,12 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "zzdree-web",
+	"main": "./src/worker.ts",
 	"compatibility_date": "2026-11-10",
 	"assets": {
 		"directory": "./dist/client",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		"run_worker_first": ["/banklycs", "/banklycs/*", "/zzluxora", "/zzluxora/*"]
 	},
 	"observability": {
 		"enabled": true

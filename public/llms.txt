@@ -9,25 +9,26 @@ Builder of digital tools, agentic workflows, fullstack web products, and
 AI-powered tools. Works across the full stack: database schema to UI polish,
 MCP servers to Cloudflare edge deployments.
 
-Currently running 4 active AI agent harnesses (Claude Code, Antigravity,
-OpenCode, free-pi) with 176+ specialized vibes-plug skills.
+Currently running 5 active AI agent harnesses (Claude Code, Antigravity,
+ZCode, free-pi, Codex CLI) with 202+ specialized vibes-plug skills.
 
 ## Projects
 
-- **ZZLUXORA v10** — Audio-reactive stage lighting console with real-time FFT DSP, PySide6 UI, and 177 automated test suites
-- **GIA Deliksari Web** — Official portal and information system for GIA Deliksari Semarang, live on giadeliksari.my.id (Next.js 16, Cloudflare D1)
-- **Banklycs** — Worship lyrics engine, 24,520 songs, ProPresenter 7 on-demand protobuf injection, SQLite FTS5
-- **Jelajah Rembang** — Bilingual civic & tourism web platform for Rembang Regency (Astro, Tailwind, Cloudflare)
-- **ESP32 Art-Net DMX** — Microcontroller hardware firmware bridging Art-Net UDP protocol to RS485 DMX512
-- **9Router & Agent Swarm** — Local AI gateway with OpenAI-compatible REST API, 11B+ token history, 4 CLI harnesses
+- **ZZLUXORA** (`/zzluxora/`) - Audio-reactive stage lighting console (`v10.0`) with real-time STFT Hann DSP, PySide6 UI, Art-Net 4 DMX512, and Windows installer
+- **Banklycs Studio** (`/banklycs/`) - Worship lyrics projection workstation in .NET 10 WebView2, 54,204 songs indexed in SQLite FTS5
+- **GIA Deliksari Web** - Official portal and information system for GIA Deliksari Semarang, live on giadeliksari.my.id (Next.js 16, Cloudflare D1)
+- **Jelajah Rembang** - Bilingual civic & tourism web platform for Rembang Regency (Astro 7, Tailwind CSS v4, Cloudflare Workers)
+- **ESP32 Art-Net DMX** - Microcontroller hardware firmware bridging Art-Net UDP protocol to RS-485 DMX512
+- **9Router & Agent Swarm** - Local AI gateway with OpenAI-compatible REST API, 11B+ token history, 5 CLI harnesses
+- **Full Catalog**: 27 software, hardware, AI, and stage media projects detailed at https://zzdree.my.id/
 
 ## Stack
 
-Frontend: Astro 5, React 19, Next.js 15, Tailwind CSS v4
-Backend: Node.js 24, Bun 1.2, Hono, Cloudflare Workers
+Frontend: Astro 7, React 19, Next.js 16, Tailwind CSS v4
+Backend: Node.js 26, Python 3.15, .NET 10, Hono, Cloudflare Workers
 AI: Claude, Gemini 4, Grok 4.7, Vercel AI SDK, MCP
-Database: PostgreSQL, Drizzle ORM, D1, Turso, SQLite
-DevOps: Cloudflare Pages, Wrangler, GitHub Actions
+Database: PostgreSQL, Drizzle ORM, Cloudflare D1, SQLite FTS5
+DevOps: Cloudflare Workers & Edge Proxy, Wrangler, GitHub Actions
 
 ## Contact
 

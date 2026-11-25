@@ -1,6 +1,8 @@
 from PIL import Image, ImageEnhance, ImageOps, ImageDraw
 
-img = Image.open(r'D:\ANDREAS\zzdree-web\public\avatar_cutout.png').convert('RGBA')
+from pathlib import Path
+PUBLIC_DIR = Path(__file__).resolve().parent.parent / 'public'
+img = Image.open(PUBLIC_DIR / 'avatar_cutout.png').convert('RGBA')
 w, h = img.size
 pixels = img.load()
 
@@ -15,7 +17,7 @@ for x in range(w):
         if x < 40 or x > 280:
             pixels[x, y] = (0, 0, 0, 0)
 
-img.save(r'D:\ANDREAS\zzdree-web\public\avatar_cutout_clean.png')
+img.save(PUBLIC_DIR / 'avatar_cutout_clean.png')
 
 # Convert RGB channels to high-contrast punchy black and white while keeping transparent alpha
 r, g, b, alpha = img.split()
@@ -26,7 +28,7 @@ contrast = ImageEnhance.Contrast(gray).enhance(1.4)
 sharp = ImageEnhance.Sharpness(contrast).enhance(1.3)
 
 bw_cutout = Image.merge('RGBA', (sharp, sharp, sharp, alpha))
-bw_cutout.save(r'D:\ANDREAS\zzdree-web\public\avatar_cutout_bw.png')
+bw_cutout.save(PUBLIC_DIR / 'avatar_cutout_bw.png')
 print('Created public/avatar_cutout_bw.png')
 
 # Create the Qurifolio Hero Composite:
@@ -54,5 +56,5 @@ paste_x = (canvas_w - target_w) // 2
 paste_y = canvas_h - target_h
 hero_comp.paste(bw_resized, (paste_x, paste_y), bw_resized)
 
-hero_comp.save(r'D:\ANDREAS\zzdree-web\public\hero_portrait.png')
+hero_comp.save(PUBLIC_DIR / 'hero_portrait.png')
 print('Created public/hero_portrait.png')
