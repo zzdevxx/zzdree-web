@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Navbar from '../components/Navbar.astro';
-import { CATEGORY_COUNTS, PORTFOLIO_METRICS, PROJECTS } from '../data/projects';
+import { CATEGORY_COUNTS, PORTFOLIO_METRICS, PROJECTS, RELEASES } from '../data/projects';
 
 const stats = [
   { value: PORTFOLIO_METRICS.totalProjects, label: 'Projects cataloged' },
-  { value: PORTFOLIO_METRICS.agentSkills,   label: 'Agent skills installed' },
-  { value: PORTFOLIO_METRICS.cliHarnesses,  label: 'CLI harnesses running' },
-  { value: PORTFOLIO_METRICS.igFollowers,   label: 'Instagram followers' },
+  { value: PORTFOLIO_METRICS.portfolioCategories, label: 'Portfolio categories' },
+  { value: PORTFOLIO_METRICS.publicPortals, label: 'Public portals' },
+  { value: PORTFOLIO_METRICS.linkedRepositories, label: 'Linked repositories' },
 ];
 
 const forges = [
@@ -80,13 +80,13 @@ const stackCategories = [
           <p class="hero-desc">
             <strong>Andreas Restuawanta Christwara</strong> (<code>zzdree</code>).
             Computer engineer, fullstack developer, and multimedia specialist based in Semarang, Indonesia.
-            Creating physical stage lighting hardware, reactive audio DSP consoles, and multi-agent AI engineering swarms.
+            Building stage lighting hardware, release portals, and practical tooling for multi-agent workflows.
           </p>
 
           <div class="hero-ctas">
             <a href="#projects" class="btn-primary">See all {PORTFOLIO_METRICS.totalProjects} builds</a>
-            <a href="/zzluxora/" class="btn-secondary">ZZLUXORA v10.0</a>
-            <a href="/banklycs/" class="btn-secondary">Banklycs Portal</a>
+            <a href="/zzluxora/" class="btn-secondary">ZZLUXORA {RELEASES.zzluxora.version}</a>
+            <a href="/banklycs/" class="btn-secondary">Banklycs {RELEASES.banklycs.version}</a>
           </div>
 
           <div class="stats-bar">
@@ -141,7 +141,7 @@ const stackCategories = [
       <div class="section-header">
         <h2>Real Information & Social Bios.</h2>
         <p class="section-desc">
-          Scraped directly from official personal accounts. Real quotes, follower metrics, and active community hubs.
+          Public profile links and self-described engineering focus. Site metrics come from the project registry on this page.
         </p>
       </div>
 
@@ -156,10 +156,9 @@ const stackCategories = [
                 <span class="social-handle">@zzdree_</span>
               </div>
             </div>
-            <span class="badge ig-badge tabular">4,163 Followers</span>
           </div>
 
-          <div class="category-pill ig-pill">Category: Digital Creator</div>
+          <div class="profile-note ig-note">Public profile</div>
 
           <div class="quote-box">
             <span class="quote-label">Account bio</span>
@@ -186,7 +185,7 @@ const stackCategories = [
             </div>
           </div>
 
-          <div class="category-pill threads-pill">Domain: Engineering & Multimedia</div>
+          <div class="profile-note threads-note">Public profile</div>
 
           <div class="quote-box">
             <span class="quote-label">Account bio</span>
@@ -233,11 +232,11 @@ const stackCategories = [
           <h2>Uniting Embedded Firmware, Stage Production, and Cloud AI.</h2>
           <div class="about-paragraphs">
             <p>
-              I specialize in end-to-end systems that bridge hardware protocols and cloud software.
-              My flagship skripsi project at Universitas Negeri Semarang (UNNES) developed <strong class="white-text">ZZLUXORA</strong>: a stage lighting console (v10.0) capable of real-time STFT Hann audio DSP and Art-Net DMX transmission with zero perceptible latency.
+              I work across hardware protocols and cloud software.
+              My skripsi project at Universitas Negeri Semarang (UNNES) produced <strong class="white-text">ZZLUXORA</strong>, a stage lighting console that analyses audio with STFT and sends Art-Net DMX to fixtures.
             </p>
             <p>
-              In production, I operate live church portals like <strong class="white-text">GIA Deliksari</strong> on Cloudflare Workers + D1, and deploy multi-agent swarms using 202+ specialized skills across 5 CLI agent harnesses.
+              In production, I maintain church portals like <strong class="white-text">GIA Deliksari</strong> on Cloudflare Workers and D1, and build tooling for multi-agent workflows across five CLI harnesses.
             </p>
           </div>
         </div>
@@ -284,12 +283,12 @@ const stackCategories = [
         </div>
 
         <div class="filter-tabs" id="filter-container" role="tablist" aria-label="Filter kategori project">
-          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All ({CATEGORY_COUNTS.all})</button>
-          <button class="tab-btn" data-filter="web" role="tab" aria-selected="false">Web ({CATEGORY_COUNTS.web})</button>
-          <button class="tab-btn" data-filter="hardware" role="tab" aria-selected="false">Hardware ({CATEGORY_COUNTS.hardware})</button>
-          <button class="tab-btn" data-filter="ai" role="tab" aria-selected="false">AI ({CATEGORY_COUNTS.ai})</button>
-          <button class="tab-btn" data-filter="media" role="tab" aria-selected="false">Media ({CATEGORY_COUNTS.media})</button>
-          <button class="tab-btn" data-filter="archived" role="tab" aria-selected="false">Archive ({CATEGORY_COUNTS.archived})</button>
+          <button id="filter-all" class="tab-btn active" data-filter="all" role="tab" aria-selected="true" aria-controls="projects-grid" tabindex="0">All ({CATEGORY_COUNTS.all})</button>
+          <button id="filter-web" class="tab-btn" data-filter="web" role="tab" aria-selected="false" aria-controls="projects-grid" tabindex="-1">Web ({CATEGORY_COUNTS.web})</button>
+          <button id="filter-hardware" class="tab-btn" data-filter="hardware" role="tab" aria-selected="false" aria-controls="projects-grid" tabindex="-1">Hardware ({CATEGORY_COUNTS.hardware})</button>
+          <button id="filter-ai" class="tab-btn" data-filter="ai" role="tab" aria-selected="false" aria-controls="projects-grid" tabindex="-1">AI ({CATEGORY_COUNTS.ai})</button>
+          <button id="filter-media" class="tab-btn" data-filter="media" role="tab" aria-selected="false" aria-controls="projects-grid" tabindex="-1">Media ({CATEGORY_COUNTS.media})</button>
+          <button id="filter-archived" class="tab-btn" data-filter="archived" role="tab" aria-selected="false" aria-controls="projects-grid" tabindex="-1">Archive ({CATEGORY_COUNTS.archived})</button>
         </div>
 
         <div class="console-count">
@@ -298,7 +297,7 @@ const stackCategories = [
         </div>
       </div>
 
-      <div class="projects-grid" id="projects-grid">
+      <div class="projects-grid" id="projects-grid" role="tabpanel" aria-labelledby="filter-all" tabindex="0">
         {PROJECTS.map((p) => (
           <article
             class="project-card"
@@ -479,7 +478,7 @@ const stackCategories = [
     align-items: center;
     gap: 8px;
     padding: 7px 14px 7px 12px;
-    border-radius: 999px;
+    border-radius: var(--radius-field);
     background: var(--bg-card);
     border: 1px solid var(--stroke);
     color: var(--muted);
@@ -558,6 +557,20 @@ const stackCategories = [
     transform: translateY(-1px);
   }
 
+  .btn-primary:active,
+  .btn-secondary:active,
+  .forge-item:hover:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary[aria-disabled='true'],
+  .btn-secondary[aria-disabled='true'],
+  .social-link[aria-disabled='true'],
+  .forge-item[aria-disabled='true'] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
   .btn-secondary {
     display: inline-flex;
     align-items: center;
@@ -624,7 +637,7 @@ const stackCategories = [
     border: 1px solid var(--border);
     padding: 14px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-    transition: all 0.2s;
+    transition: border-color 0.2s ease;
   }
 
   .portrait-card:hover {
@@ -712,12 +725,9 @@ const stackCategories = [
   }
 
   .handle-pill {
+    font-family: var(--mono);
     font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: rgba(255, 98, 0, 0.15);
-    border: 1px solid rgba(255, 98, 0, 0.3);
+    font-weight: 600;
     color: var(--accent);
   }
 
@@ -746,7 +756,7 @@ const stackCategories = [
     font-size: 11px;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.15s;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .portrait-dock a:hover {
@@ -770,7 +780,7 @@ const stackCategories = [
     display: flex;
     flex-direction: column;
     gap: 14px;
-    transition: all 0.25s ease;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
   }
 
   .social-card:hover {
@@ -806,7 +816,7 @@ const stackCategories = [
   }
 
   .ig-icon {
-    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background: var(--brand-ig);
   }
 
   .threads-icon {
@@ -828,29 +838,18 @@ const stackCategories = [
     font-family: var(--mono);
   }
 
-  .badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-
-  .ig-badge {
-    background: rgba(225, 48, 108, 0.15);
-    border: 1px solid rgba(225, 48, 108, 0.3);
-    color: var(--brand-ig);
-  }
-
-  .category-pill {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 6px;
+  .profile-note {
     align-self: flex-start;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
   }
 
-  .ig-pill { background: rgba(225, 48, 108, 0.1); color: var(--brand-ig); }
-  .threads-pill { background: rgba(59, 130, 246, 0.1); color: var(--brand-threads); }
+  .ig-note { color: var(--brand-ig); }
+  .threads-note { color: var(--brand-threads); }
 
   .quote-box {
     border-radius: 10px;
@@ -889,6 +888,9 @@ const stackCategories = [
        height in each card. Push the link to the card floor instead. */
     margin-top: auto;
   }
+
+  .social-link:hover { opacity: 0.72; }
+  .social-link:active { opacity: 0.55; transform: translateY(1px); }
 
   .ig-link { color: var(--brand-ig); }
   .threads-link { color: var(--brand-threads); }
@@ -939,7 +941,7 @@ const stackCategories = [
     flex-direction: column;
     gap: 4px;
     text-decoration: none;
-    transition: all 0.15s;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .forge-item:hover {
@@ -960,12 +962,10 @@ const stackCategories = [
   }
 
   .forge-badge {
+    font-family: var(--mono);
     font-size: 10px;
     font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: var(--border);
-    color: var(--muted);
+    color: var(--faint);
   }
 
   .forge-handle {
@@ -1109,6 +1109,15 @@ const stackCategories = [
     transition: border-color 0.15s, box-shadow 0.15s;
   }
 
+  .console-input:hover { border-color: var(--stroke); }
+
+  .console-input:active { border-color: var(--accent); }
+
+  .console-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
   .console-input::placeholder { color: var(--faint); }
 
   /* A border colour change alone is too weak to count as a focus indicator.
@@ -1135,24 +1144,43 @@ const stackCategories = [
   .filter-tabs::-webkit-scrollbar { display: none; }
 
   .tab-btn {
-    height: 26px;
+    height: 32px;
     padding: 0 12px;
-    border-radius: 5px;
-    border: none;
+    border-radius: var(--radius-field);
+    border: 1px solid transparent;
     background: none;
     font-family: inherit;
     font-size: 11px;
     font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: var(--muted);
     white-space: nowrap;
     cursor: pointer;
-    transition: color 0.1s, background 0.1s;
+    transition: color 0.1s ease, background-color 0.1s ease, border-color 0.1s ease, transform 0.1s ease;
   }
 
-  .tab-btn:hover { color: var(--text); }
+  .tab-btn:hover {
+    color: var(--text);
+    border-color: var(--stroke);
+  }
+
+  .tab-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .tab-btn:active {
+    transform: translateY(1px);
+  }
+
+  .tab-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 
   .tab-btn.active {
     background: var(--accent-solid);
+    border-color: var(--accent-solid);
     color: #FFFFFF;
     font-weight: 700;
   }
@@ -1227,11 +1255,8 @@ const stackCategories = [
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 3px 8px;
-    border-radius: var(--radius-badge);
-    background: var(--led-dim);
     font-family: var(--mono);
-    font-size: 8px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.5px;
     color: var(--led-text);
@@ -1246,11 +1271,8 @@ const stackCategories = [
   }
 
   .source-indicator {
-    padding: 3px 8px;
-    border-radius: var(--radius-badge);
-    background: var(--bg-elevated);
     font-family: var(--mono);
-    font-size: 8px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.5px;
     color: var(--muted);
@@ -1408,7 +1430,7 @@ const stackCategories = [
     text-decoration: none;
     box-shadow: 0 6px 24px rgba(255, 98, 0, 0.4);
     margin-top: 8px;
-    transition: all 0.15s;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .contact-btn:hover {
@@ -1568,21 +1590,25 @@ const stackCategories = [
       text-align: center;
     }
 
-    /* WCAG 2.2 AA 2.5.8: these controls sat under the 24px minimum on
-       narrow screens. 32-36px keeps them tappable without a layout change. */
+    /* WCAG 2.2 AA 2.5.8: target 44px on touch widths. Tabs stay in a
+       horizontal scroller, so the larger hit area does not widen the page. */
     .tab-btn {
-      height: 34px;
+      height: 44px;
       padding: 0 14px;
     }
 
-    .portrait-dock a {
-      min-height: 36px;
+    .console-input,
+    .portrait-dock a,
+    .project-links a,
+    .social-link,
+    .forge-item,
+    .footer-right a {
+      min-height: 44px;
     }
 
     .project-links a {
       display: inline-flex;
       align-items: center;
-      min-height: 32px;
     }
   }
 </style>
@@ -1636,16 +1662,33 @@ const stackCategories = [
       }
     }
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        tabButtons.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        activeFilter = btn.getAttribute('data-filter') || 'all';
-        apply();
+    function activateTab(button) {
+      tabButtons.forEach((b) => {
+        const isActive = b === button;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        b.tabIndex = isActive ? 0 : -1;
+      });
+      activeFilter = button.getAttribute('data-filter') || 'all';
+      const grid = document.getElementById('projects-grid');
+      if (grid) grid.setAttribute('aria-labelledby', button.id);
+      apply();
+    }
+
+    tabButtons.forEach((button, index) => {
+      button.addEventListener('click', () => activateTab(button));
+      button.addEventListener('keydown', (event) => {
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabButtons.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = tabButtons.length - 1;
+        else return;
+
+        event.preventDefault();
+        const next = tabButtons[nextIndex];
+        activateTab(next);
+        next.focus();
       });
     });
 
@@ -1663,7 +1706,7 @@ const stackCategories = [
         if (e.key === 'Escape' && search) {
           search.value = '';
           query = '';
-          apply();
+          activateTab(tabButtons[0]);
           search.blur();
         }
         return;
@@ -1672,6 +1715,11 @@ const stackCategories = [
         e.preventDefault();
         search.focus();
         search.select();
+      }
+      if (e.key === 'Escape' && search) {
+        search.value = '';
+        query = '';
+        activateTab(tabButtons[0]);
       }
     });
 

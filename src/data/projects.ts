@@ -27,29 +27,35 @@ export interface ProjectEntry {
   relatedLinks?: ProjectRelatedLink[];
 }
 
-export const PORTFOLIO_METRICS = {
-  totalProjects: '27',
-  agentSkills: '202',
-  cliHarnesses: '5',
-  igFollowers: '4,163',
-};
+export const RELEASES = {
+  banklycs: {
+    version: 'v2.7',
+    tag: 'v2.7',
+    installer: 'Banklycs-Setup-2.7.0.exe',
+  },
+  zzluxora: {
+    version: 'v10.1',
+    tag: 'v10.1',
+    installer: 'ZZLUXORA-Setup-10.1.0.exe',
+  },
+} as const;
 
 export const PROJECTS: ProjectEntry[] = [
   {
     slug: 'zzluxora',
     title: 'ZZLUXORA',
-    subtitle: 'Audio-Reactive DMX512 Stage Lighting Console (v10.0)',
+    subtitle: `Audio-Reactive DMX512 Stage Lighting Console (${RELEASES.zzluxora.version})`,
     category: 'hardware',
     status: 'live',
-    statusLabel: 'V10.0 RELEASE',
+    statusLabel: `${RELEASES.zzluxora.version.toUpperCase()} RELEASE`,
     featured: true,
     leadTag: 'Python 3.15',
-    tags: ['PySide6', 'NumPy STFT', 'Art-Net 4', 'DMX512', '200 Tests'],
+      tags: ['PySide6', 'NumPy STFT', 'Art-Net 4', 'DMX512', '206 Tests'],
     summary:
-      'Audio-reactive stage lighting console built for UNNES computer engineering thesis and GIA Deliksari live worship rigs. Computes Hann STFT, Russell 2D mood valence/arousal, RGBW de-saturation synthesis, and 43 FPS Art-Net UDP 6454 output across 513 DMX channels.',
+      'Audio-reactive stage lighting console built for the UNNES computer engineering thesis and GIA Deliksari worship rigs. It analyses audio with Hann STFT and sends Art-Net DMX to stage fixtures across 512 channels plus a grandmaster channel.',
     architectureNotes: [
       'Zero-GUI DSP core (STFT Hann N=2048, H=512 at 22.05 kHz, RMS, Chroma, Spectral Centroid, MFCC) decoupled from PySide6 console UI.',
-      'Releases follow strict +0.1 increments starting at v10.0 (10.0.0) with PyInstaller + Inno Setup installer.',
+      'Releases follow strict +0.1 increments starting at v10.0 with PyInstaller + Inno Setup installer.',
       'Cross-repo SHA-256 verification against esp32-artnet-dmx firmware, zz-fixture .qxf definitions, and zzluxora-thesis tools.',
     ],
     liveUrl: '/zzluxora/',
@@ -69,17 +75,17 @@ export const PROJECTS: ProjectEntry[] = [
   {
     slug: 'banklycs',
     title: 'Banklycs Studio',
-    subtitle: 'Offline Worship Lyrics Projection & Audio-Sync Workstation',
+    subtitle: `ProPresenter .pro Set Builder (${RELEASES.banklycs.version})`,
     category: 'media',
     status: 'live',
-    statusLabel: 'PRODUCTION',
+    statusLabel: `${RELEASES.banklycs.version.toUpperCase()} RELEASE`,
     featured: true,
     leadTag: '.NET 10',
-    tags: ['C# WebView2', 'SQLite FTS5', '54,204 Songs', 'Win32 Multi-Display'],
+    tags: ['C# WebView2', 'SQLite FTS5', '54,204 Songs', '.pro Inject'],
     summary:
-      'Dual-screen church worship projection studio engineered in .NET 10 and WebView2 backed by 54,204 indexed hymns (KJ, PKJ, NKB, NNBT, Klik, EN, ID, BE, Jawa, KK) with offline FTS5 full-text search and frame-exact lyric cue timing.',
+      'Windows tooling that builds ProPresenter 7 set files from a 54,204-song SQLite catalog. Lyrics are searched offline, selected in a WebView2 deck, and written into a .pro file for ProPresenter.',
     architectureNotes: [
-      'Self-contained .NET 10 Windows desktop host paired with embedded local HTTP server and WebView2 control deck.',
+      'Local .NET 10 host and WebView2 interface read the SQLite FTS5 catalog and export ProPresenter-compatible .pro sets.',
       'SQLite FTS5 catalog (106 MiB database) verified with SHA-256 manifest parity across app and download portal.',
       'Per-user Inno Setup installer distributed alongside standalone catalog manifest updates.',
     ],
@@ -94,17 +100,17 @@ export const PROJECTS: ProjectEntry[] = [
   {
     slug: 'zzluxora-download',
     title: 'ZZLUXORA Portal',
-    subtitle: 'Release Distribution Hub & Interactive RGBW DMX512 Simulator',
+    subtitle: 'Release Distribution Hub & Browser DMX Preview',
     category: 'web',
     status: 'live',
     statusLabel: 'LIVE',
     leadTag: 'Cloudflare Proxy',
-    tags: ['HTML5 / ES6', 'GitHub Releases API', 'RGBW Simulator', 'DMX 512'],
+    tags: ['HTML5 / ES6', 'GitHub Releases API', 'DMX Preview', 'DMX 512'],
     summary:
-      'Public distribution site for ZZLUXORA Windows installers with live GitHub Releases / SHA-256 manifest sync and an interactive Russell 2D Emotion-to-DMX simulator mirroring all 5 fixture channel profiles.',
+      'Public distribution site for ZZLUXORA Windows installers, release checksums, and a browser preview of fixture colour and channel mapping.',
     architectureNotes: [
       'Reverse-proxied under zzdree.my.id/zzluxora/ via Cloudflare Worker edge routing.',
-      'Reimplements core/emotion_model.py and core/color_engine.py 3CH scaling vs 8CH dimmer math in pure ES6.',
+      'The browser DMX preview demonstrates fixture channel behaviour. It is a visual aid, not an exact port of the desktop emotion model.',
     ],
     liveUrl: '/zzluxora/',
     liveLabel: 'Open /zzluxora/',
@@ -116,14 +122,14 @@ export const PROJECTS: ProjectEntry[] = [
   {
     slug: 'banklycs-download',
     title: 'Banklycs Portal',
-    subtitle: 'Public Installer Portal & Live FTS5 Catalog Manifest Sync',
+    subtitle: 'Public Installer Portal & Catalog Manifest Sync',
     category: 'web',
     status: 'live',
     statusLabel: 'LIVE',
     leadTag: 'Cloudflare Proxy',
     tags: ['Vanilla JS', 'GitHub Pages', 'SHA-256 Verify', '54,204 Songs'],
     summary:
-      'Official release page for Banklycs Studio serving verified installer downloads, SHA-256 database integrity metrics, category breakdown, and live release metadata under zzdree.my.id/banklycs/.',
+      'Release page for Banklycs with installer downloads, database checksums, catalog category breakdown, and release metadata under zzdree.my.id/banklycs/.',
     architectureNotes: [
       'Synchronized dynamically with db_manifest.json and GitHub Releases API while keeping static fallbacks fast.',
       'Verified end-to-end by banklycs/tools/verify_release_sync.py against SQLite row counts and Inno Setup build size.',
@@ -484,7 +490,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Superseded by unified zzdevxx/zzluxora repository starting at v10.0.',
     ],
     repoUrl: 'https://github.com/zzdevxx/zzluxora-v9',
-    relatedLinks: [{ label: 'Current ZZLUXORA v10.0', href: '/projects/zzluxora' }],
+    relatedLinks: [{ label: `Current ZZLUXORA ${RELEASES.zzluxora.version}`, href: '/projects/zzluxora' }],
   },
   {
     slug: 'zzluxora-v8.5',
@@ -502,7 +508,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Preserved read-only as research lineage milestone.',
     ],
     repoUrl: 'https://github.com/zzdevxx/zzluxora-v8.5',
-    relatedLinks: [{ label: 'Current ZZLUXORA v10.0', href: '/projects/zzluxora' }],
+    relatedLinks: [{ label: `Current ZZLUXORA ${RELEASES.zzluxora.version}`, href: '/projects/zzluxora' }],
   },
   {
     slug: 'zzluxora-v8',
@@ -520,7 +526,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Preserved read-only as research lineage milestone.',
     ],
     repoUrl: 'https://github.com/zzdevxx/zzluxora-v8',
-    relatedLinks: [{ label: 'Current ZZLUXORA v10.0', href: '/projects/zzluxora' }],
+    relatedLinks: [{ label: `Current ZZLUXORA ${RELEASES.zzluxora.version}`, href: '/projects/zzluxora' }],
   },
   {
     slug: 'zzluxora-v7',
@@ -538,7 +544,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Preserved read-only as research origin checkpoint.',
     ],
     repoUrl: 'https://github.com/zzdevxx/zzluxora-v7',
-    relatedLinks: [{ label: 'Current ZZLUXORA v10.0', href: '/projects/zzluxora' }],
+    relatedLinks: [{ label: `Current ZZLUXORA ${RELEASES.zzluxora.version}`, href: '/projects/zzluxora' }],
   },
 ];
 
@@ -549,4 +555,16 @@ export const CATEGORY_COUNTS: Record<'all' | ProjectCategory | 'archived', numbe
   ai: PROJECTS.filter((p) => p.category === 'ai').length,
   media: PROJECTS.filter((p) => p.category === 'media').length,
   archived: PROJECTS.filter((p) => p.archived).length,
+};
+
+const PORTAL_SLUGS = ['banklycs-download', 'zzluxora-download'];
+
+export const PUBLIC_PORTALS = PROJECTS.filter((project) => PORTAL_SLUGS.includes(project.slug));
+
+export const PORTFOLIO_METRICS = {
+  totalProjects: PROJECTS.length,
+  portfolioCategories: (Object.keys(CATEGORY_COUNTS) as Array<'all' | ProjectCategory | 'archived'>)
+    .filter((key) => key !== 'all' && key !== 'archived').length,
+  publicPortals: PUBLIC_PORTALS.length,
+  linkedRepositories: PROJECTS.filter((project) => project.repoUrl).length,
 };
