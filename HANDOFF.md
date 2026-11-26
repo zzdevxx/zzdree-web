@@ -1,4 +1,24 @@
-# HANDOFF.md — Handoff Specification for AI Agents
+# HANDOFF.md - zzdree-web
+
+## Snapshot aktif 2026-11-26
+
+- UI dipublikasikan pada commit `10c6165`, sinkron ke GitHub, GitLab, dan Codeberg. Portal Banklycs `a2efec9`, ZZLUXORA `509b9b5`; kedua GitHub Pages berstatus `built` pada commit tersebut.
+- Deploy menggunakan `npm run deploy`, yang menjalankan `astro build && wrangler deploy --config wrangler.jsonc`. Build menghasilkan 31 halaman dan aset harus tetap dari `dist/client`.
+- Worker publik pertama sesi ini: `275541e8-9ea6-4f46-9e4d-37d6c9a69f82`.
+- Patch cache metadata: commit `075fa37`, sudah sinkron ke GitHub, GitLab, dan Codeberg. Deploy `npm run deploy` berhasil pada Worker `90254094-1c90-421a-95ca-56ca252c8128`; build 31 halaman, 27/27 tes, Wrangler dry-run, anti-slop strict, dan diff check lulus.
+- Menu HP, layout 320 sampai 1920 px, landscape, teks 200%, dua tema, halaman detail/legal, dan navigasi tanpa JavaScript diuji lewat Chromium. Gate UI live 0 actionable, 0 overflow dokumen, 0 kegagalan kontras terdeteksi. axe-core dan perangkat Android fisik tidak diuji.
+- Bukti UI ada di folder temp `responsive-20261126/production-ui-final-20261126`, bukan bukti checksum live: metadata pada matrix memakai fixture yang diambil dari GitHub API. Interaksi tema hub, pencarian, dan Escape juga diuji terpisah tanpa fixture.
+- Verifikasi keyboard production tambahan lulus 25/25 di 390 dan 1440 px untuk ketiga situs: Tab/Shift+Tab dan outline fokus, menu/FAQ Enter/Space/Escape, tema, pencarian, serta navigasi filter hub. Bukti temp `keyboard-live-final-20261126/report.json`; metadata memakai fixture fallback, bukan bukti unduhan atau sertifikasi WCAG.
+- Unduhan diuji terpisah. Smoke awal 20/26: beberapa respons 502 berselang. Tail membuktikan `release_api_status` upstream GitHub API `403` sebelum asset fetch. Smoke penuh sesudah patch pada `2026-11-26T05:05:43Z`: **21/26 lulus**. Banklycs installer `v2.7` dan DB `v2.6` lulus checksum/CORS/HEAD/Range/invalid Range/GET penuh dengan SHA-256 cocok; lima pemeriksaan metadata/unduhan ZZLUXORA masih 502. Bukti temp `web-release-final-cache-20261126.json`.
+- Cache metadata memakai TTL 300 detik untuk tag tertentu dan 60 detik untuk latest, menolak data rusak/kedaluwarsa, tidak menyimpan error, serta menggabungkan lookup bersamaan. Cache Cloudflare bersifat per data center; cache kosong tetap bergantung pada ketersediaan GitHub API.
+- Warm serial dua putaran membuktikan `release_cache_hit` hanya untuk `banklycs/v2.6`; `banklycs/v2.7` pulih pada putaran kedua, sedangkan `zzluxora/v10.1` gagal keduanya. Tail mencatat GitHub core limit 60, remaining 0, reset 12:30:30 WIB. Bukti temp `release-cache-live-final-20261126.json` dan `.log`.
+- Verifikasi lanjutan dijadwalkan sekali pada **26 November 2026 12:31 WIB**, automation `aut_2163fa082001Nl3hzq7PX9UDxG`. Jalankan warm terbatas, smoke penuh ke `web-release-final-after-quota-reset-20261126.json`, serta `verify-live-release-contracts-20261126.cjs` di temp OpenCode. Finalisasi handoff dan memori sesudah hasilnya; jangan mengklaim 26/26 sebelum ada bukti. Tidak menambah kredensial atau fallback kedaluwarsa.
+- Cache kode portal sudah diperbaiki: HTML/CSS/JS/JSON mendapat `no-cache,max-age=0,must-revalidate` dan `cdn-cache-control: no-cache`. Gambar dan berkas rilis tetap mengikuti cache masing-masing.
+- Snapshot visual `design/current_render.png` diperbarui dari browser pada 1440 px.
+- Root workspace `D:\ANDREAS\HANDOFF.md` memuat status lengkap aplikasi, batas `LOCAL`/ProPresenter, hash rilis, dan penutupan tersisa. Catatan di bawah adalah arsip dan tidak mengalahkan snapshot aktif.
+- Memori sementara penutupan disimpan sebagai 418, menggantikan catatan 416, dan sudah di-mirror ke Markdown. Gantikan catatan 418 setelah hasil verifikasi lanjutan tersedia; note untracked 417 dari tugas lain tidak ikut commit.
+
+## Arsip 2026-11-12
 
 > **Date:** 2026-11-12  
 > **Status:** Production Live & Verified (HTTP 200 OK)  
