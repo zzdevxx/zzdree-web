@@ -598,7 +598,7 @@ test('API transport and status failures become RFC 9457 problem details', async 
     assert.equal(response.status, 502);
     const details = await problemDetails(response);
     assert.equal(details.type, 'https://zzdree.my.id/problems/upstream-error');
-    assert.equal(calls.length, 1);
+    assert.equal(apiCallCount(calls), 1);
   }
 
   {
@@ -884,6 +884,9 @@ test('403 release API failures are not cached and Retry-After and rate headers a
       }
       return json(published);
     }
+    if (url.startsWith('https://github.com/zzdevxx/banklycs/releases/expanded_assets/')) {
+      return new Response('rate limited', { status: 403 });
+    }
     if (url === assetUrl) return new Response('OK', { headers: ASSET_HEADERS });
     throw new Error(`Unexpected fetch ${url}`);
   }, { cache });
@@ -1036,6 +1039,9 @@ test('coalesced failures return independent problem bodies and clear in-flight s
       }
       return json(published);
     }
+    if (url.startsWith('https://github.com/zzdevxx/banklycs/releases/expanded_assets/')) {
+      return new Response('rate limited', { status: 403 });
+    }
     if (url === assetUrl) return new Response('OK', { headers: ASSET_HEADERS });
     throw new Error(`Unexpected fetch ${url}`);
   }, { cache });
@@ -1082,6 +1088,9 @@ test('a coalesced HEAD failure does not strip the problem body from GET waiters'
       }
       return json(published);
     }
+    if (url.startsWith('https://github.com/zzdevxx/banklycs/releases/expanded_assets/')) {
+      return new Response('rate limited', { status: 403 });
+    }
     if (url === assetUrl) return new Response('OK', { headers: ASSET_HEADERS });
     throw new Error(`Unexpected fetch ${url}`);
   }, { cache });
@@ -1123,4 +1132,87 @@ test('workers without an injected cache still reuse release metadata in Node', a
   assert.equal((await worker.fetch(request, env)).status, 200);
   assert.equal((await worker.fetch(request, env)).status, 200);
   assert.equal(apiCallCount(calls), 1);
+});
+
+test('403 API rate limit falls back to GitHub web releases, validates digest/size, and caches', async () => {
+  const installer = INSTALLERS.zzluxora;
+  const digest = digestFor(`v10.1:${installer}`);
+  const expandedHtml = `
+    <ul>
+      <li>
+        <a href="/zzdevxx/zzluxora/releases/download/v10.1/${installer}">${installer}</a>
+        <span>sha256:${digest}</span>
+      </li>
+      <li>
+        <a href="/zzdevxx/zzluxora/archive/refs/tags/v10.1.zip">Source code</a>
+      </li>
+    </ul>
+  `;
+  const assetUrl = `https://github.com/zzdevxx/zzluxora/releases/download/v10.1/${installer}`;
+  const cache = memoryReleaseCache();
+
+  const { worker, calls } = workerFor(async (url, init = {}) => {
+    if (url === 'https://api.github.com/repos/zzdevxx/zzluxora/releases/latest') {
+      return new Response('rate limited', {
+        status: 403,
+        headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-limit': '60' },
+      });
+    }
+    if (url === 'https://github.com/zzdevxx/zzluxora/releases/latest') {
+      return new Response(null, {
+        status: 302,
+        headers: { location: 'https://github.com/zzdevxx/zzluxora/releases/tag/v10.1' },
+      });
+    }
+    if (url === 'https://github.com/zzdevxx/zzluxora/releases/expanded_assets/v10.1') {
+      return new Response(expandedHtml, {
+        status: 200,
+        headers: { 'content-type': 'text/html; charset=utf-8' },
+      });
+    }
+    if (url === assetUrl && init.method === 'HEAD') {
+      return new Response(null, { status: 200, headers: ASSET_HEADERS });
+    }
+    if (url === assetUrl && init.method === 'GET') {
+      return new Response('ZZLUXORA-BIN', { status: 200, headers: ASSET_HEADERS });
+    }
+    throw new Error(`Unexpected fetch ${url} (${init.method ?? 'GET'})`);
+  }, { cache });
+
+  const checksum = await worker.fetch(new Request(`${ORIGIN}/zzluxora/sha256`), env);
+  assert.equal(checksum.status, 200);
+  assert.equal(checksum.headers.get('x-release-tag'), 'v10.1');
+  const manifest = await checksum.json();
+  assert.equal(manifest.source, 'github-release-web');
+  assert.equal(manifest.default.name, installer);
+  assert.equal(manifest.default.size, 11);
+  assert.equal(manifest.default.sha256, digest);
+  assert.equal(cache.puts.length, 1);
+
+  const download = await worker.fetch(new Request(`${ORIGIN}/zzluxora/download/${installer}`), env);
+  assert.equal(download.status, 200);
+  assert.equal(download.headers.get('x-checksum-sha256'), digest);
+  assert.equal(await download.text(), 'ZZLUXORA-BIN');
+  assert.equal(apiCallCount(calls), 1, 'cached fallback result serves subsequent download without re-hitting API');
+});
+
+test('incomplete GitHub web fallback metadata is rejected and never cached', async () => {
+  const installer = INSTALLERS.banklycs;
+  const cache = memoryReleaseCache();
+  const badHtml = `<ul><li><a href="/zzdevxx/banklycs/releases/download/v2.7/${installer}">${installer}</a></li></ul>`;
+
+  const { worker } = workerFor(async (url) => {
+    if (url.startsWith('https://api.github.com/')) {
+      return new Response('rate limited', { status: 403, headers: { 'retry-after': '9' } });
+    }
+    if (url === 'https://github.com/zzdevxx/banklycs/releases/expanded_assets/v2.7') {
+      return new Response(badHtml, { status: 200, headers: { 'content-type': 'text/html' } });
+    }
+    throw new Error(`Unexpected fetch ${url}`);
+  }, { cache });
+
+  const res = await worker.fetch(new Request(`${ORIGIN}/banklycs/sha256?tag=v2.7`), env);
+  assert.equal(res.status, 502);
+  assert.equal(res.headers.get('retry-after'), '9');
+  assert.equal(cache.puts.length, 0);
 });

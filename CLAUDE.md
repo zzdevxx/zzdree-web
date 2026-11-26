@@ -25,7 +25,7 @@
   - `public/avatar_bw.png` — High-contrast black & white portrait used in the hero portrait card.
   - `public/avatar_cutout_clean.png` — AI background-removed cutout.
   - `public/hero_portrait.png` — Cutout portrait composite.
-  - `public/llms.txt` — AI Generative Engine Optimization profile.
+  - `src/pages/llms.txt.ts` — Dynamic AI Generative Engine Optimization profile served at `/llms.txt`.
 
 ## Verification & Deployment Rules
 1. **Build Command:** `npm run build` (builds to `dist/client`).
@@ -40,5 +40,5 @@
    - Never use fake lorem ipsum or fabricated social proof. All bios and metrics are real.
 
 ## Connected Ecosystem
-- **Workspace:** Part of `D:\ANDREAS` 33-repo multi-agent workspace.
-- **Memlog Bank:** `zzdree-web` in `D:\ANDREAS\agent-memory`.
+- **Workspace:** Part of `D:\ANDREAS` 30-repo personal workspace.
+- **Memlog Bank:** `zzdree-web` in `D:\ANDREAS\PERSONAL\agent-memory`.

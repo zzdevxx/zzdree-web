@@ -72,6 +72,7 @@ import Navbar from '../components/Navbar.astro';
     const clearStatus = document.getElementById('clear-local-status');
     clearBtn?.addEventListener('click', () => {
       try {
+        localStorage.removeItem('zzdree-theme');
         localStorage.removeItem('theme');
         if (clearStatus) clearStatus.textContent = 'Local site preference cleared.';
       } catch {
@@ -94,9 +95,21 @@ import Navbar from '../components/Navbar.astro';
         `Ticket ID: ${ticket}\nRequester: ${userEmail}\nScope: ${scope}\nLegal Basis: UU PDP No. 27/2022 / GDPR Art. 17\n\nPlease erase all records associated with this email address.`
       );
       result.hidden = false;
-      result.innerHTML =
-        `<p>Reference <strong>${ticket}</strong> generated for <strong>${userEmail}</strong>.</p>` +
-        `<a class="btn-primary" href="mailto:hello@zzdree.my.id?subject=${subject}&body=${body}">Send Deletion Email</a>`;
+      const summary = document.createElement('p');
+      summary.append('Reference ');
+      const ticketStrong = document.createElement('strong');
+      ticketStrong.textContent = ticket;
+      summary.append(ticketStrong, ' generated for ');
+      const emailStrong = document.createElement('strong');
+      emailStrong.textContent = userEmail;
+      summary.append(emailStrong, '.');
+
+      const mailLink = document.createElement('a');
+      mailLink.className = 'btn-primary';
+      mailLink.href = `mailto:hello@zzdree.my.id?subject=${subject}&body=${body}`;
+      mailLink.textContent = 'Send Deletion Email';
+
+      result.replaceChildren(summary, mailLink);
     });
   })();
 </script>

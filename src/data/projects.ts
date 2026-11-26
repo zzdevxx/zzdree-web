@@ -50,7 +50,7 @@ export const PROJECTS: ProjectEntry[] = [
     statusLabel: `${RELEASES.zzluxora.version.toUpperCase()} RELEASE`,
     featured: true,
     leadTag: 'Python 3.15',
-      tags: ['PySide6', 'NumPy STFT', 'Art-Net 4', 'DMX512', '206 Tests'],
+      tags: ['PySide6', 'NumPy STFT', 'Art-Net 4', 'DMX512', '205/206 Tests'],
     summary:
       'Audio-reactive stage lighting console built for the UNNES computer engineering thesis and GIA Deliksari worship rigs. It analyses audio with Hann STFT and sends Art-Net DMX to stage fixtures across 512 channels plus a grandmaster channel.',
     architectureNotes: [

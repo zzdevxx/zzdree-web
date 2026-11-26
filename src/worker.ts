@@ -2,6 +2,7 @@ export interface Env {
   ASSETS: {
     fetch(request: Request | string): Promise<Response>;
   };
+  GITHUB_TOKEN?: string;
 }
 
 export interface ReleaseCache {
@@ -33,6 +34,7 @@ interface ReleaseAsset {
 interface ReleaseRecord {
   tag: string;
   assets: ReleaseAsset[];
+  source?: "github-release-api" | "github-release-web";
 }
 
 interface ChecksumEntry {
@@ -44,7 +46,7 @@ interface ChecksumEntry {
 interface ChecksumManifest {
   app: AppKey;
   tag: string;
-  source: "github-release-api";
+  source: "github-release-api" | "github-release-web";
   default: ChecksumEntry;
   assets: ChecksumEntry[];
 }
@@ -55,6 +57,7 @@ interface CachedRelease {
   tag: string;
   cachedAt: number;
   assets: ReleaseAsset[];
+  source?: "github-release-api" | "github-release-web";
 }
 
 type ReleaseLoadResult = { release: ReleaseRecord } | { response: Response };
@@ -272,7 +275,8 @@ function parseCachedRelease(
   const assets = parseCachedReleaseAssets(payload.assets, app, tag);
   if (!assets) return null;
 
-  return { tag, assets };
+  const source = payload.source === "github-release-web" ? "github-release-web" : "github-release-api";
+  return { tag, assets, source };
 }
 
 function expectedAssetUrl(app: AppKey, tag: string, name: string): string {
@@ -542,6 +546,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
       tag: release.tag,
       cachedAt,
       assets: release.assets,
+      ...(release.source === "github-release-web" ? { source: "github-release-web" } : {}),
     };
     const headers = new Headers({
       "content-type": "application/json; charset=utf-8",
@@ -566,11 +571,164 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     }
   }
 
+  function parseExpandedAssetsHtml(html: string, app: AppKey, tag: string): { name: string; sha256: string }[] {
+    const config = APPS[app];
+    const escapedRepo = config.repo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const escapedTag = tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const hrefPattern = new RegExp(`href="/zzdevxx/${escapedRepo}/releases/download/${escapedTag}/([^"?#<>\\s]+)"`);
+    const digestPattern = /sha256:([0-9a-f]{64})/;
+    const items = html.match(/<li\b[^>]*>[\s\S]*?<\/li>/gi) ?? [];
+    const parsed: { name: string; sha256: string }[] = [];
+    const seen = new Set<string>();
+
+    for (const block of items) {
+      const hrefMatch = hrefPattern.exec(block);
+      if (!hrefMatch) continue;
+      let decodedName: string;
+      try {
+        decodedName = decodeURIComponent(hrefMatch[1]);
+      } catch {
+        continue;
+      }
+      if (!decodedName || decodedName.includes("/") || decodedName.includes("\\")) continue;
+      if (!config.isAssetName(decodedName) || seen.has(decodedName)) continue;
+
+      const digestMatch = digestPattern.exec(block);
+      if (!digestMatch) continue;
+
+      seen.add(decodedName);
+      parsed.push({ name: decodedName, sha256: digestMatch[1] });
+    }
+
+    return parsed;
+  }
+
+  async function resolveLatestTagFromWeb(app: AppKey): Promise<string | null> {
+    const config = APPS[app];
+    const latestUrl = `https://github.com/zzdevxx/${config.repo}/releases/latest`;
+    let response: Response;
+    try {
+      response = await fetchImpl(latestUrl, {
+        method: "GET",
+        headers: {
+          accept: "text/html",
+          "user-agent": "zzdree-edge-download/1.0 (+https://zzdree.my.id)",
+        },
+        redirect: "manual",
+      });
+    } catch {
+      return null;
+    }
+
+    const location = response.headers.get("location");
+    const candidate = location ?? response.url;
+    const match = /\/releases\/tag\/([^/?#]+)$/.exec(candidate);
+    if (!match) return null;
+    let rawTag: string;
+    try {
+      rawTag = decodeURIComponent(match[1]);
+    } catch {
+      return null;
+    }
+    return normalizeTag(rawTag) ?? null;
+  }
+
+  async function loadReleaseFromGitHubWeb(
+    app: AppKey,
+    requestedTag: string | null,
+    url: URL,
+  ): Promise<ReleaseLoadResult | null> {
+    const config = APPS[app];
+    const resolvedTag = requestedTag ?? await resolveLatestTagFromWeb(app);
+    if (!resolvedTag) return null;
+
+    const expandedUrl = `https://github.com/zzdevxx/${config.repo}/releases/expanded_assets/${resolvedTag}`;
+    let expandedResponse: Response;
+    try {
+      expandedResponse = await fetchImpl(expandedUrl, {
+        method: "GET",
+        headers: {
+          accept: "text/html",
+          "user-agent": "zzdree-edge-download/1.0 (+https://zzdree.my.id)",
+        },
+        redirect: "follow",
+      });
+    } catch {
+      return null;
+    }
+
+    if (expandedResponse.status === 404) {
+      return {
+        response: problem(
+          404,
+          "release-not-found",
+          "Release not found",
+          requestedTag === null
+            ? "No published release is available for this app."
+            : `The requested release ${requestedTag} is not published.`,
+          url.pathname,
+          { headers: corsHeaders() },
+        ),
+      };
+    }
+
+    if (!expandedResponse.ok) return null;
+
+    let html: string;
+    try {
+      html = await expandedResponse.text();
+    } catch {
+      return null;
+    }
+
+    const candidates = parseExpandedAssetsHtml(html, app, resolvedTag);
+    if (candidates.length === 0) return null;
+
+    const resolvedAssets: ReleaseAsset[] = [];
+    for (const candidate of candidates) {
+      const downloadUrl = expectedAssetUrl(app, resolvedTag, candidate.name);
+      let headResponse: Response;
+      try {
+        headResponse = await fetchImpl(downloadUrl, {
+          method: "HEAD",
+          headers: {
+            accept: "application/octet-stream",
+            "user-agent": "zzdree-edge-download/1.0 (+https://zzdree.my.id)",
+          },
+          redirect: "follow",
+        });
+      } catch {
+        return null;
+      }
+
+      if (!headResponse.ok) return null;
+      const rawLength = headResponse.headers.get("content-length");
+      const size = rawLength === null ? Number.NaN : Number(rawLength);
+      if (!Number.isSafeInteger(size) || size <= 0) return null;
+
+      resolvedAssets.push({
+        name: candidate.name,
+        size,
+        browserDownloadUrl: downloadUrl,
+        sha256: candidate.sha256,
+      });
+    }
+
+    return {
+      release: {
+        tag: resolvedTag,
+        assets: resolvedAssets,
+        source: "github-release-web",
+      },
+    };
+  }
+
   async function loadReleaseFromUpstream(
     app: AppKey,
     requestedTag: string | null,
     url: URL,
     key: Request,
+    githubToken?: string,
   ): Promise<ReleaseLoadResult> {
     const cached = await readCachedRelease(app, requestedTag, key);
     if (cached) return { release: cached };
@@ -581,15 +739,20 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
       ? `https://api.github.com/repos/zzdevxx/${config.repo}/releases/latest`
       : `https://api.github.com/repos/zzdevxx/${config.repo}/releases/tags/${requestedTag}`;
 
+    const apiHeaders: Record<string, string> = {
+      accept: "application/vnd.github+json",
+      "user-agent": "zzdree-edge-download/1.0 (+https://zzdree.my.id)",
+      "x-github-api-version": "2022-11-28",
+    };
+    if (githubToken) {
+      apiHeaders.authorization = `Bearer ${githubToken}`;
+    }
+
     let apiResponse: Response;
     try {
       apiResponse = await fetchImpl(apiUrl, {
         method: "GET",
-        headers: {
-          accept: "application/vnd.github+json",
-          "user-agent": "zzdree-edge-download/1.0 (+https://zzdree.my.id)",
-          "x-github-api-version": "2022-11-28",
-        },
+        headers: apiHeaders,
         redirect: "follow",
       });
     } catch (error) {
@@ -640,6 +803,17 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
         });
       }
       log("warn", "release_api_status", { app, tag, status: apiResponse.status });
+
+      if (apiResponse.status === 403 || apiResponse.status === 429) {
+        const webFallback = await loadReleaseFromGitHubWeb(app, requestedTag, url);
+        if (webFallback) {
+          if ("release" in webFallback) {
+            await writeCachedRelease(app, requestedTag, key, webFallback.release);
+            log("info", "release_web_fallback_hit", { app, tag: webFallback.release.tag });
+          }
+          return webFallback;
+        }
+      }
 
       return {
         response: problem(
@@ -701,6 +875,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     requestedTag: string | null,
     url: URL,
     method: string,
+    githubToken?: string,
   ): Promise<ReleaseLoadResult> {
     const key = releaseCacheKey(app, requestedTag);
     const inflightKey = `${app}:${requestedTag ?? "latest"}`;
@@ -714,7 +889,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
       } else {
         let promise: Promise<ReleaseLoadResult>;
         promise = Promise.resolve()
-          .then(() => loadReleaseFromUpstream(app, requestedTag, url, key))
+          .then(() => loadReleaseFromUpstream(app, requestedTag, url, key, githubToken))
           .finally(() => {
             if (releaseInflight.get(inflightKey) === promise) releaseInflight.delete(inflightKey);
           });
@@ -748,6 +923,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     app: AppKey,
     assetName: string,
     requestedTag: string | null,
+    githubToken?: string,
   ): Promise<Response> {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return problem(405, "method-not-allowed", "Method not allowed", "Use GET or HEAD.", url.pathname, {
@@ -763,7 +939,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
       });
     }
 
-    const loaded = await loadRelease(app, requestedTag, url, request.method);
+    const loaded = await loadRelease(app, requestedTag, url, request.method, githubToken);
     if ("response" in loaded) return loaded.response;
     const { release } = loaded;
 
@@ -863,6 +1039,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     url: URL,
     app: AppKey,
     requestedTag: string | null,
+    githubToken?: string,
   ): Promise<Response> {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders() });
@@ -875,7 +1052,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
       });
     }
 
-    const loaded = await loadRelease(app, requestedTag, url, request.method);
+    const loaded = await loadRelease(app, requestedTag, url, request.method, githubToken);
     if ("response" in loaded) return loaded.response;
     const { release } = loaded;
 
@@ -903,7 +1080,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     const manifest: ChecksumManifest = {
       app,
       tag: release.tag,
-      source: "github-release-api",
+      source: release.source ?? "github-release-api",
       default: defaultEntry,
       assets: entries,
     };
@@ -1019,7 +1196,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
               method: request.method,
             });
           }
-          return handleDownload(request, url, appKey, remainder, requestedTag);
+          return handleDownload(request, url, appKey, remainder, requestedTag, env.GITHUB_TOKEN);
         }
 
         if (remainder !== undefined) {
@@ -1029,7 +1206,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
             headers: corsHeaders(),
           });
         }
-        return handleChecksum(request, url, appKey, requestedTag);
+        return handleChecksum(request, url, appKey, requestedTag, env.GITHUB_TOKEN);
       }
 
       for (const target of PROXY_TARGETS) {
