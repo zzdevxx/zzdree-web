@@ -4,9 +4,16 @@ export interface Env {
   };
 }
 
+export interface ReleaseCache {
+  match(key: Request): Promise<Response | undefined>;
+  put(key: Request, value: Response): Promise<void>;
+  delete?(key: Request): Promise<boolean>;
+}
+
 export interface WorkerDependencies {
   fetchImpl?: typeof fetch;
   now?: () => number;
+  releaseCache?: ReleaseCache;
 }
 
 type AppKey = "banklycs" | "zzluxora";
@@ -42,6 +49,16 @@ interface ChecksumManifest {
   assets: ChecksumEntry[];
 }
 
+interface CachedRelease {
+  v: number;
+  app: AppKey;
+  tag: string;
+  cachedAt: number;
+  assets: ReleaseAsset[];
+}
+
+type ReleaseLoadResult = { release: ReleaseRecord } | { response: Response };
+
 interface AppConfig {
   repo: string;
   installer: RegExp;
@@ -62,10 +79,19 @@ const PROXY_TARGETS: ProxyTarget[] = [
 
 const PROBLEM_BASE = "https://zzdree.my.id/problems/";
 const DIGEST_PATTERN = /^sha256:([0-9a-f]{64})$/;
+const PLAIN_DIGEST_PATTERN = /^[0-9a-f]{64}$/;
 const TAG_PATTERN = /^v?\d+\.\d+$/;
 const BANK_INSTALLER = /^Banklycs-Setup-\d+\.\d+\.\d+\.exe$/;
 const ZZLUXORA_INSTALLER = /^ZZLUXORA-Setup-\d+\.\d+\.\d+\.exe$/;
 const BANK_DATABASE = /^database_(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})\.db$/;
+const RELEASE_CACHE_BASE = "https://zzdree.my.id/_internal/release-metadata/v1";
+const RELEASE_CACHE_VERSION = 1;
+const EXACT_RELEASE_TTL_MS = 300_000;
+const LATEST_RELEASE_TTL_MS = 60_000;
+const RELEASE_CACHE_APP_HEADER = "x-zzdree-release-app";
+const RELEASE_CACHE_TAG_HEADER = "x-zzdree-release-tag";
+const RELEASE_CACHE_CACHED_AT_HEADER = "x-zzdree-release-cached-at";
+const RELEASE_CACHE_TTL_HEADER = "x-zzdree-release-ttl";
 const MUTABLE_PORTAL_CACHE_CONTROL = "no-cache,max-age=0,must-revalidate";
 const MUTABLE_PORTAL_MEDIA_TYPES = new Set([
   "text/html",
@@ -135,24 +161,23 @@ function sha256FromDigest(value: unknown): string | null | undefined {
   return match ? match[1] : undefined;
 }
 
+function plainSha256(value: unknown): string | null | undefined {
+  if (value === null) return null;
+  if (typeof value !== "string" || !PLAIN_DIGEST_PATTERN.test(value)) return undefined;
+  return value;
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function parseRelease(payload: unknown, requestedTag: string | null, app: AppKey): ReleaseRecord | null {
-  if (!isRecord(payload)) return null;
-  if (payload.draft === true || payload.prerelease === true) return null;
-  if (typeof payload.tag_name !== "string") return null;
-
-  const tag = normalizeTag(payload.tag_name);
-  if (!tag) return null;
-  if (requestedTag !== null && tag !== requestedTag) return null;
-  if (!Array.isArray(payload.assets)) return null;
+function parseReleaseAssets(value: unknown, app: AppKey, tag: string): ReleaseAsset[] | null {
+  if (!Array.isArray(value)) return null;
 
   const assets: ReleaseAsset[] = [];
   const seenNames = new Set<string>();
 
-  for (const item of payload.assets) {
+  for (const item of value) {
     if (!isRecord(item)) return null;
     if (typeof item.name !== "string" || item.name.length === 0 || item.name.includes("/") || item.name.includes("\\")) {
       return null;
@@ -173,6 +198,79 @@ function parseRelease(payload: unknown, requestedTag: string | null, app: AppKey
       sha256,
     });
   }
+
+  return assets;
+}
+
+function parseCachedReleaseAssets(value: unknown, app: AppKey, tag: string): ReleaseAsset[] | null {
+  if (!Array.isArray(value)) return null;
+
+  const assets: ReleaseAsset[] = [];
+  const seenNames = new Set<string>();
+
+  for (const item of value) {
+    if (!isRecord(item)) return null;
+    if (typeof item.name !== "string" || item.name.length === 0 || item.name.includes("/") || item.name.includes("\\")) {
+      return null;
+    }
+    if (typeof item.size !== "number" || !Number.isSafeInteger(item.size) || item.size < 0) return null;
+    if (typeof item.browserDownloadUrl !== "string") return null;
+    if (item.browserDownloadUrl !== expectedAssetUrl(app, tag, item.name)) return null;
+
+    const sha256 = plainSha256(item.sha256);
+    if (sha256 === undefined) return null;
+    if (seenNames.has(item.name)) return null;
+    seenNames.add(item.name);
+
+    assets.push({
+      name: item.name,
+      size: item.size,
+      browserDownloadUrl: item.browserDownloadUrl,
+      sha256,
+    });
+  }
+
+  return assets;
+}
+
+function parseRelease(payload: unknown, requestedTag: string | null, app: AppKey): ReleaseRecord | null {
+  if (!isRecord(payload)) return null;
+  if (payload.draft === true || payload.prerelease === true) return null;
+  if (typeof payload.tag_name !== "string") return null;
+
+  const tag = normalizeTag(payload.tag_name);
+  if (!tag) return null;
+  if (requestedTag !== null && tag !== requestedTag) return null;
+
+  const assets = parseReleaseAssets(payload.assets, app, tag);
+  if (!assets) return null;
+
+  return { tag, assets };
+}
+
+function parseCachedRelease(
+  payload: unknown,
+  requestedTag: string | null,
+  app: AppKey,
+  now: number,
+): ReleaseRecord | null {
+  if (!isRecord(payload)) return null;
+  if (payload.v !== RELEASE_CACHE_VERSION) return null;
+  if (payload.app !== app) return null;
+  if (typeof payload.tag !== "string") return null;
+
+  const tag = normalizeTag(payload.tag);
+  if (!tag || tag !== payload.tag) return null;
+  if (requestedTag !== null && tag !== requestedTag) return null;
+
+  if (typeof payload.cachedAt !== "number" || !Number.isSafeInteger(payload.cachedAt) || payload.cachedAt < 0) {
+    return null;
+  }
+  const age = now - payload.cachedAt;
+  if (!Number.isSafeInteger(age) || age < 0 || age >= releaseCacheTtlMs(requestedTag)) return null;
+
+  const assets = parseCachedReleaseAssets(payload.assets, app, tag);
+  if (!assets) return null;
 
   return { tag, assets };
 }
@@ -214,9 +312,109 @@ function corsHeaders(): Record<string, string> {
   };
 }
 
+function releaseCacheTtlMs(requestedTag: string | null): number {
+  return requestedTag === null ? LATEST_RELEASE_TTL_MS : EXACT_RELEASE_TTL_MS;
+}
+
+function releaseCacheControl(requestedTag: string | null): string {
+  return `public, max-age=${releaseCacheTtlMs(requestedTag) / 1000}, must-revalidate`;
+}
+
+function releaseCacheKey(app: AppKey, requestedTag: string | null): Request {
+  const label = requestedTag ?? "latest";
+  return new Request(`${RELEASE_CACHE_BASE}/${app}/${label}`, { method: "GET" });
+}
+
+function releaseCacheKeyId(key: Request | string): string {
+  return typeof key === "string" ? key : key.url;
+}
+
+function createMemoryReleaseCache(): ReleaseCache {
+  const entries = new Map<string, Response>();
+
+  return {
+    async match(key: Request): Promise<Response | undefined> {
+      const response = entries.get(releaseCacheKeyId(key));
+      return response ? response.clone() : undefined;
+    },
+    async put(key: Request, value: Response): Promise<void> {
+      entries.set(releaseCacheKeyId(key), value.clone());
+    },
+    async delete(key: Request): Promise<boolean> {
+      return entries.delete(releaseCacheKeyId(key));
+    },
+  };
+}
+
+function resolveGlobalReleaseCache(): ReleaseCache | undefined {
+  const candidate = (globalThis as { caches?: { default?: ReleaseCache } }).caches?.default;
+  return candidate;
+}
+
+function retryAfterValue(value: string | null): string | null {
+  if (value === null) return null;
+  const trimmed = value.trim();
+  if (/^\d+$/.test(trimmed)) return trimmed;
+  if (Number.isNaN(Date.parse(trimmed))) return null;
+  return trimmed;
+}
+
+function numericHeader(headers: Headers, name: string): number | undefined {
+  const raw = headers.get(name);
+  if (raw === null) return undefined;
+  const value = Number(raw);
+  return Number.isSafeInteger(value) ? value : undefined;
+}
+
+function rateLimitFields(headers: Headers): Record<string, string | number> {
+  const fields: Record<string, string | number> = {};
+  const retryAfter = retryAfterValue(headers.get("retry-after"));
+  if (retryAfter !== null) fields.retry_after = retryAfter;
+
+  for (const name of [
+    "x-ratelimit-limit",
+    "x-ratelimit-remaining",
+    "x-ratelimit-reset",
+    "x-ratelimit-used",
+  ]) {
+    const value = numericHeader(headers, name);
+    if (value !== undefined) fields[name.replaceAll("-", "_")] = value;
+  }
+
+  const resource = headers.get("x-ratelimit-resource");
+  if (resource !== null) fields.x_ratelimit_resource = resource;
+  return fields;
+}
+
+function cloneReleaseLoadResult(result: ReleaseLoadResult, method: string): ReleaseLoadResult {
+  if (!("response" in result)) return { release: result.release };
+
+  const { response } = result;
+  if (method !== "HEAD") return { response: response.clone() };
+  return {
+    response: new Response(null, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: response.headers,
+    }),
+  };
+}
+
+function cacheFailureReason(
+  payload: unknown,
+  requestedTag: string | null,
+  now: number,
+): "expired" | "invalid" {
+  if (!isRecord(payload)) return "invalid";
+  if (typeof payload.cachedAt !== "number" || !Number.isSafeInteger(payload.cachedAt)) return "invalid";
+  return now - payload.cachedAt >= releaseCacheTtlMs(requestedTag) ? "expired" : "invalid";
+}
+
 export function createWorker(dependencies: WorkerDependencies = {}) {
   const fetchImpl = dependencies.fetchImpl ?? fetch;
   const now = dependencies.now ?? (() => Date.now());
+  const releaseCache = dependencies.releaseCache ?? resolveGlobalReleaseCache() ?? createMemoryReleaseCache();
+  const releaseInflight = new Map<string, Promise<ReleaseLoadResult>>();
 
   function log(level: "info" | "warn" | "error", event: string, fields: Record<string, string | number>): void {
     const record = JSON.stringify({
@@ -245,12 +443,139 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     return new Response(body, { status, headers });
   }
 
-  async function loadRelease(
+  async function deleteCachedRelease(
+    key: Request,
+    app: AppKey,
+    requestedTag: string | null,
+    reason: string,
+  ): Promise<void> {
+    if (!releaseCache.delete) return;
+    try {
+      await releaseCache.delete(key);
+    } catch (error) {
+      log("warn", "release_cache_delete_failed", {
+        app,
+        tag: requestedTag ?? "latest",
+        reason,
+        failure: error instanceof Error ? error.name : "UnknownError",
+      });
+    }
+  }
+
+  async function readCachedRelease(
+    app: AppKey,
+    requestedTag: string | null,
+    key: Request,
+  ): Promise<ReleaseRecord | null> {
+    let cachedResponse: Response | undefined;
+    try {
+      cachedResponse = await releaseCache.match(key);
+    } catch (error) {
+      log("warn", "release_cache_read_failed", {
+        app,
+        tag: requestedTag ?? "latest",
+        failure: error instanceof Error ? error.name : "UnknownError",
+      });
+      return null;
+    }
+
+    if (!cachedResponse) return null;
+
+    if (cachedResponse.status !== 200) {
+      log("warn", "release_cache_invalid", {
+        app,
+        tag: requestedTag ?? "latest",
+        reason: "status",
+        status: cachedResponse.status,
+      });
+      await deleteCachedRelease(key, app, requestedTag, "status");
+      return null;
+    }
+
+    let payload: unknown;
+    try {
+      payload = await cachedResponse.json();
+    } catch (error) {
+      log("warn", "release_cache_invalid", {
+        app,
+        tag: requestedTag ?? "latest",
+        reason: "decode",
+        failure: error instanceof Error ? error.name : "UnknownError",
+      });
+      await deleteCachedRelease(key, app, requestedTag, "decode");
+      return null;
+    }
+
+    const release = parseCachedRelease(payload, requestedTag, app, now());
+    const payloadCachedAt = isRecord(payload) ? payload.cachedAt : undefined;
+    const headersValid = release !== null
+      && cachedResponse.headers.get(RELEASE_CACHE_APP_HEADER) === app
+      && cachedResponse.headers.get(RELEASE_CACHE_TAG_HEADER) === release.tag
+      && cachedResponse.headers.get(RELEASE_CACHE_CACHED_AT_HEADER) === String(payloadCachedAt)
+      && cachedResponse.headers.get(RELEASE_CACHE_TTL_HEADER) === String(releaseCacheTtlMs(requestedTag));
+
+    if (!release || !headersValid) {
+      const reason = cacheFailureReason(payload, requestedTag, now());
+      log("warn", "release_cache_invalid", {
+        app,
+        tag: requestedTag ?? "latest",
+        reason,
+      });
+      await deleteCachedRelease(key, app, requestedTag, reason);
+      return null;
+    }
+
+    log("info", "release_cache_hit", { app, tag: release.tag });
+    return release;
+  }
+
+  async function writeCachedRelease(
+    app: AppKey,
+    requestedTag: string | null,
+    key: Request,
+    release: ReleaseRecord,
+  ): Promise<void> {
+    const cachedAt = now();
+    const payload: CachedRelease = {
+      v: RELEASE_CACHE_VERSION,
+      app,
+      tag: release.tag,
+      cachedAt,
+      assets: release.assets,
+    };
+    const headers = new Headers({
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": releaseCacheControl(requestedTag),
+      [RELEASE_CACHE_APP_HEADER]: app,
+      [RELEASE_CACHE_TAG_HEADER]: release.tag,
+      [RELEASE_CACHE_CACHED_AT_HEADER]: String(cachedAt),
+      [RELEASE_CACHE_TTL_HEADER]: String(releaseCacheTtlMs(requestedTag)),
+    });
+
+    try {
+      await releaseCache.put(
+        key,
+        new Response(JSON.stringify(payload), { status: 200, headers }),
+      );
+    } catch (error) {
+      log("warn", "release_cache_put_failed", {
+        app,
+        tag: release.tag,
+        failure: error instanceof Error ? error.name : "UnknownError",
+      });
+    }
+  }
+
+  async function loadReleaseFromUpstream(
     app: AppKey,
     requestedTag: string | null,
     url: URL,
-    method: string,
-  ): Promise<{ release: ReleaseRecord } | { response: Response }> {
+    key: Request,
+  ): Promise<ReleaseLoadResult> {
+    const cached = await readCachedRelease(app, requestedTag, key);
+    if (cached) return { release: cached };
+
+    log("info", "release_cache_miss", { app, tag: requestedTag ?? "latest" });
     const config = APPS[app];
     const apiUrl = requestedTag === null
       ? `https://api.github.com/repos/zzdevxx/${config.repo}/releases/latest`
@@ -280,7 +605,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
           "Release API unavailable",
           "GitHub Releases could not be reached.",
           url.pathname,
-          { method, headers: corsHeaders() },
+          { headers: corsHeaders() },
         ),
       };
     }
@@ -295,17 +620,27 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
             ? "No published release is available for this app."
             : `The requested release ${requestedTag} is not published.`,
           url.pathname,
-          { method, headers: corsHeaders() },
+          { headers: corsHeaders() },
         ),
       };
     }
 
     if (!apiResponse.ok) {
-      log("warn", "release_api_status", {
-        app,
-        tag: requestedTag ?? "latest",
-        status: apiResponse.status,
-      });
+      const tag = requestedTag ?? "latest";
+      const problemHeaders = new Headers(corsHeaders());
+      const retryAfter = retryAfterValue(apiResponse.headers.get("retry-after"));
+      if (retryAfter !== null) problemHeaders.set("retry-after", retryAfter);
+
+      if (apiResponse.status === 403 || apiResponse.status === 429) {
+        log("warn", "release_api_rate_limited", {
+          app,
+          tag,
+          status: apiResponse.status,
+          ...rateLimitFields(apiResponse.headers),
+        });
+      }
+      log("warn", "release_api_status", { app, tag, status: apiResponse.status });
+
       return {
         response: problem(
           502,
@@ -313,7 +648,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
           "Release API error",
           "GitHub Releases returned an unexpected response.",
           url.pathname,
-          { method, headers: corsHeaders() },
+          { headers: problemHeaders },
         ),
       };
     }
@@ -334,7 +669,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
           "Invalid release metadata",
           "GitHub Releases returned data that does not match the release contract.",
           url.pathname,
-          { method, headers: corsHeaders() },
+          { headers: corsHeaders() },
         ),
       };
     }
@@ -352,12 +687,59 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
           "Invalid release metadata",
           "The release is a draft, a prerelease, or has an invalid asset schema.",
           url.pathname,
-          { method, headers: corsHeaders() },
+          { headers: corsHeaders() },
         ),
       };
     }
 
+    await writeCachedRelease(app, requestedTag, key, release);
     return { release };
+  }
+
+  async function loadRelease(
+    app: AppKey,
+    requestedTag: string | null,
+    url: URL,
+    method: string,
+  ): Promise<ReleaseLoadResult> {
+    const key = releaseCacheKey(app, requestedTag);
+    const inflightKey = `${app}:${requestedTag ?? "latest"}`;
+
+    try {
+      const pending = releaseInflight.get(inflightKey);
+      let result: ReleaseLoadResult;
+
+      if (pending) {
+        result = await pending;
+      } else {
+        let promise: Promise<ReleaseLoadResult>;
+        promise = Promise.resolve()
+          .then(() => loadReleaseFromUpstream(app, requestedTag, url, key))
+          .finally(() => {
+            if (releaseInflight.get(inflightKey) === promise) releaseInflight.delete(inflightKey);
+          });
+        releaseInflight.set(inflightKey, promise);
+        result = await promise;
+      }
+
+      return cloneReleaseLoadResult(result, method);
+    } catch (error) {
+      log("error", "release_load_failed", {
+        app,
+        tag: requestedTag ?? "latest",
+        reason: error instanceof Error ? error.name : "UnknownError",
+      });
+      return {
+        response: problem(
+          502,
+          "upstream-error",
+          "Release API error",
+          "Release metadata could not be resolved.",
+          url.pathname,
+          { method, headers: corsHeaders() },
+        ),
+      };
+    }
   }
 
   async function handleDownload(

@@ -15,7 +15,7 @@ You are maintaining or extending `zzdree-web`, the flagship personal landing pag
 3. **Build & Deployment:**
    - Build command: `npm run build`
    - Output directory: `dist/client` (configured in `wrangler.jsonc`)
-   - Deployment: `npx wrangler deploy`
+   - Deployment: `npm run deploy` (builds `dist/client` before publishing)
    - Production URL: `https://zzdree.my.id`
 4. **Git Sync:** Triple cloud push to `origin` (GitHub), `gitlab`, and `codeberg`.
 

@@ -44,6 +44,8 @@ The public catalog is generated from `src/data/projects.ts`. Home metrics, `/llm
 
 Portal HTML, CSS, JavaScript, and JSON responses require revalidation so updated pages load their matching assets. Versioned download routes stream GitHub Release assets and expose checksum metadata from that release.
 
+The Worker caches validated GitHub release metadata for 300 seconds for a requested tag and 60 seconds for `latest`. Concurrent requests share the same lookup. Expired or invalid metadata is rejected, and upstream errors are not cached. The cache is local to each Cloudflare data center, so a cold cache still depends on GitHub API availability.
+
 The hub provides a labelled mobile menu, touch controls at least 44 px, and layouts that reflow for phone, tablet, and desktop widths. Project details and legal pages share the same responsive checks.
 
 Selected registry entries:

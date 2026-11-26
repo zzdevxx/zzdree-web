@@ -95,9 +95,98 @@ function streamResponse(chunks, headers = ASSET_HEADERS) {
   };
 }
 
-function workerFor(handler) {
+function deferred() {
+  let resolve;
+  const promise = new Promise((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
+
+function cacheKeyFor(app, tag) {
+  return `https://zzdree.my.id/_internal/release-metadata/v1/${app}/${tag ?? 'latest'}`;
+}
+
+function memoryReleaseCache() {
+  const entries = new Map();
+  const puts = [];
+  const deletes = [];
+  const idOf = (key) => typeof key === 'string' ? key : key.url;
+
+  return {
+    puts,
+    deletes,
+    seed(key, response) {
+      entries.set(idOf(key), response.clone());
+    },
+    async match(key) {
+      const response = entries.get(idOf(key));
+      return response ? response.clone() : undefined;
+    },
+    async put(key, response) {
+      const stored = response.clone();
+      puts.push({ key: idOf(key), response: stored.clone() });
+      entries.set(idOf(key), stored);
+    },
+    async delete(key) {
+      deletes.push(idOf(key));
+      return entries.delete(idOf(key));
+    },
+  };
+}
+
+function workerFor(handler, options = {}) {
   const { fetchImpl, calls } = tracker(handler);
-  return { worker: createWorker({ fetchImpl, now: () => Date.parse('2026-11-26T00:00:00Z') }), calls };
+  let current = options.now ?? Date.parse('2026-11-26T00:00:00Z');
+  const releaseCache = options.useDefaultCache ? undefined : (options.cache ?? memoryReleaseCache());
+  const dependencies = { fetchImpl, now: () => current };
+  if (releaseCache) dependencies.releaseCache = releaseCache;
+
+  return {
+    worker: createWorker(dependencies),
+    calls,
+    cache: releaseCache,
+    advance(ms) {
+      current += ms;
+      return current;
+    },
+    currentTime() {
+      return current;
+    },
+  };
+}
+
+function apiCallCount(calls) {
+  return calls.filter(({ url }) => url.startsWith('https://api.github.com/repos/')).length;
+}
+
+async function cachedPayload(cache, app, tag) {
+  const response = await cache.match(new Request(cacheKeyFor(app, tag), { method: 'GET' }));
+  assert.ok(response, `expected cached release for ${app}:${tag ?? 'latest'}`);
+  return response.json();
+}
+
+function releaseCacheResponse(app, tag, cachedAt, assets) {
+  return new Response(JSON.stringify({ v: 1, app, tag, cachedAt, assets }), {
+    status: 200,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'x-zzdree-release-app': app,
+      'x-zzdree-release-tag': tag,
+      'x-zzdree-release-cached-at': String(cachedAt),
+      'x-zzdree-release-ttl': String(tag === 'latest' ? 60_000 : 300_000),
+    },
+  });
+}
+
+function cachedAsset(app, tag, name, overrides = {}) {
+  const asset = releaseAsset(app, tag, name, overrides);
+  return {
+    name: asset.name,
+    size: asset.size,
+    browserDownloadUrl: asset.browser_download_url,
+    sha256: typeof asset.digest === 'string' && asset.digest.startsWith('sha256:') ? asset.digest.slice('sha256:'.length) : asset.digest,
+  };
 }
 
 async function problemDetails(response) {
@@ -580,4 +669,458 @@ test('checksum CORS preflight is read-only and calls no upstream', async () => {
   assert.equal(response.headers.get('access-control-allow-methods'), 'GET, HEAD, OPTIONS');
   assert.equal(response.headers.get('access-control-allow-credentials'), null);
   assert.equal(calls.length, 0);
+});
+
+test('exact tag release metadata is reused by HEAD, GET, range, and checksum until 300s TTL', async () => {
+  const installer = INSTALLERS.banklycs;
+  const apiUrl = 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.7';
+  const assetUrl = `https://github.com/zzdevxx/banklycs/releases/download/v2.7/${installer}`;
+  const published = release('banklycs', 'v2.7', [releaseAsset('banklycs', 'v2.7', installer)]);
+  let assetReads = 0;
+
+  const { worker, calls, cache, advance } = workerFor(async (url, init = {}) => {
+    if (url === apiUrl) return json(published);
+    if (url === assetUrl) {
+      assetReads += 1;
+      const range = new Headers(init.headers).get('range');
+      if (range === 'bytes=0-3') {
+        return new Response('DATA', {
+          status: 206,
+          headers: {
+            'content-type': 'application/octet-stream',
+            'content-range': 'bytes 0-3/11',
+            'content-length': '4',
+          },
+        });
+      }
+      return new Response(init.method === 'HEAD' ? null : 'BINARY', { headers: ASSET_HEADERS });
+    }
+    throw new Error(`Unexpected fetch ${url}`);
+  });
+
+  const downloadUrl = `${ORIGIN}/banklycs/download/${installer}?tag=v2.7`;
+  const first = await worker.fetch(new Request(downloadUrl), env);
+  assert.equal(first.status, 200);
+  const head = await worker.fetch(new Request(downloadUrl, { method: 'HEAD', headers: { 'cache-control': 'no-cache' } }), env);
+  assert.equal(head.status, 200);
+  assert.equal(head.body, null);
+  const ranged = await worker.fetch(new Request(downloadUrl, { headers: { range: 'bytes=0-3' } }), env);
+  assert.equal(ranged.status, 206);
+  const checksum = await worker.fetch(new Request(`${ORIGIN}/banklycs/sha256?tag=v2.7`), env);
+  assert.equal(checksum.status, 200);
+
+  assert.equal(apiCallCount(calls), 1, 'one release lookup serves GET, HEAD, range, and checksum');
+  assert.equal(assetReads, 3, 'metadata cache must not suppress real asset reads');
+
+  const cached = await cachedPayload(cache, 'banklycs', 'v2.7');
+  assert.equal(cached.v, 1);
+  assert.equal(cached.app, 'banklycs');
+  assert.equal(cached.tag, 'v2.7');
+  assert.equal(typeof cached.cachedAt, 'number');
+  assert.deepEqual(cached.assets, [{
+    name: installer,
+    size: 11,
+    browserDownloadUrl: assetUrl,
+    sha256: digestFor(`v2.7:${installer}`),
+  }]);
+
+  advance(299_999);
+  const stillFresh = await worker.fetch(new Request(`${ORIGIN}/banklycs/sha256?tag=v2.7`), env);
+  assert.equal(stillFresh.status, 200);
+  assert.equal(apiCallCount(calls), 1);
+
+  advance(1);
+  const expired = await worker.fetch(new Request(`${ORIGIN}/banklycs/sha256?tag=v2.7`), env);
+  assert.equal(expired.status, 200);
+  assert.equal(apiCallCount(calls), 2, 'expired metadata must be fetched again');
+});
+
+test('latest release metadata expires after 60s while exact tags remain at 300s', async () => {
+  const installer = 'Banklycs-Setup-2.6.0.exe';
+  const apiUrl = 'https://api.github.com/repos/zzdevxx/banklycs/releases/latest';
+  const assetUrl = `https://github.com/zzdevxx/banklycs/releases/download/v2.6/${installer}`;
+  const published = release('banklycs', 'v2.6', [releaseAsset('banklycs', 'v2.6', installer)]);
+
+  const { worker, calls, cache, advance } = workerFor(async (url) => {
+    if (url === apiUrl) return json(published);
+    if (url === assetUrl) return new Response('LATESTDATA', { headers: ASSET_HEADERS });
+    throw new Error(`Unexpected fetch ${url}`);
+  });
+
+  const first = await worker.fetch(new Request(`${ORIGIN}/banklycs/download/${installer}`), env);
+  assert.equal(first.status, 200);
+  advance(59_000);
+  const second = await worker.fetch(new Request(`${ORIGIN}/banklycs/download/${installer}`), env);
+  assert.equal(second.status, 200);
+  assert.equal(apiCallCount(calls), 1, 'latest metadata stays fresh for 60 seconds');
+
+  const cached = await cachedPayload(cache, 'banklycs', 'latest');
+  assert.equal(cached.tag, 'v2.6');
+
+  advance(1_000);
+  const third = await worker.fetch(new Request(`${ORIGIN}/banklycs/download/${installer}`), env);
+  assert.equal(third.status, 200);
+  assert.equal(apiCallCount(calls), 2, 'latest metadata expires after 60 seconds');
+});
+
+test('invalid cached release entries are ignored, deleted, and replaced', async () => {
+  const installer = INSTALLERS.banklycs;
+  const apiUrl = 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.7';
+  const assetUrl = `https://github.com/zzdevxx/banklycs/releases/download/v2.7/${installer}`;
+  const published = release('banklycs', 'v2.7', [releaseAsset('banklycs', 'v2.7', installer)]);
+  const key = cacheKeyFor('banklycs', 'v2.7');
+  const now = Date.parse('2026-11-26T00:00:00Z');
+
+  const cases = [
+    {
+      label: 'wrong app',
+      response: releaseCacheResponse('zzluxora', 'v2.7', now, [
+        cachedAsset('zzluxora', 'v2.7', installer),
+      ]),
+    },
+    {
+      label: 'wrong tag',
+      response: releaseCacheResponse('banklycs', 'v9.9', now, [
+        cachedAsset('banklycs', 'v9.9', installer),
+      ]),
+    },
+    {
+      label: 'wrong asset URL',
+      response: releaseCacheResponse('banklycs', 'v2.7', now, [
+        cachedAsset('banklycs', 'v2.7', installer, {
+          browser_download_url: `https://github.com/zzdevxx/other/releases/download/v2.7/${installer}`,
+        }),
+      ]),
+    },
+    {
+      label: 'future timestamp',
+      response: releaseCacheResponse('banklycs', 'v2.7', now + 1, [
+        cachedAsset('banklycs', 'v2.7', installer),
+      ]),
+    },
+    {
+      label: 'invalid digest',
+      response: releaseCacheResponse('banklycs', 'v2.7', now, [
+        cachedAsset('banklycs', 'v2.7', installer, { digest: 'md5:invalid' }),
+      ]),
+    },
+    {
+      label: 'duplicate assets',
+      response: releaseCacheResponse('banklycs', 'v2.7', now, [
+        cachedAsset('banklycs', 'v2.7', installer),
+        cachedAsset('banklycs', 'v2.7', installer),
+      ]),
+    },
+    {
+      label: 'non-200 cache status',
+      response: (() => {
+        const valid = releaseCacheResponse('banklycs', 'v2.7', now, [
+          cachedAsset('banklycs', 'v2.7', installer),
+        ]);
+        return new Response(valid.body, { status: 201, headers: valid.headers });
+      })(),
+    },
+    {
+      label: 'malformed JSON',
+      response: new Response('{not-json', {
+        status: 200,
+        headers: {
+          'content-type': 'application/json; charset=utf-8',
+          'x-zzdree-release-app': 'banklycs',
+          'x-zzdree-release-tag': 'v2.7',
+          'x-zzdree-release-cached-at': String(now),
+          'x-zzdree-release-ttl': '300',
+        },
+      }),
+    },
+  ];
+
+  for (const item of cases) {
+    const cache = memoryReleaseCache();
+    cache.seed(new Request(key, { method: 'GET' }), item.response);
+    const { worker, calls } = workerFor(async (url) => {
+      if (url === apiUrl) return json(published);
+      if (url === assetUrl) return new Response('OK', { headers: ASSET_HEADERS });
+      throw new Error(`Unexpected fetch ${url}`);
+    }, { cache });
+
+    const response = await worker.fetch(
+      new Request(`${ORIGIN}/banklycs/download/${installer}?tag=v2.7`),
+      env,
+    );
+    assert.equal(response.status, 200, item.label);
+    assert.equal(response.headers.get('x-checksum-sha256'), digestFor(`v2.7:${installer}`), item.label);
+    assert.equal(apiCallCount(calls), 1, item.label);
+    assert.ok(cache.deletes.includes(key), item.label);
+
+    const repaired = await cachedPayload(cache, 'banklycs', 'v2.7');
+    assert.equal(repaired.app, 'banklycs', item.label);
+    assert.equal(repaired.tag, 'v2.7', item.label);
+  }
+});
+
+test('403 release API failures are not cached and Retry-After and rate headers are preserved', async () => {
+  const installer = INSTALLERS.banklycs;
+  const apiUrl = 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.7';
+  const assetUrl = `https://github.com/zzdevxx/banklycs/releases/download/v2.7/${installer}`;
+  const published = release('banklycs', 'v2.7', [releaseAsset('banklycs', 'v2.7', installer)]);
+  const cache = memoryReleaseCache();
+  let mode = 'error';
+
+  const { worker, calls } = workerFor(async (url) => {
+    if (url === apiUrl) {
+      if (mode === 'error') {
+        return new Response('rate limited', {
+          status: 403,
+          headers: {
+            'retry-after': '7',
+            'x-ratelimit-limit': '60',
+            'x-ratelimit-remaining': '0',
+            'x-ratelimit-reset': '1796000000',
+            'x-ratelimit-used': '60',
+            'x-ratelimit-resource': 'core',
+          },
+        });
+      }
+      return json(published);
+    }
+    if (url === assetUrl) return new Response('OK', { headers: ASSET_HEADERS });
+    throw new Error(`Unexpected fetch ${url}`);
+  }, { cache });
+
+  const originalWarn = console.warn;
+  const warnings = [];
+  console.warn = (record) => warnings.push(JSON.parse(record));
+
+  let failed;
+  try {
+    failed = await worker.fetch(
+      new Request(`${ORIGIN}/banklycs/download/${installer}?tag=v2.7`),
+      env,
+    );
+  } finally {
+    console.warn = originalWarn;
+  }
+
+  assert.equal(failed.status, 502);
+  assert.equal(failed.headers.get('retry-after'), '7');
+  assert.equal((await problemDetails(failed)).type, 'https://zzdree.my.id/problems/upstream-error');
+  assert.equal(apiCallCount(calls), 1);
+  assert.equal(cache.puts.length, 0, 'release API errors must never be cached');
+
+  const rateLog = warnings.find((record) => record.event === 'release_api_rate_limited');
+  assert.ok(rateLog, 'rate limiting must be logged structurally');
+  assert.equal(rateLog.status, 403);
+  assert.equal(rateLog.retry_after, '7');
+  assert.equal(rateLog.x_ratelimit_limit, 60);
+  assert.equal(rateLog.x_ratelimit_remaining, 0);
+  assert.equal(rateLog.x_ratelimit_reset, 1796000000);
+  assert.equal(rateLog.x_ratelimit_used, 60);
+  assert.equal(rateLog.x_ratelimit_resource, 'core');
+
+  mode = 'ok';
+  const recovered = await worker.fetch(
+    new Request(`${ORIGIN}/banklycs/download/${installer}?tag=v2.7`),
+    env,
+  );
+  assert.equal(recovered.status, 200);
+  assert.equal(apiCallCount(calls), 2, 'a failed lookup must not stick in flight or in cache');
+  assert.equal(cache.puts.length, 1);
+});
+
+test('transport, status, and schema failures are never cached', async () => {
+  const installer = INSTALLERS.banklycs;
+  const apiUrl = 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.7';
+  const assetUrl = `https://github.com/zzdevxx/banklycs/releases/download/v2.7/${installer}`;
+  const published = release('banklycs', 'v2.7', [releaseAsset('banklycs', 'v2.7', installer)]);
+  const failures = [
+    {
+      label: 'status 500',
+      fail() {
+        return new Response('upstream down', { status: 500 });
+      },
+    },
+    {
+      label: 'transport error',
+      fail() {
+        throw new TypeError('network down');
+      },
+    },
+    {
+      label: 'draft release',
+      fail() {
+        return json(release('banklycs', 'v2.7', [releaseAsset('banklycs', 'v2.7', installer)], { draft: true }));
+      },
+    },
+  ];
+
+  for (const item of failures) {
+    const cache = memoryReleaseCache();
+    let mode = 'error';
+    const { worker, calls } = workerFor(async (url) => {
+      if (url === apiUrl) {
+        if (mode === 'error') return item.fail();
+        return json(published);
+      }
+      if (url === assetUrl) return new Response('OK', { headers: ASSET_HEADERS });
+      throw new Error(`Unexpected fetch ${url}`);
+    }, { cache });
+
+    const failed = await worker.fetch(
+      new Request(`${ORIGIN}/banklycs/download/${installer}?tag=v2.7`),
+      env,
+    );
+    assert.equal(failed.status >= 400, true, item.label);
+    assert.equal(cache.puts.length, 0, item.label);
+
+    mode = 'ok';
+    const recovered = await worker.fetch(
+      new Request(`${ORIGIN}/banklycs/download/${installer}?tag=v2.7`),
+      env,
+    );
+    assert.equal(recovered.status, 200, item.label);
+    assert.equal(apiCallCount(calls), 2, item.label);
+    assert.equal(cache.puts.length, 1, item.label);
+  }
+});
+
+test('concurrent cold requests coalesce to one release lookup', async () => {
+  const installer = INSTALLERS.banklycs;
+  const apiUrl = 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.7';
+  const assetUrl = `https://github.com/zzdevxx/banklycs/releases/download/v2.7/${installer}`;
+  const published = release('banklycs', 'v2.7', [releaseAsset('banklycs', 'v2.7', installer)]);
+  const gate = deferred();
+
+  const { worker, calls } = workerFor(async (url) => {
+    if (url === apiUrl) {
+      await gate.promise;
+      return json(published);
+    }
+    if (url === assetUrl) return new Response('OK', { headers: ASSET_HEADERS });
+    throw new Error(`Unexpected fetch ${url}`);
+  });
+
+  const downloadUrl = `${ORIGIN}/banklycs/download/${installer}?tag=v2.7`;
+  const requests = [
+    worker.fetch(new Request(downloadUrl), env),
+    worker.fetch(new Request(downloadUrl, { method: 'HEAD' }), env),
+    worker.fetch(new Request(`${ORIGIN}/banklycs/sha256?tag=v2.7`), env),
+  ];
+  gate.resolve();
+  const [getResponse, headResponse, checksumResponse] = await Promise.all(requests);
+
+  assert.equal(getResponse.status, 200);
+  assert.equal(headResponse.status, 200);
+  assert.equal(checksumResponse.status, 200);
+  assert.equal(apiCallCount(calls), 1, 'one in-flight release lookup is shared');
+});
+
+test('coalesced failures return independent problem bodies and clear in-flight state', async () => {
+  const installer = INSTALLERS.banklycs;
+  const apiUrl = 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.7';
+  const assetUrl = `https://github.com/zzdevxx/banklycs/releases/download/v2.7/${installer}`;
+  const published = release('banklycs', 'v2.7', [releaseAsset('banklycs', 'v2.7', installer)]);
+  const gate = deferred();
+  const cache = memoryReleaseCache();
+  let attempts = 0;
+
+  const { worker } = workerFor(async (url) => {
+    if (url === apiUrl) {
+      attempts += 1;
+      if (attempts === 1) {
+        await gate.promise;
+        return new Response('rate limited', {
+          status: 403,
+          headers: { 'retry-after': '2' },
+        });
+      }
+      return json(published);
+    }
+    if (url === assetUrl) return new Response('OK', { headers: ASSET_HEADERS });
+    throw new Error(`Unexpected fetch ${url}`);
+  }, { cache });
+
+  const downloadUrl = `${ORIGIN}/banklycs/download/${installer}?tag=v2.7`;
+  const requests = [
+    worker.fetch(new Request(downloadUrl), env),
+    worker.fetch(new Request(`${ORIGIN}/banklycs/sha256?tag=v2.7`), env),
+  ];
+  gate.resolve();
+  const [first, second] = await Promise.all(requests);
+
+  assert.equal(first.status, 502);
+  assert.equal(second.status, 502);
+  assert.equal(first.headers.get('retry-after'), '2');
+  assert.equal(second.headers.get('retry-after'), '2');
+  assert.equal((await problemDetails(first)).status, 502);
+  assert.equal((await problemDetails(second)).status, 502);
+  assert.equal(cache.puts.length, 0, 'coalesced errors must not be cached');
+
+  const recovered = await worker.fetch(new Request(downloadUrl), env);
+  assert.equal(recovered.status, 200);
+  assert.equal(attempts, 2, 'in-flight state must be cleared after failure');
+});
+
+test('a coalesced HEAD failure does not strip the problem body from GET waiters', async () => {
+  const installer = INSTALLERS.banklycs;
+  const apiUrl = 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.7';
+  const assetUrl = `https://github.com/zzdevxx/banklycs/releases/download/v2.7/${installer}`;
+  const published = release('banklycs', 'v2.7', [releaseAsset('banklycs', 'v2.7', installer)]);
+  const gate = deferred();
+  const cache = memoryReleaseCache();
+  let attempts = 0;
+
+  const { worker, calls } = workerFor(async (url) => {
+    if (url === apiUrl) {
+      attempts += 1;
+      if (attempts === 1) {
+        await gate.promise;
+        return new Response('rate limited', {
+          status: 403,
+          headers: { 'retry-after': '3' },
+        });
+      }
+      return json(published);
+    }
+    if (url === assetUrl) return new Response('OK', { headers: ASSET_HEADERS });
+    throw new Error(`Unexpected fetch ${url}`);
+  }, { cache });
+
+  const downloadUrl = `${ORIGIN}/banklycs/download/${installer}?tag=v2.7`;
+  const requests = [
+    worker.fetch(new Request(downloadUrl, { method: 'HEAD' }), env),
+    worker.fetch(new Request(downloadUrl), env),
+  ];
+  gate.resolve();
+  const [headResponse, getResponse] = await Promise.all(requests);
+
+  assert.equal(headResponse.status, 502);
+  assert.equal(headResponse.body, null);
+  assert.equal(getResponse.status, 502);
+  assert.equal(getResponse.headers.get('retry-after'), '3');
+  assert.equal((await problemDetails(getResponse)).status, 502);
+  assert.equal(apiCallCount(calls), 1);
+  assert.equal(cache.puts.length, 0, 'coalesced errors must not be cached');
+
+  const recovered = await worker.fetch(new Request(downloadUrl), env);
+  assert.equal(recovered.status, 200);
+  assert.equal(attempts, 2, 'in-flight state must be cleared after failure');
+});
+
+test('workers without an injected cache still reuse release metadata in Node', async () => {
+  const installer = INSTALLERS.banklycs;
+  const apiUrl = 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.7';
+  const assetUrl = `https://github.com/zzdevxx/banklycs/releases/download/v2.7/${installer}`;
+  const published = release('banklycs', 'v2.7', [releaseAsset('banklycs', 'v2.7', installer)]);
+
+  const { worker, calls } = workerFor(async (url) => {
+    if (url === apiUrl) return json(published);
+    if (url === assetUrl) return new Response('OK', { headers: ASSET_HEADERS });
+    throw new Error(`Unexpected fetch ${url}`);
+  }, { useDefaultCache: true });
+
+  const request = new Request(`${ORIGIN}/banklycs/download/${installer}?tag=v2.7`);
+  assert.equal((await worker.fetch(request, env)).status, 200);
+  assert.equal((await worker.fetch(request, env)).status, 200);
+  assert.equal(apiCallCount(calls), 1);
 });
