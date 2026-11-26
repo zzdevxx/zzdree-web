@@ -1,0 +1,405 @@
+---
+import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
+import { PROJECTS } from '../data/projects';
+
+const selectedSlugs = ['zzluxora', 'banklycs', 'zzdree-web'];
+const selectedProjects = selectedSlugs
+  .map((slug) => PROJECTS.find((project) => project.slug === slug))
+  .filter((project): project is (typeof PROJECTS)[number] => Boolean(project));
+
+const profiles = [
+  { label: 'GitHub', handle: '@zzdevxx', href: 'https://github.com/zzdevxx', note: 'Primary public code profile' },
+  { label: 'GitLab', handle: '@zzdevxx', href: 'https://gitlab.com/zzdevxx', note: 'Public project and mirror profile' },
+  { label: 'Codeberg', handle: '@zzdevxx', href: 'https://codeberg.org/zzdevxx', note: 'Independent public mirror' },
+  { label: 'Instagram', handle: '@zzdree_', href: 'https://www.instagram.com/zzdree_/', note: 'Public creative profile' },
+  { label: 'Threads', handle: '@zzdree_', href: 'https://www.threads.net/@zzdree_', note: 'Public social profile' },
+];
+
+const focusAreas = [
+  {
+    title: 'Stage systems',
+    text: 'Audio-reactive lighting, Art-Net, DMX512, ESP32 firmware, fixture profiles, and operator tooling.',
+  },
+  {
+    title: 'Cloud edge web',
+    text: 'Astro, Next.js, React, Cloudflare Workers, D1, release portals, and small interfaces that stay useful in production.',
+  },
+  {
+    title: 'Research and tools',
+    text: 'Audio signal processing, desktop projection workflows, SQLite catalogs, and practical multi-agent infrastructure.',
+  },
+];
+---
+
+<Base
+  title="About Andreas | zzdree.my.id"
+  description="Public profile of Andreas Restuawanta Christwara, a computer engineer based in Semarang building stage lighting systems, cloud edge web tools, and practical software."
+>
+  <Navbar />
+
+  <main id="main" class="about-page" tabindex="-1">
+    <nav class="about-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">About me</span>
+    </nav>
+
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero-copy">
+        <p class="about-kicker">PUBLIC PROFILE / ZZDREE</p>
+        <h1 id="about-title">Andreas <span>Restuawanta Christwara</span></h1>
+        <p class="about-lede">
+          Computer engineer and undergraduate researcher based in Semarang, Indonesia. I build tools across stage lighting, embedded systems, cloud edge web, and multimedia production.
+        </p>
+        <div class="about-actions">
+          <a class="about-button about-button-primary" href="#work">Selected work</a>
+          <a class="about-button about-button-secondary" href="mailto:hello@zzdree.my.id">Contact by email</a>
+        </div>
+      </div>
+
+      <aside class="identity-panel" aria-label="Public identity details">
+        <div class="identity-mark" aria-hidden="true">Z</div>
+        <dl>
+          <div>
+            <dt>Name</dt>
+            <dd>Andreas Restuawanta Christwara</dd>
+          </div>
+          <div>
+            <dt>Public handles</dt>
+            <dd><code>@zzdevxx</code> for code, <code>@zzdree_</code> for social profiles</dd>
+          </div>
+          <div>
+            <dt>Base</dt>
+            <dd>Semarang, Indonesia</dd>
+          </div>
+          <div>
+            <dt>Site</dt>
+            <dd><a href="https://zzdree.my.id">zzdree.my.id</a></dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="about-section about-context" aria-labelledby="context-title">
+      <div class="section-heading">
+        <p class="about-kicker">WORKING CONTEXT</p>
+        <h2 id="context-title">A profile built around real systems.</h2>
+      </div>
+      <div class="context-copy">
+        <p>
+          Public profiles describe my work as computer engineering focused on audio signal processing, stage lighting systems, and cloud edge architecture. That mix is intentional: I like projects where a protocol, a physical device, and a person using the interface all have to agree.
+        </p>
+        <p>
+          The public project catalog is the best record of what I build. It includes the ZZLUXORA lighting ecosystem, Banklycs Studio, release portals, production tools, and smaller experiments that remain available as source or archive references.
+        </p>
+      </div>
+    </section>
+
+    <section class="about-section focus-section" aria-labelledby="focus-title">
+      <div class="section-heading">
+        <p class="about-kicker">FOCUS AREAS</p>
+        <h2 id="focus-title">Three connected lanes.</h2>
+      </div>
+      <div class="focus-list">
+        {focusAreas.map((area, index) => (
+          <article class="focus-row">
+            <span class="focus-index tabular-num">0{index + 1}</span>
+            <div>
+              <h3>{area.title}</h3>
+              <p>{area.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="work" class="about-section work-section" aria-labelledby="work-title">
+      <div class="section-heading">
+        <p class="about-kicker">PUBLIC WORK</p>
+        <h2 id="work-title">Start with the projects, not the pitch.</h2>
+      </div>
+      <div class="work-list">
+        {selectedProjects.map((project, index) => (
+          <article class="work-row">
+            <span class="focus-index tabular-num">0{index + 1}</span>
+            <div class="work-main">
+              <div class="work-title-line">
+                <h3><a href={`/projects/${project.slug}`}>{project.title}</a></h3>
+                <span class="work-status">{project.statusLabel}</span>
+              </div>
+              <p>{project.summary}</p>
+              <div class="work-links">
+                <a href={`/projects/${project.slug}`}>Project details</a>
+                {project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Source repository</a>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <a class="about-button about-button-secondary all-work-link" href="/#projects">Browse the full project catalog</a>
+    </section>
+
+    <section class="about-section profile-section" aria-labelledby="profiles-title">
+      <div class="section-heading">
+        <p class="about-kicker">PUBLIC LINKS</p>
+        <h2 id="profiles-title">Find the work where it is maintained.</h2>
+      </div>
+      <div class="profile-grid" role="list">
+        {profiles.map((profile) => (
+          <a class="profile-link" href={profile.href} target="_blank" rel="noopener noreferrer" role="listitem">
+            <span class="profile-label">{profile.label}</span>
+            <strong>{profile.handle}</strong>
+            <span>{profile.note}</span>
+          </a>
+        ))}
+      </div>
+      <p class="source-note">
+        Profile facts are limited to public descriptions and links from the <a href="https://github.com/zzdevxx" target="_blank" rel="noopener noreferrer">GitHub profile</a>, <a href="https://gitlab.com/zzdevxx" target="_blank" rel="noopener noreferrer">GitLab profile</a>, <a href="https://codeberg.org/zzdevxx" target="_blank" rel="noopener noreferrer">Codeberg profile</a>, and this site's <a href="/llms.txt">public profile document</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="about-footer">
+    <span>© 2026 Andreas Restuawanta Christwara</span>
+    <nav aria-label="About page links">
+      <a href="/">Home</a>
+      <a href="/banklycs/">/banklycs/</a>
+      <a href="/zzluxora/">/zzluxora/</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </footer>
+</Base>
+
+<style>
+  .about-page {
+    width: min(100%, 1200px);
+    margin: 0 auto;
+    padding: 112px 24px 84px;
+    color: var(--text);
+  }
+
+  .about-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-bottom: 42px;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .about-breadcrumb a,
+  .about-footer a,
+  .work-links a,
+  .source-note a,
+  .identity-panel a,
+  .profile-link {
+    cursor: pointer;
+  }
+
+  .about-breadcrumb a,
+  .about-footer a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .about-breadcrumb a:hover,
+  .about-footer a:hover,
+  .about-breadcrumb a:focus-visible,
+  .about-footer a:focus-visible {
+    color: var(--accent);
+  }
+
+  .about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+    gap: clamp(36px, 7vw, 96px);
+    align-items: end;
+    padding-bottom: 88px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-kicker {
+    margin-bottom: 14px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  h1 {
+    max-width: 780px;
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    font-weight: 850;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .about-lede {
+    max-width: 65ch;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.65;
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .about-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-btn);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+  }
+
+  .about-button:hover { transform: translateY(-1px); }
+  .about-button:active { transform: translateY(1px); }
+  .about-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .about-button-primary { background: var(--accent-solid); color: #FFFFFF; }
+  .about-button-primary:hover { background: var(--accent2); }
+  .about-button-secondary { border-color: var(--stroke); background: var(--panel); color: var(--text); }
+  .about-button-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .identity-panel {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--bg-card);
+  }
+
+  .identity-mark {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 26px;
+    border-radius: 7px;
+    background: var(--accent-solid);
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 900;
+  }
+
+  .identity-panel dl { display: grid; gap: 18px; }
+  .identity-panel dl > div { display: grid; gap: 5px; }
+  .identity-panel dt { color: var(--faint); font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .identity-panel dd { color: var(--text); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+  .identity-panel code { color: var(--accent); font-family: var(--mono); font-size: 12px; }
+  .identity-panel a { color: var(--accent); text-underline-offset: 3px; }
+
+  .about-section {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(32px, 8vw, 110px);
+    padding: 78px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-heading h2 {
+    max-width: 14ch;
+    font-size: clamp(1.8rem, 3.3vw, 2.65rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.06;
+  }
+
+  .context-copy { max-width: 68ch; }
+  .context-copy p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+  .context-copy p + p { margin-top: 20px; }
+
+  .focus-list,
+  .work-list { display: grid; }
+
+  .focus-row,
+  .work-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .focus-row:first-child,
+  .work-row:first-child { padding-top: 0; border-top: 0; }
+  .focus-index { color: var(--accent); font-family: var(--mono); font-size: 12px; padding-top: 3px; }
+  .focus-row h3,
+  .work-title-line h3 { font-size: 17px; font-weight: 750; letter-spacing: -0.02em; }
+  .focus-row p,
+  .work-main > p { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+  .work-section { display: block; }
+  .work-section .section-heading { display: grid; grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr); gap: clamp(32px, 8vw, 110px); margin-bottom: 42px; }
+  .work-section .section-heading .about-kicker { grid-column: 1; }
+  .work-section .section-heading h2 { grid-column: 2; grid-row: 1 / span 2; }
+  .work-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .work-title-line a { color: var(--text); text-decoration: none; text-underline-offset: 4px; }
+  .work-title-line a:hover,
+  .work-title-line a:focus-visible { color: var(--accent); text-decoration: underline; }
+  .work-status { color: var(--led-text); font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; }
+  .work-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
+  .work-links a { color: var(--accent); font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
+  .all-work-link { margin-top: 30px; }
+
+  .profile-section { display: block; }
+  .profile-section .section-heading { margin-bottom: 34px; }
+  .profile-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .profile-link { min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--bg-card); color: var(--text); text-decoration: none; transition: border-color 150ms ease, transform 100ms ease; }
+  .profile-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .profile-link:active { transform: translateY(1px); }
+  .profile-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .profile-label { color: var(--faint); font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .profile-link strong { color: var(--accent); font-size: 15px; }
+  .profile-link > span:last-child { color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .source-note { max-width: 74ch; margin-top: 28px; color: var(--faint); font-size: 12px; line-height: 1.6; }
+  .source-note a { color: var(--muted); text-underline-offset: 3px; }
+  .source-note a:hover,
+  .source-note a:focus-visible { color: var(--accent); }
+
+  .about-footer { max-width: 1200px; margin: 0 auto; padding: 26px 24px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: var(--faint); font-family: var(--mono); font-size: 10px; }
+  .about-footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+
+  @media (max-width: 840px) {
+    .about-hero,
+    .about-section { grid-template-columns: 1fr; }
+    .identity-panel { max-width: 560px; }
+    .work-section .section-heading { display: block; }
+    .work-section .section-heading h2 { margin-top: 18px; }
+    .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 480px) {
+    .about-page { padding: 96px 16px 64px; }
+    .about-breadcrumb { margin-bottom: 30px; }
+    .about-hero { padding-bottom: 60px; }
+    .about-section { padding: 58px 0; }
+    h1 { font-size: clamp(2.35rem, 13vw, 3.7rem); }
+    .profile-grid { grid-template-columns: 1fr; }
+    .about-footer { padding-inline: 16px; }
+  }
+</style>

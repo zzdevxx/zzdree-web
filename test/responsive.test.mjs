@@ -12,6 +12,8 @@ const privacy = read('src/pages/privacy.astro');
 const terms = read('src/pages/terms.astro');
 const deletion = read('src/pages/data-deletion.astro');
 const detail = read('src/pages/projects/[slug].astro');
+const about = read('src/pages/aboutme.astro');
+const astroConfig = read('astro.config.mjs');
 
 function ruleFor(source, selector) {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -82,4 +84,14 @@ test('global responsive and forced-colors contracts remain present', () => {
   assert.match(globalCss, /:where\(h1, h2, h3, p, li\) \{\s*overflow-wrap: break-word;/);
   assert.match(globalCss, /@media \(forced-colors: active\)/);
   assert.match(globalCss, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
+test('home alias and standalone about route are wired to real destinations', () => {
+  assert.match(astroConfig, /redirects:\s*\{[\s\S]*['\"]\/home['\"]:\s*['\"]\/['\"]/);
+  assert.match(about, /<h1 id="about-title">Andreas/);
+  assert.match(about, /href="https:\/\/github\.com\/zzdevxx"/);
+  assert.match(about, /const selectedSlugs = \['zzluxora', 'banklycs', 'zzdree-web'\]/);
+  assert.match(navbar, /\{ label: 'Home',\s+href: '\/' \}/);
+  assert.match(navbar, /\{ label: 'About',\s+href: '\/aboutme' \}/);
+  assert.doesNotMatch(about, /andreasr35/);
 });

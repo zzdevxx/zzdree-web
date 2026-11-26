@@ -2,20 +2,21 @@
 
 ## Snapshot aktif 2026-11-26
 
-- UI dipublikasikan pada commit `10c6165`, sinkron ke GitHub, GitLab, dan Codeberg. Portal Banklycs `a2efec9` (+ copy/fallback fix), ZZLUXORA `509b9b5` (+ doc/fallback sync); kedua GitHub Pages berstatus `built`.
-- Deploy menggunakan `npm run deploy`, yang menjalankan `astro build && wrangler deploy --config wrangler.jsonc`. Build menghasilkan 31 halaman dan aset harus tetap dari `dist/client`.
-- Worker terbaru: `5dcea07f-2b82-4299-99c2-c75f9322bb27` (menggantikan `90254094-1c90-421a-95ca-56ca252c8128`).
-- Perbaikan Worker & hub pada penutupan lanjutan:
-  - `src/worker.ts`: menambahkan fallback tervalidasi ke halaman rilis web GitHub (`releases/latest` -> `releases/expanded_assets/<tag>` + `HEAD` `content-length`) saat `api.github.com` membalas `403`/`429` rate limit, sehingga `/banklycs/sha256`, `/zzluxora/sha256`, dan `/download/*` tetap mengembalikan HTTP 200 tanpa token/kredensial tambahan, sambil tetap menolak metadata cacat dan tidak pernah meng-cache error.
-  - `src/pages/data-deletion.astro` & `src/pages/privacy.astro`: memperbaiki key `localStorage` dari `theme` ke `zzdree-theme` dan mengganti `innerHTML` pada form erasure menjadi konstruksi DOM aman (`createElement` + `textContent`).
-  - `src/data/projects.ts`, `src/components/Navbar.astro`, `src/pages/index.astro`, `CLAUDE.md`: menyelaraskan tag test ZZLUXORA (`205/206 Tests`), menghapus `backdrop-filter: blur(...)`, serta memperbarui referensi `src/pages/llms.txt.ts` dan jumlah 30 repo `PERSONAL`.
-  - Verifikasi sebelum/sesudah deploy: `29/29` unit test (`test/worker.test.mjs` + `test/responsive.test.mjs`), build 31 halaman, Wrangler dry-run, anti-slop strict (`src/` 11 berkas 0 error/0 warning), dan uji live `https://zzdree.my.id` (HTTP 200 untuk `/`, `/banklycs/`, `/zzluxora/`, `/banklycs/sha256`, `/banklycs/sha256?tag=v2.6`, `/zzluxora/sha256`, `/llms.txt`, `/privacy/`, `/terms/`, `/data-deletion/`, serta HEAD 200 untuk ketiga aset download).
-- Menu HP, layout 320 sampai 1920 px, landscape, teks 200%, dua tema, halaman detail/legal, dan navigasi tanpa JavaScript diuji lewat Chromium pada sesi UI `10c6165`. Gate UI live 0 actionable, 0 overflow dokumen, 0 kegagalan kontras terdeteksi. axe-core dan perangkat Android fisik tidak diuji.
-- Verifikasi keyboard production tambahan lulus 25/25 di 390 dan 1440 px untuk ketiga situs (`keyboard-live-final-20261126/report.json`).
-- Cache kode portal sudah diperbaiki: HTML/CSS/JS/JSON mendapat `no-cache,max-age=0,must-revalidate` dan `cdn-cache-control: no-cache`.
-- Snapshot visual `design/current_render.png` diperbarui dari browser pada 1440 px.
-- Root workspace `D:\ANDREAS\HANDOFF.md` memuat status lengkap aplikasi, batas `LOCAL`/ProPresenter, hash rilis, dan penutupan tersisa (uji lapangan FASE 6 fisik, keputusan pembimbing skripsi, serta smoke installer/ProPresenter nyata).
-- Catatan penutupan memori `agent-memory` (notes `419` & `420` + catatan penutupan lanjutan) di-mirror ke Markdown dan disinkronkan; note untracked tugas lain (`417`, `423`, `424`) tetap dikecualikan dari stage.
+- Hub production tetap memakai Astro 7 static output dan `npm run deploy` (`astro build && wrangler deploy --config wrangler.jsonc`). Build terbaru menghasilkan **32 halaman** dan upload tetap berasal dari `dist/client`.
+- Worker terbaru: `a3ee4396-7034-4597-b3a1-6bb40df75672` (menggantikan `5dcea07f-2b82-4299-99c2-c75f9322bb27`).
+- Route publik baru dan perilakunya:
+  - `/` tetap home kanonik.
+  - `/home` sekarang redirect permanen **301 ke `/`** melalui konfigurasi Astro, bukan halaman duplikat.
+  - `/aboutme` redirect trailing slash **307 ke `/aboutme/`**, lalu halaman profil publik mengembalikan **200**.
+  - `/banklycs/` dan `/zzluxora/` tetap proxy portal production, keduanya mengembalikan **200**.
+- `src/pages/aboutme.astro` dibuat sebagai halaman profil mandiri dengan identitas profesional Andreas Restuawanta Christwara, lokasi Semarang, handle publik `@zzdevxx` dan `@zzdree_`, fokus stage systems/cloud edge/research, tiga proyek terpilih, tautan GitHub/GitLab/Codeberg/Instagram/Threads, kontak resmi, serta atribusi sumber publik. Alias `andreasr35` tidak dipublikasikan karena tidak terverifikasi dari sumber publik yang diperiksa.
+- `Navbar.astro` sekarang memiliki navigasi `Home`, `Projects`, `About`, `Socials`, dan `Contact`; `About` menuju `/aboutme`, bukan lagi `/#about`.
+- `src/pages/llms.txt.ts` sekarang mencantumkan route `/`, alias `/home`, `/aboutme`, kedua portal, dan ringkasan fakta profil publik. Daftar proyek tetap dihasilkan dari `src/data/projects.ts`.
+- Sumber fakta profil yang dipakai: [GitHub `@zzdevxx`](https://github.com/zzdevxx), [GitLab `@zzdevxx`](https://gitlab.com/zzdevxx), [Codeberg `@zzdevxx`](https://codeberg.org/zzdevxx), dan `https://zzdree.my.id/llms.txt`. Tidak ada follower count, alamat, email pribadi, atau data privat yang dipublikasikan.
+- Verifikasi implementasi terbaru: `npm test` **30/30 PASS**, `npm run build` **32 halaman PASS**, anti-slop strict pada `src/` **12 berkas, 0 error/0 warning**, `git diff --check` PASS.
+- Smoke production sesudah deploy: `/home` **301 -> 200 `/`**, `/aboutme` **307 -> 200 `/aboutme/`**, `/banklycs/` **200**, `/zzluxora/` **200**, `/llms.txt` **200**. Deploy memakai `npm run deploy`; tidak ada perubahan pada route Worker release/download.
+- Batas audit UI tetap: uji produksi sebelumnya menggunakan Chromium; belum merupakan penetration test, uji Android fisik, axe/WCAG penuh, load test, atau sertifikasi cross-browser.
+- Root workspace `D:\ANDREAS\HANDOFF.md` telah dihapus sesuai permintaan pemilik. Status lanjutan disimpan di handoff repo ini, `D:\ANDREAS\README.md`, dan agent-memory.
 
 ## Arsip 2026-11-12
 
