@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const read = (relativePath) => readFileSync(new URL(`../${relativePath}`, import.meta.url), 'utf8');
@@ -7,13 +7,14 @@ const read = (relativePath) => readFileSync(new URL(`../${relativePath}`, import
 const navbar = read('src/components/Navbar.astro');
 const base = read('src/layouts/Base.astro');
 const globalCss = read('src/styles/global.css');
-const index = read('src/pages/index.astro');
+const index = read('src/pages/home.astro');
 const privacy = read('src/pages/privacy.astro');
 const terms = read('src/pages/terms.astro');
 const deletion = read('src/pages/data-deletion.astro');
 const detail = read('src/pages/projects/[slug].astro');
 const about = read('src/pages/aboutme.astro');
 const astroConfig = read('astro.config.mjs');
+const wranglerConfig = read('wrangler.jsonc');
 
 function ruleFor(source, selector) {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -86,12 +87,27 @@ test('global responsive and forced-colors contracts remain present', () => {
   assert.match(globalCss, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
-test('home alias and standalone about route are wired to real destinations', () => {
-  assert.match(astroConfig, /redirects:\s*\{[\s\S]*['\"]\/home['\"]:\s*['\"]\/['\"]/);
+test('home is canonical at /home and the root redirects to it', () => {
+  assert.match(astroConfig, /redirects:\s*\{[\s\S]*['\"]\/['\"]:\s*\{\s*status:\s*301,\s*destination:\s*['\"]\/home['\"]\s*\}/);
+  assert.equal(existsSync(new URL('../src/pages/home.astro', import.meta.url)), true);
   assert.match(about, /<h1 id="about-title">Andreas/);
   assert.match(about, /href="https:\/\/github\.com\/zzdevxx"/);
   assert.match(about, /const selectedSlugs = \['zzluxora', 'banklycs', 'zzdree-web'\]/);
-  assert.match(navbar, /\{ label: 'Home',\s+href: '\/' \}/);
-  assert.match(navbar, /\{ label: 'About',\s+href: '\/aboutme' \}/);
+  assert.match(navbar, /\{ label: 'Home',\s+href: '\/home' \}/);
+  assert.match(navbar, /\{ label: 'Projects',\s+href: '\/home#projects' \}/);
+  assert.match(navbar, /\{ label: 'Socials',\s+href: '\/home#socials' \}/);
+  assert.match(navbar, /\{ label: 'Contact',\s+href: '\/home#contact' \}/);
   assert.doesNotMatch(about, /andreasr35/);
+});
+
+test('Kinglight portal is included in the edge proxy and public portal registry', () => {
+  assert.match(wranglerConfig, /\/kinglight/);
+  const worker = read('src/worker.ts');
+  assert.match(worker, /prefix: "\/kinglight\/"/);
+  assert.match(worker, /https:\/\/zzdevxx\.github\.io\/kinglight-download/);
+  const projects = read('src/data/projects.ts');
+  assert.match(projects, /slug: 'kinglight'/);
+  assert.match(projects, /slug: 'kinglight-download'/);
+  assert.match(projects, /liveUrl: '\/kinglight\/'/);
+  assert.match(projects, /const PORTAL_SLUGS = \['banklycs-download', 'zzluxora-download', 'kinglight-download'\]/);
 });

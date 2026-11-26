@@ -2,19 +2,20 @@
 
 ## Snapshot aktif 2026-11-26
 
-- Hub production tetap memakai Astro 7 static output dan `npm run deploy` (`astro build && wrangler deploy --config wrangler.jsonc`). Build terbaru menghasilkan **32 halaman** dan upload tetap berasal dari `dist/client`.
-- Worker terbaru: `a3ee4396-7034-4597-b3a1-6bb40df75672` (menggantikan `5dcea07f-2b82-4299-99c2-c75f9322bb27`).
-- Route publik baru dan perilakunya:
-  - `/` tetap home kanonik.
-  - `/home` sekarang redirect permanen **301 ke `/`** melalui konfigurasi Astro, bukan halaman duplikat.
+- Hub production memakai Astro 7 static output dan `npm run deploy` (`astro build && wrangler deploy --config wrangler.jsonc`). Build terbaru menghasilkan **34 halaman** dan upload tetap berasal dari `dist/client`.
+- Worker terbaru sebelum perubahan ini: `a3ee4396-7034-4597-b3a1-6bb40df75672` (menggantikan `5dcea07f-2b82-4299-99c2-c75f9322bb27`). Perubahan route ini belum dideploy.
+- Route publik setelah perubahan lokal:
+  - `/home` menjadi home kanonik.
+  - `/` mengirim redirect permanen **301 ke `/home`** melalui konfigurasi Astro dan `dist/client/_redirects`.
+  - `/kinglight/` menjadi proxy portal Kinglight production, selain `/banklycs/` dan `/zzluxora/`.
   - `/aboutme` redirect trailing slash **307 ke `/aboutme/`**, lalu halaman profil publik mengembalikan **200**.
   - `/banklycs/` dan `/zzluxora/` tetap proxy portal production, keduanya mengembalikan **200**.
 - `src/pages/aboutme.astro` dibuat sebagai halaman profil mandiri dengan identitas profesional Andreas Restuawanta Christwara, lokasi Semarang, handle publik `@zzdevxx` dan `@zzdree_`, fokus stage systems/cloud edge/research, tiga proyek terpilih, tautan GitHub/GitLab/Codeberg/Instagram/Threads, kontak resmi, serta atribusi sumber publik. Alias `andreasr35` tidak dipublikasikan karena tidak terverifikasi dari sumber publik yang diperiksa.
 - `Navbar.astro` sekarang memiliki navigasi `Home`, `Projects`, `About`, `Socials`, dan `Contact`; `About` menuju `/aboutme`, bukan lagi `/#about`.
-- `src/pages/llms.txt.ts` sekarang mencantumkan route `/`, alias `/home`, `/aboutme`, kedua portal, dan ringkasan fakta profil publik. Daftar proyek tetap dihasilkan dari `src/data/projects.ts`.
+- `src/pages/llms.txt.ts` sekarang mencantumkan root redirect, canonical `/home`, `/aboutme`, tiga portal, dan ringkasan fakta profil publik. Daftar proyek tetap dihasilkan dari `src/data/projects.ts`.
 - Sumber fakta profil yang dipakai: [GitHub `@zzdevxx`](https://github.com/zzdevxx), [GitLab `@zzdevxx`](https://gitlab.com/zzdevxx), [Codeberg `@zzdevxx`](https://codeberg.org/zzdevxx), dan `https://zzdree.my.id/llms.txt`. Tidak ada follower count, alamat, email pribadi, atau data privat yang dipublikasikan.
-- Verifikasi implementasi terbaru: `npm test` **30/30 PASS**, `npm run build` **32 halaman PASS**, anti-slop strict pada `src/` **12 berkas, 0 error/0 warning**, `git diff --check` PASS.
-- Smoke production sesudah deploy: `/home` **301 -> 200 `/`**, `/aboutme` **307 -> 200 `/aboutme/`**, `/banklycs/` **200**, `/zzluxora/` **200**, `/llms.txt` **200**. Deploy memakai `npm run deploy`; tidak ada perubahan pada route Worker release/download.
+- Verifikasi lokal terbaru: `npm test` **32/32 PASS**, `npm run build` **34 halaman PASS**, `dist/client/_redirects` berisi `/ -> /home 301`, dan `git diff --check` harus dijalankan sebelum commit.
+- Smoke production belum dijalankan untuk perubahan ini. Setelah deploy, verifikasi `/` **301 -> `/home`**, `/home` **200**, `/aboutme` **307 -> 200 `/aboutme/`**, `/banklycs/` **200**, `/zzluxora/` **200**, `/kinglight/` **200**, dan `/llms.txt` **200**.
 - Batas audit UI tetap: uji produksi sebelumnya menggunakan Chromium; belum merupakan penetration test, uji Android fisik, axe/WCAG penuh, load test, atau sertifikasi cross-browser.
 - Root workspace `D:\ANDREAS\HANDOFF.md` telah dihapus sesuai permintaan pemilik. Status lanjutan disimpan di handoff repo ini, `D:\ANDREAS\README.md`, dan agent-memory.
 
@@ -126,7 +127,7 @@ python -c "import struct;d=open('design/current_render.png','rb').read(33);print
 `--cat-purple`, `--radius-card/btn/field/badge`, `--container`, `--gutter`,
 plus utility `.container-mix`, `.mono-label`, `.led-dot`, `.tabular-num`.
 
-**Perilaku projects section (`src/pages/index.astro`):**
+**Perilaku projects section (`src/pages/home.astro`):**
 - Filter kategori dan search berjalan bersamaan (AND), bukan saling menimpa
 - Shortcut `/` memfokuskan search, `Escape` mengosongkan dan mengembalikan 12 kartu
 - Counter teks ikut berubah (`N projects`) dan empty state muncul saat 0 hasil

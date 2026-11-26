@@ -4,13 +4,13 @@
 - **Project Name:** zzdree-web
 - **Type:** Personal portfolio, technical showcase, and systems hub
 - **Owner:** Andreas Restuawanta Christwara (`zzdree`)
-- **Primary Domain:** `https://zzdree.my.id` (Cloudflare Workers + Static Assets, Edge Proxy for `/banklycs/` & `/zzluxora/`, Active SSL)
-- **Deploy Command:** `npm run deploy` (`astro build && wrangler deploy --config wrangler.jsonc`) — explicit `--config wrangler.jsonc` is required so Wrangler bundles `src/worker.ts` edge proxy + `./dist/client` static assets instead of `.wrangler/deploy/config.json`.
+- **Primary Domain:** `https://zzdree.my.id` (Cloudflare Workers + Static Assets, canonical `/home`, edge proxy for `/banklycs/`, `/zzluxora/`, and `/kinglight/`, Active SSL)
+- **Deploy Command:** `npm run deploy` (`astro build && wrangler deploy --config wrangler.jsonc`) — explicit `--config wrangler.jsonc` is required so Wrangler bundles `src/worker.ts` edge proxy + `./dist/client` static assets instead of `.wrangler/deploy/config.json`. The build emits `dist/client/_redirects` with `/ -> /home 301`.
 - **Fallback URL:** `https://zzdree-web.zzdree.workers.dev`
 - **Location:** `D:\ANDREAS\PERSONAL\zzdree-web`
 
 ## Architecture & Conventions
-- **Framework:** Astro 7 with `output: 'static'` and `@astrojs/cloudflare` adapter + `src/worker.ts` reverse proxy.
+- **Framework:** Astro 7 with `output: 'static'` and `@astrojs/cloudflare` adapter + `src/worker.ts` reverse proxy. The portfolio is rendered at `/home`; `/` is a permanent redirect.
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite` plugin).
 - **Design Tokens:** Strict Qurifolio Palette:
   - Base Background: `#111113` (Pure Charcoal Grey, NO blue/indigo)

@@ -78,6 +78,10 @@ const PROXY_TARGETS: ProxyTarget[] = [
     prefix: "/zzluxora/",
     upstreamBase: "https://zzdevxx.github.io/zzluxora-download",
   },
+  {
+    prefix: "/kinglight/",
+    upstreamBase: "https://zzdevxx.github.io/kinglight-download",
+  },
 ];
 
 const PROBLEM_BASE = "https://zzdree.my.id/problems/";
@@ -1163,7 +1167,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
       const url = new URL(request.url);
       const pathname = url.pathname;
 
-      if (pathname === "/banklycs" || pathname === "/zzluxora") {
+      if (pathname === "/banklycs" || pathname === "/zzluxora" || pathname === "/kinglight") {
         return Response.redirect(`${url.origin}${pathname}/${url.search}`, 308);
       }
 

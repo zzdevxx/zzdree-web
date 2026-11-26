@@ -225,6 +225,35 @@ test('existing redirects, portal proxy, and static fallback stay intact', async 
   assert.equal(calls.length, 1);
 });
 
+test('Kinglight has a trailing-slash redirect and proxies its complete static portal', async () => {
+  const { worker, calls } = workerFor(async (url) => {
+    if (url === 'https://zzdevxx.github.io/kinglight-download/') {
+      return new Response('<html>Kinglight</html>', { headers: { 'content-type': 'text/html; charset=utf-8' } });
+    }
+    if (url === 'https://zzdevxx.github.io/kinglight-download/release.json') {
+      return new Response('{"schemaVersion":1}', { headers: { 'content-type': 'application/json; charset=utf-8' } });
+    }
+    throw new Error(`Unexpected fetch ${url}`);
+  });
+
+  const redirect = await worker.fetch(new Request(`${ORIGIN}/kinglight?from=hub`), env);
+  assert.equal(redirect.status, 308);
+  assert.equal(redirect.headers.get('location'), `${ORIGIN}/kinglight/?from=hub`);
+
+  const portal = await worker.fetch(new Request(`${ORIGIN}/kinglight/`), env);
+  assert.equal(portal.status, 200);
+  assert.equal(await portal.text(), '<html>Kinglight</html>');
+  assert.equal(portal.headers.get('x-proxied-via'), 'zzdree.my.id');
+
+  const release = await worker.fetch(new Request(`${ORIGIN}/kinglight/release.json`), env);
+  assert.equal(release.status, 200);
+  assert.equal(await release.text(), '{"schemaVersion":1}');
+  assert.deepEqual(calls.map(({ url }) => url), [
+    'https://zzdevxx.github.io/kinglight-download/',
+    'https://zzdevxx.github.io/kinglight-download/release.json',
+  ]);
+});
+
 const MUTABLE_PORTAL_CACHE = 'no-cache,max-age=0,must-revalidate';
 
 test('portal proxy forces immediate revalidation for mutable CSS, JS, and JSON', async () => {

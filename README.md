@@ -41,6 +41,8 @@ The public catalog is generated from `src/data/projects.ts`. Home metrics, `/llm
 
 - **`/banklycs/`** (`zzdree.my.id/banklycs/`) - Proxied portal to [banklycs-download](https://github.com/zzdevxx/banklycs-download) for the Banklycs `v2.7` set builder and SQLite catalog.
 - **`/zzluxora/`** (`zzdree.my.id/zzluxora/`) - Proxied portal to [zzluxora-download](https://github.com/zzdevxx/zzluxora-download) for ZZLUXORA `v10.1` installers and a browser DMX preview.
+- **`/kinglight/`** (`zzdree.my.id/kinglight/`) - Proxied portal to [kinglight-download](https://github.com/zzdevxx/kinglight-download) for the Kinglight `v0.2.0` Windows simulator release.
+- **`/home`** - Canonical portfolio route. The root `/` permanently redirects there with HTTP 301.
 
 Portal HTML, CSS, JavaScript, and JSON responses require revalidation so updated pages load their matching assets. Versioned download routes stream GitHub Release assets and expose checksum metadata from that release.
 

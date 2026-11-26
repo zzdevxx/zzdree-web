@@ -22,9 +22,9 @@ const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
   <Navbar />
   <main id="main" class="detail-shell">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
+      <a href="/home">Home</a>
       <span>/</span>
-      <a href="/#projects">Projects</a>
+      <a href="/home#projects">Projects</a>
       <span>/</span>
       <span>{project.slug}</span>
     </nav>
@@ -107,7 +107,7 @@ const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
     </article>
 
     <div class="detail-nav-row">
-      <a href="/#projects" class="back-link">All Projects</a>
+      <a href="/home#projects" class="back-link">All Projects</a>
       <a href={`/projects/${nextProject.slug}`} class="back-link">
         Next: {nextProject.title}
       </a>
@@ -119,6 +119,7 @@ const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
     <nav class="footer-legal" aria-label="Legal and Portals">
       <a href="/banklycs/">/banklycs/</a>
       <a href="/zzluxora/">/zzluxora/</a>
+      <a href="/kinglight/">/kinglight/</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
       <a href="/data-deletion">Data Deletion</a>

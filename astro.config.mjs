@@ -6,7 +6,7 @@ import cloudflare from '@astrojs/cloudflare';
 export default defineConfig({
   site: 'https://zzdree.my.id',
   redirects: {
-    '/home': '/',
+    '/': { status: 301, destination: '/home' },
   },
   output: 'static',
   adapter: cloudflare(),

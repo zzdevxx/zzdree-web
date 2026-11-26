@@ -38,6 +38,10 @@ export const RELEASES = {
     tag: 'v10.1',
     installer: 'ZZLUXORA-Setup-10.1.0.exe',
   },
+  kinglight: {
+    version: 'v0.2.0',
+    tag: 'v0.2.0',
+  },
 } as const;
 
 export const PROJECTS: ProjectEntry[] = [
@@ -98,6 +102,30 @@ export const PROJECTS: ProjectEntry[] = [
     ],
   },
   {
+    slug: 'kinglight',
+    title: 'Kinglight',
+    subtitle: `Tauri Lighting Console Simulator (${RELEASES.kinglight.version})`,
+    category: 'hardware',
+    status: 'live',
+    statusLabel: `${RELEASES.kinglight.version.toUpperCase()} RELEASE`,
+    featured: true,
+    leadTag: 'Tauri 2 + Rust',
+    tags: ['React', 'Three.js', 'Art-Net', 'Windows x64'],
+    summary:
+      'Desktop lighting console simulator with a stage beam preview, Shape playback controls, fixture output views, and optional Art-Net output for physical lighting systems.',
+    architectureNotes: [
+      'Tauri 2 desktop shell combines a React and TypeScript interface with a Rust native layer.',
+      'The verified v0.2.0 portal distributes Windows x64 installer and portable artifacts from GitHub Releases.',
+    ],
+    liveUrl: '/kinglight/',
+    liveLabel: 'Download Portal',
+    repoUrl: 'https://github.com/zzdevxx/kinglight',
+    relatedLinks: [
+      { label: 'Kinglight Release Portal', href: '/kinglight/' },
+      { label: 'Portal Source', href: '/projects/kinglight-download' },
+    ],
+  },
+  {
     slug: 'zzluxora-download',
     title: 'ZZLUXORA Portal',
     subtitle: 'Release Distribution Hub & Browser DMX Preview',
@@ -139,6 +167,28 @@ export const PROJECTS: ProjectEntry[] = [
     repoUrl: 'https://github.com/zzdevxx/banklycs-download',
     relatedLinks: [
       { label: 'Banklycs Studio App', href: '/projects/banklycs' },
+    ],
+  },
+  {
+    slug: 'kinglight-download',
+    title: 'Kinglight Portal',
+    subtitle: `Lighting Console Simulator Release Portal (${RELEASES.kinglight.version})`,
+    category: 'web',
+    status: 'live',
+    statusLabel: 'LIVE',
+    leadTag: 'Static Portal',
+    tags: ['Tauri 2', 'React', 'Art-Net', 'Windows x64'],
+    summary:
+      'Release portal for Kinglight, a Tauri desktop lighting console simulator with beam preview, Shape controls, and optional Art-Net output.',
+    architectureNotes: [
+      'Reverse-proxied under zzdree.my.id/kinglight/ via the Cloudflare Worker without modifying the GitHub Pages source.',
+      `The portal reads its verified ${RELEASES.kinglight.version} release snapshot and keeps installer and portable archive assets on GitHub Releases.`,
+    ],
+    liveUrl: '/kinglight/',
+    liveLabel: 'Open /kinglight/',
+    repoUrl: 'https://github.com/zzdevxx/kinglight-download',
+    relatedLinks: [
+      { label: 'Kinglight Desktop App', href: '/projects/kinglight' },
     ],
   },
   {
@@ -433,7 +483,7 @@ export const PROJECTS: ProjectEntry[] = [
     leadTag: 'Astro 7',
     tags: ['Cloudflare Workers', 'Edge Proxy', 'WCAG AA', 'Playwright Audited'],
     summary:
-      'Central portfolio and unified routing gateway at zzdree.my.id, serving static Astro 7 architecture pages while transparently reverse-proxying /banklycs/ and /zzluxora/ at the edge.',
+      'Central portfolio and unified routing gateway at zzdree.my.id, serving the canonical /home portfolio while transparently reverse-proxying /banklycs/, /zzluxora/, and /kinglight/ at the edge.',
     architectureNotes: [
       'Single dark charcoal design system paired with automated 5-viewport Playwright contrast and layout audits.',
     ],
@@ -557,7 +607,7 @@ export const CATEGORY_COUNTS: Record<'all' | ProjectCategory | 'archived', numbe
   archived: PROJECTS.filter((p) => p.archived).length,
 };
 
-const PORTAL_SLUGS = ['banklycs-download', 'zzluxora-download'];
+const PORTAL_SLUGS = ['banklycs-download', 'zzluxora-download', 'kinglight-download'];
 
 export const PUBLIC_PORTALS = PROJECTS.filter((project) => PORTAL_SLUGS.includes(project.slug));
 
