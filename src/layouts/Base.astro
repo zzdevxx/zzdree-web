@@ -50,6 +50,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <!-- Enforce Dark Mode by default, restore light only if explicitly chosen -->
     <script is:inline>
       (function () {
+        document.documentElement.classList.add('js');
         const stored = localStorage.getItem('zzdree-theme');
         if (stored === 'light') {
           document.documentElement.classList.remove('dark');

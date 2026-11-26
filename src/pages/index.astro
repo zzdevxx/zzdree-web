@@ -416,16 +416,23 @@ const stackCategories = [
   /* ── Page Wrapper & Pure Charcoal Background (ZERO Blue) ── */
   .page-wrapper {
     width: 100%;
-    min-height: 100vh;
+    min-height: 100svh;
     background-color: var(--bg);
     color: var(--text);
   }
 
   .section-container {
+    width: 100%;
+    min-width: 0;
     max-width: 1200px;
     margin: 0 auto;
     padding: 90px 24px;
     border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .section-header h2 {
@@ -435,12 +442,14 @@ const stackCategories = [
     color: var(--text);
     margin-bottom: 8px;
     line-height: 1.15;
+    overflow-wrap: anywhere;
   }
 
   .section-desc {
+    min-width: 0;
+    max-width: min(600px, 100%);
     font-size: 13px;
     color: var(--muted);
-    max-width: 600px;
     line-height: 1.65;
   }
 
@@ -461,15 +470,18 @@ const stackCategories = [
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 48px;
     width: 100%;
+    min-width: 0;
   }
 
   .hero-left {
-    flex: 1;
+    flex: 1 1 320px;
     display: flex;
     flex-direction: column;
     gap: 18px;
+    min-width: 0;
     max-width: 680px;
   }
 
@@ -477,6 +489,8 @@ const stackCategories = [
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     padding: 7px 14px 7px 12px;
     border-radius: var(--radius-field);
     background: var(--bg-card);
@@ -505,6 +519,7 @@ const stackCategories = [
     line-height: 1.08;
     letter-spacing: -1.5px;
     color: var(--text);
+    overflow-wrap: anywhere;
   }
 
   .hero-title .highlight {
@@ -540,13 +555,15 @@ const stackCategories = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 44px;
-    padding: 0 24px;
+    min-height: 44px;
+    padding: 10px 24px;
     background: var(--accent-solid);
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 700;
+    line-height: 1.25;
     border-radius: var(--radius-btn);
+    overflow-wrap: anywhere;
     text-decoration: none;
     box-shadow: 0 4px 18px rgba(255, 98, 0, 0.3);
     transition: background 0.15s, transform 0.15s;
@@ -575,14 +592,16 @@ const stackCategories = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 44px;
-    padding: 0 22px;
+    min-height: 44px;
+    padding: 10px 22px;
     background: var(--bg-card);
     border: 1px solid var(--stroke);
     color: var(--muted);
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.25;
     border-radius: var(--radius-btn);
+    overflow-wrap: anywhere;
     text-decoration: none;
     transition: border-color 0.15s, color 0.15s;
   }
@@ -594,8 +613,10 @@ const stackCategories = [
 
   .stats-bar {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
+    min-width: 0;
+    max-width: 100%;
     margin-top: 8px;
   }
 
@@ -603,6 +624,8 @@ const stackCategories = [
     display: flex;
     flex-direction: column;
     gap: 3px;
+    min-width: 0;
+    max-width: 100%;
     padding: 12px 16px;
     border-radius: 10px;
     background: var(--bg-card);
@@ -619,19 +642,24 @@ const stackCategories = [
   }
 
   .stat-label {
+    min-width: 0;
     font-size: 11px;
     font-weight: 500;
     color: var(--muted);
     line-height: 1.35;
+    overflow-wrap: anywhere;
   }
 
   /* ── Portrait Card ── */
   .hero-right {
-    flex-shrink: 0;
-    width: 380px;
+    flex: 1 1 320px;
+    min-width: 0;
+    max-width: 380px;
   }
 
   .portrait-card {
+    min-width: 0;
+    max-width: 100%;
     border-radius: 20px;
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -672,6 +700,8 @@ const stackCategories = [
     display: flex;
     align-items: center;
     gap: 6px;
+    max-width: calc(100% - 24px);
+    overflow-wrap: anywhere;
     padding: 6px 12px;
     border-radius: 8px;
     background: rgba(17, 17, 19, 0.92);
@@ -702,20 +732,34 @@ const stackCategories = [
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
+    max-width: 100%;
     padding: 14px 4px 4px;
   }
 
   .portrait-name {
+    min-width: 0;
     font-size: 18px;
     font-weight: 800;
     color: var(--text);
     letter-spacing: -0.3px;
+    overflow-wrap: anywhere;
   }
 
   .portrait-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .portrait-header > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .portrait-header h3 {
@@ -732,24 +776,34 @@ const stackCategories = [
   }
 
   .portrait-role {
+    min-width: 0;
     font-size: 12px;
     color: var(--muted);
     line-height: 1.5;
+    overflow-wrap: anywhere;
   }
 
   .portrait-dock {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
+    min-width: 0;
+    max-width: 100%;
     margin-top: 4px;
     padding-top: 10px;
     border-top: 1px solid var(--border);
   }
 
   .portrait-dock a {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
     text-align: center;
-    padding: 6px 0;
+    overflow-wrap: anywhere;
+    padding: 6px 4px;
     border-radius: 8px;
     background: var(--bg-deep);
     color: var(--muted);
@@ -767,12 +821,21 @@ const stackCategories = [
   /* ── Socials Section ── */
   .socials-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+    min-width: 0;
+    max-width: 100%;
     margin-top: 36px;
   }
 
+  .socials-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .social-card {
+    min-width: 0;
+    max-width: 100%;
     border-radius: 18px;
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -795,12 +858,24 @@ const stackCategories = [
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .social-title-group {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .social-title-group > div {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .social-icon {
@@ -827,19 +902,26 @@ const stackCategories = [
   }
 
   .social-title-group h3 {
+    min-width: 0;
     font-size: 15px;
     font-weight: 700;
     color: var(--text);
+    overflow-wrap: anywhere;
   }
 
   .social-handle {
+    min-width: 0;
     font-size: 12px;
     color: var(--accent);
     font-family: var(--mono);
+    overflow-wrap: anywhere;
   }
 
   .profile-note {
     align-self: flex-start;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     color: var(--faint);
     font-family: var(--mono);
     font-size: 10px;
@@ -852,6 +934,8 @@ const stackCategories = [
   .threads-note { color: var(--brand-threads); }
 
   .quote-box {
+    min-width: 0;
+    max-width: 100%;
     border-radius: 10px;
     background: var(--bg-deep);
     border: 1px solid var(--border);
@@ -868,16 +952,23 @@ const stackCategories = [
   }
 
   .quote-text {
+    min-width: 0;
     font-size: 13px;
     line-height: 1.5;
     color: var(--text);
     font-style: italic;
+    overflow-wrap: anywhere;
   }
 
   .social-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
     padding-top: 10px;
     border-top: 1px solid var(--border);
     font-size: 12px;
@@ -889,6 +980,12 @@ const stackCategories = [
     margin-top: auto;
   }
 
+  .social-link > span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
   .social-link:hover { opacity: 0.72; }
   .social-link:active { opacity: 0.55; transform: translateY(1px); }
 
@@ -898,6 +995,8 @@ const stackCategories = [
   /* ── Triple Cloud Git Sync Card ── */
   .git-sync-card {
     grid-column: 1 / -1;
+    min-width: 0;
+    max-width: 100%;
     border-radius: 18px;
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -911,28 +1010,42 @@ const stackCategories = [
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .git-sync-head > * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .git-sync-head h3 {
     font-size: 16px;
     font-weight: 700;
     color: var(--text);
+    overflow-wrap: anywhere;
   }
 
   .git-sync-head p {
     font-size: 12px;
     color: var(--muted);
     margin-top: 2px;
+    overflow-wrap: anywhere;
   }
 
   .forges-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .forge-item {
+    min-width: 0;
+    max-width: 100%;
     border-radius: 12px;
     background: var(--bg-deep);
     border: 1px solid var(--border);
@@ -940,6 +1053,7 @@ const stackCategories = [
     display: flex;
     flex-direction: column;
     gap: 4px;
+    overflow-wrap: anywhere;
     text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
@@ -953,6 +1067,16 @@ const stackCategories = [
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .forge-item-head > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .forge-name {
@@ -999,6 +1123,7 @@ const stackCategories = [
     letter-spacing: -1px;
     color: var(--text);
     line-height: 1.15;
+    overflow-wrap: anywhere;
   }
 
   .about-paragraphs {
@@ -1072,6 +1197,8 @@ const stackCategories = [
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
     padding: 10px 14px;
     border-radius: 10px;
     background: var(--panel);
@@ -1084,7 +1211,8 @@ const stackCategories = [
     display: flex;
     align-items: center;
     flex: 1 1 240px;
-    max-width: 300px;
+    min-width: 0;
+    max-width: min(300px, 100%);
   }
 
   .search-icon {
@@ -1098,8 +1226,8 @@ const stackCategories = [
 
   .console-input {
     width: 100%;
-    height: 32px;
-    padding: 0 10px 0 31px;
+    min-height: 44px;
+    padding: 10px 10px 10px 31px;
     border-radius: var(--radius-field);
     background: var(--field);
     border: 1px solid var(--stroke-soft);
@@ -1144,8 +1272,9 @@ const stackCategories = [
   .filter-tabs::-webkit-scrollbar { display: none; }
 
   .tab-btn {
-    height: 32px;
-    padding: 0 12px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
     border-radius: var(--radius-field);
     border: 1px solid transparent;
     background: none;
@@ -1188,7 +1317,10 @@ const stackCategories = [
   .console-count {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
+    min-width: 0;
+    max-width: 100%;
     font-family: var(--mono);
     font-size: 10px;
     font-weight: 600;
@@ -1198,11 +1330,15 @@ const stackCategories = [
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .project-card {
+    min-width: 0;
+    max-width: 100%;
     border-radius: var(--radius-card);
     background: var(--panel);
     border: 1px solid var(--stroke);
@@ -1224,13 +1360,25 @@ const stackCategories = [
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .project-card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
     margin-bottom: 6px;
+  }
+
+  .project-card-head > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   /* One hue per category, mapping listed once in the toolbar. Four learnable
@@ -1292,6 +1440,7 @@ const stackCategories = [
     font-size: 17px;
     font-weight: 800;
     color: var(--text);
+    overflow-wrap: anywhere;
   }
 
   .card-title-link {
@@ -1304,22 +1453,28 @@ const stackCategories = [
   }
 
   .project-subtitle {
+    min-width: 0;
     font-size: 12px;
     font-weight: 600;
     color: var(--accent);
+    overflow-wrap: anywhere;
   }
 
   .project-desc {
+    min-width: 0;
     font-size: 13px;
     line-height: 1.55;
     color: var(--muted);
     margin-top: 4px;
+    overflow-wrap: anywhere;
   }
 
   .project-card-bottom {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
     margin-top: 18px;
     padding-top: 14px;
     border-top: 1px solid var(--border);
@@ -1354,7 +1509,10 @@ const stackCategories = [
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 10px;
+    min-width: 0;
+    max-width: 100%;
     font-size: 12px;
     font-weight: 600;
     margin-top: auto;
@@ -1365,6 +1523,8 @@ const stackCategories = [
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .link-live {
@@ -1375,15 +1535,30 @@ const stackCategories = [
   .link-live:hover { text-decoration: underline; }
 
   .link-repo {
+    min-width: 44px;
+    justify-content: center;
     color: var(--muted);
     text-decoration: none;
   }
 
   .link-repo:hover { color: var(--text); }
 
+  .link-live,
+  .link-repo {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    max-width: 100%;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+
   .link-faint {
+    min-width: 0;
+    max-width: 100%;
     color: var(--faint);
     font-size: 11px;
+    overflow-wrap: anywhere;
   }
 
   /* ── Contact Section ── */
@@ -1408,6 +1583,7 @@ const stackCategories = [
     max-width: 650px;
     line-height: 1.15;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .contact-desc {
@@ -1421,12 +1597,17 @@ const stackCategories = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 14px 32px;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 12px 32px;
     background: var(--accent-solid);
     color: #FFFFFF;
     font-size: 15px;
     font-weight: 700;
+    line-height: 1.3;
     border-radius: 12px;
+    overflow-wrap: anywhere;
+    text-align: center;
     text-decoration: none;
     box-shadow: 0 6px 24px rgba(255, 98, 0, 0.4);
     margin-top: 8px;
@@ -1452,6 +1633,9 @@ const stackCategories = [
   }
 
   .contact-social-row a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--muted);
     text-decoration: none;
     font-weight: 600;
@@ -1499,6 +1683,7 @@ const stackCategories = [
     }
 
     .hero-left {
+      flex: 1 1 auto;
       align-items: center;
       text-align: center;
     }
@@ -1512,9 +1697,10 @@ const stackCategories = [
     }
 
     .stats-bar {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       width: 100%;
+      min-width: 0;
     }
 
     .hero-right {
@@ -1527,11 +1713,11 @@ const stackCategories = [
     }
 
     .socials-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .forges-row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .about-grid {
@@ -1544,7 +1730,7 @@ const stackCategories = [
     }
 
     .projects-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .console-toolbar {
@@ -1552,7 +1738,7 @@ const stackCategories = [
     }
 
     .console-search {
-      max-width: none;
+      max-width: 100%;
       flex: 1 1 100%;
     }
 
@@ -1566,7 +1752,11 @@ const stackCategories = [
        of forming a third row of its own. */
     .console-count {
       order: 3;
+      flex-wrap: wrap;
+      max-width: 100%;
       margin-left: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .filter-tabs {
@@ -1593,8 +1783,8 @@ const stackCategories = [
     /* WCAG 2.2 AA 2.5.8: target 44px on touch widths. Tabs stay in a
        horizontal scroller, so the larger hit area does not widen the page. */
     .tab-btn {
-      height: 44px;
-      padding: 0 14px;
+      min-height: 44px;
+      padding: 8px 14px;
     }
 
     .console-input,

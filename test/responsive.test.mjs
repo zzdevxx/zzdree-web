@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const read = (relativePath) => readFileSync(new URL(`../${relativePath}`, import.meta.url), 'utf8');
+
+const navbar = read('src/components/Navbar.astro');
+const base = read('src/layouts/Base.astro');
+const globalCss = read('src/styles/global.css');
+const index = read('src/pages/index.astro');
+const privacy = read('src/pages/privacy.astro');
+const terms = read('src/pages/terms.astro');
+const deletion = read('src/pages/data-deletion.astro');
+const detail = read('src/pages/projects/[slug].astro');
+
+function ruleFor(source, selector) {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = source.match(new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^}]*)\\}`, 'm'));
+  assert.ok(match, `missing CSS rule: ${selector}`);
+  return match[1];
+}
+
+function hasMinHeight(source, selector, minimum = 44) {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rule = source.match(new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^}]*)\\}`, 'm'));
+  if (!rule) return false;
+  const value = rule[1].match(/min-height:\s*(\d+)px/);
+  return Boolean(value && Number(value[1]) >= minimum);
+}
+
+test('mobile menu keeps every destination reachable and works without JavaScript', () => {
+  assert.match(base, /document\.documentElement\.classList\.add\('js'\)/);
+  assert.match(navbar, /id="nav-menu-toggle"[\s\S]*aria-expanded="false"[\s\S]*aria-controls="nav-panel"/);
+  assert.match(navbar, /<div class="nav-panel" id="nav-panel">/);
+  assert.match(navbar, /<nav id="primary-nav" aria-label="Primary navigation">/);
+  for (const label of ['Projects', 'About', 'Socials', 'Contact', 'GitHub', 'Email me']) {
+    assert.ok(navbar.includes(label), `missing navigation destination: ${label}`);
+  }
+  assert.match(navbar, /:global\(html\.js\) \.nav-panel \{ display: none; \}/);
+  assert.match(navbar, /:global\(html\.js\) #site-nav\[data-nav-open='true'\] \.nav-panel/);
+  assert.doesNotMatch(navbar, /@media \(max-width: 768px\)[\s\S]*?^\s*nav \{ display: none; \}/m);
+  assert.match(navbar, /menuBtn\.setAttribute\('aria-expanded', String\(next\)\)/);
+  assert.match(navbar, /event\.key === 'Escape' && siteHeader && siteHeader\.dataset\.navOpen === 'true'/);
+  assert.match(navbar, /mobileNav\.addEventListener\('change', closeMenuOnDesktop\)/);
+});
+
+test('primary controls keep at least 44px touch targets', () => {
+  for (const selector of [
+    '.nav-menu-toggle',
+    'nav a',
+    '.nav-ghost',
+    '#theme-toggle',
+    '.nav-cta',
+    '.tab-btn',
+    '.console-input',
+    '.portrait-dock a',
+    '.contact-social-row a'
+  ]) {
+    assert.ok(hasMinHeight(navbar, selector) || hasMinHeight(index, selector), `${selector} is below 44px`);
+  }
+  assert.match(ruleFor(navbar, '#theme-toggle'), /width:\s*44px/);
+  assert.match(ruleFor(index, '.tab-btn'), /min-width:\s*44px/);
+  assert.doesNotMatch(index, /\.tab-btn \{\s*height:\s*44px/);
+});
+
+test('legal and detail actions keep 44px targets and wrap at narrow widths', () => {
+  for (const [source, selectors] of [
+    [deletion, ['.deletion-form input, .deletion-form select', '.btn-primary, .btn-secondary']],
+    [detail, ['.btn-primary, .btn-secondary, .related-link', '.back-link', '.footer-legal a']]
+  ]) {
+    for (const selector of selectors) {
+      assert.ok(hasMinHeight(source, selector), `${selector} is below 44px`);
+    }
+  }
+  for (const source of [privacy, terms, deletion, detail]) {
+    assert.match(source, /@media \(max-width: 480px\)/);
+    assert.match(source, /overflow-wrap:\s*anywhere/);
+  }
+});
+
+test('global responsive and forced-colors contracts remain present', () => {
+  assert.match(globalCss, /:where\(h1, h2, h3, p, li\) \{\s*overflow-wrap: break-word;/);
+  assert.match(globalCss, /@media \(forced-colors: active\)/);
+  assert.match(globalCss, /@media \(prefers-reduced-motion: reduce\)/);
+});

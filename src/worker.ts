@@ -66,6 +66,19 @@ const TAG_PATTERN = /^v?\d+\.\d+$/;
 const BANK_INSTALLER = /^Banklycs-Setup-\d+\.\d+\.\d+\.exe$/;
 const ZZLUXORA_INSTALLER = /^ZZLUXORA-Setup-\d+\.\d+\.\d+\.exe$/;
 const BANK_DATABASE = /^database_(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})\.db$/;
+const MUTABLE_PORTAL_CACHE_CONTROL = "no-cache,max-age=0,must-revalidate";
+const MUTABLE_PORTAL_MEDIA_TYPES = new Set([
+  "text/html",
+  "text/css",
+  "application/javascript",
+  "text/javascript",
+  "application/json",
+]);
+
+function isMutablePortalContent(contentType: string): boolean {
+  const mediaType = contentType.split(";", 1)[0].trim().toLowerCase();
+  return MUTABLE_PORTAL_MEDIA_TYPES.has(mediaType) || mediaType.endsWith("+json");
+}
 
 function isBankDatabaseName(name: string): boolean {
   const match = BANK_DATABASE.exec(name);
@@ -573,8 +586,9 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
       if (value) outHeaders.set(headerName, value);
     }
     const contentType = outHeaders.get("content-type") || "";
-    if (contentType.includes("text/html")) {
-      outHeaders.set("cache-control", "public, max-age=180, must-revalidate");
+    if (isMutablePortalContent(contentType)) {
+      outHeaders.set("cache-control", MUTABLE_PORTAL_CACHE_CONTROL);
+      outHeaders.set("cdn-cache-control", "no-cache");
     }
     outHeaders.set("x-proxied-via", "zzdree.my.id");
 

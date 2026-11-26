@@ -136,6 +136,98 @@ test('existing redirects, portal proxy, and static fallback stay intact', async 
   assert.equal(calls.length, 1);
 });
 
+const MUTABLE_PORTAL_CACHE = 'no-cache,max-age=0,must-revalidate';
+
+test('portal proxy forces immediate revalidation for mutable CSS, JS, and JSON', async () => {
+  const cases = [
+    {
+      path: '/banklycs/style.css',
+      upstream: 'https://zzdevxx.github.io/banklycs-download/style.css',
+      contentType: 'text/css; charset=utf-8',
+      upstreamCache: 'max-age=14400',
+    },
+    {
+      path: '/banklycs/app.js',
+      upstream: 'https://zzdevxx.github.io/banklycs-download/app.js',
+      contentType: 'application/javascript; charset=utf-8',
+      upstreamCache: 'max-age=14400',
+    },
+    {
+      path: '/zzluxora/release_manifest.json',
+      upstream: 'https://zzdevxx.github.io/zzluxora-download/release_manifest.json',
+      contentType: 'application/json; charset=utf-8',
+      upstreamCache: 'max-age=600',
+    },
+  ];
+
+  for (const item of cases) {
+    const { worker, calls } = workerFor(async (url) => {
+      if (url === item.upstream) {
+        return new Response('PORTAL', {
+          headers: {
+            'content-type': item.contentType,
+            'cache-control': item.upstreamCache,
+            etag: '"upstream"',
+            'last-modified': 'Wed, 25 Nov 2026 23:06:34 GMT',
+          },
+        });
+      }
+      throw new Error(`Unexpected fetch ${url}`);
+    });
+
+    const response = await worker.fetch(new Request(`${ORIGIN}${item.path}`), env);
+    assert.equal(response.status, 200, item.path);
+    assert.equal(response.headers.get('cache-control'), MUTABLE_PORTAL_CACHE, item.path);
+    assert.equal(response.headers.get('cdn-cache-control'), 'no-cache', item.path);
+    assert.equal(response.headers.get('content-type'), item.contentType, item.path);
+    assert.equal(response.headers.get('etag'), '"upstream"', item.path);
+    assert.equal(await response.text(), 'PORTAL', item.path);
+    assert.equal(calls.length, 1, item.path);
+    assert.equal(calls[0].url, item.upstream, item.path);
+  }
+});
+
+test('portal proxy streams mutable HTML with revalidation and preserves upstream validators', async () => {
+  const upstream = streamResponse(['<html>', 'portal</html>'], {
+    'content-type': 'text/html; charset=utf-8',
+    'cache-control': 'public, max-age=600',
+    etag: '"upstream-html"',
+    'last-modified': 'Wed, 25 Nov 2026 23:06:34 GMT',
+  });
+  const { worker, calls } = workerFor(async (url) => {
+    if (url === 'https://zzdevxx.github.io/banklycs-download/') return upstream.response;
+    throw new Error(`Unexpected fetch ${url}`);
+  });
+
+  const response = await worker.fetch(new Request(`${ORIGIN}/banklycs/`), env);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), MUTABLE_PORTAL_CACHE);
+  assert.equal(response.headers.get('cdn-cache-control'), 'no-cache');
+  assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8');
+  assert.equal(response.headers.get('etag'), '"upstream-html"');
+  assert.equal(response.headers.get('last-modified'), 'Wed, 25 Nov 2026 23:06:34 GMT');
+  assert.equal(response.headers.get('x-proxied-via'), 'zzdree.my.id');
+  assert.equal(await response.text(), '<html>portal</html>');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'https://zzdevxx.github.io/banklycs-download/');
+});
+
+test('portal proxy leaves non-mutable asset cache-control untouched', async () => {
+  const { worker } = workerFor(async () => new Response('BINARY', {
+    headers: {
+      'content-type': 'image/png',
+      'cache-control': 'public, max-age=31536000, immutable',
+    },
+  }));
+
+  const response = await worker.fetch(new Request(`${ORIGIN}/banklycs/logo.png`), env);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('content-type'), 'image/png');
+  assert.equal(response.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+  assert.equal(response.headers.get('cdn-cache-control'), null);
+  assert.equal(await response.text(), 'BINARY');
+});
+
 test('invalid app, path, method, and query never reach an upstream', async () => {
   const cases = [
     `${ORIGIN}/banklycs/download/evil.exe`,

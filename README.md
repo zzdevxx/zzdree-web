@@ -31,7 +31,7 @@ Personal landing page and digital hub for **Andreas Restuawanta Christwara** (`z
 - **Typography:** Inter (sans-serif display and body) plus JetBrains Mono (metadata, console labels, counters)
 - **Console Components:** LED status pill, stat cards, projects console toolbar with live search and keyboard-operable segmented tabs
 - **Avatar Asset:** Editorial grade high-contrast black & white (`public/avatar_bw.png`), original preserved at `public/avatar_original.jpg`
-- **Quality Gates:** 100% compliant with Sovereign Anti-Slop Directive (Zero em dashes, tabular numerals on metrics, 5-state interactive contract, WCAG 2.2 AA focus-visible).
+- **Quality Gates:** Check user-facing copy, tabular numerals, interactive states, contrast, keyboard focus, and responsive behavior before deployment.
 
 ---
 
@@ -41,6 +41,10 @@ The public catalog is generated from `src/data/projects.ts`. Home metrics, `/llm
 
 - **`/banklycs/`** (`zzdree.my.id/banklycs/`) - Proxied portal to [banklycs-download](https://github.com/zzdevxx/banklycs-download) for the Banklycs `v2.7` set builder and SQLite catalog.
 - **`/zzluxora/`** (`zzdree.my.id/zzluxora/`) - Proxied portal to [zzluxora-download](https://github.com/zzdevxx/zzluxora-download) for ZZLUXORA `v10.1` installers and a browser DMX preview.
+
+Portal HTML, CSS, JavaScript, and JSON responses require revalidation so updated pages load their matching assets. Versioned download routes stream GitHub Release assets and expose checksum metadata from that release.
+
+The hub provides a labelled mobile menu, touch controls at least 44 px, and layouts that reflow for phone, tablet, and desktop widths. Project details and legal pages share the same responsive checks.
 
 Selected registry entries:
 
@@ -70,8 +74,8 @@ npm run build
 # Preview production build locally
 npm run preview
 
-# Deploy manually via Wrangler
-npx wrangler deploy
+# Build fresh assets, then deploy the Worker and static files
+npm run deploy
 ```
 
 ---
