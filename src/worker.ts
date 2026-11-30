@@ -17,7 +17,7 @@ export interface WorkerDependencies {
   releaseCache?: ReleaseCache;
 }
 
-type AppKey = "banklycs" | "zzluxora";
+type AppKey = "banklycs" | "zzluxora" | "kinglight";
 
 interface ProxyTarget {
   prefix: string;
@@ -64,6 +64,8 @@ type ReleaseLoadResult = { release: ReleaseRecord } | { response: Response };
 
 interface AppConfig {
   repo: string;
+  tagPattern: RegExp;
+  tagExample: string;
   installer: RegExp;
   isAssetName: (name: string) => boolean;
   isDefaultAsset: (name: string) => boolean;
@@ -88,8 +90,11 @@ const PROBLEM_BASE = "https://zzdree.my.id/problems/";
 const DIGEST_PATTERN = /^sha256:([0-9a-f]{64})$/;
 const PLAIN_DIGEST_PATTERN = /^[0-9a-f]{64}$/;
 const TAG_PATTERN = /^v?\d+\.\d+$/;
+const SEMVER_TAG_PATTERN = /^v?\d+\.\d+\.\d+$/;
 const BANK_INSTALLER = /^Banklycs-Setup-\d+\.\d+\.\d+\.exe$/;
 const ZZLUXORA_INSTALLER = /^ZZLUXORA-Setup-\d+\.\d+\.\d+\.exe$/;
+const KINGLIGHT_INSTALLER = /^Kinglight_\d+\.\d+\.\d+_x64-setup\.exe$/;
+const KINGLIGHT_PORTABLE = /^Kinglight_\d+\.\d+\.\d+_x64-portable\.zip$/;
 const BANK_DATABASE = /^database_(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})\.db$/;
 const RELEASE_CACHE_BASE = "https://zzdree.my.id/_internal/release-metadata/v1";
 const RELEASE_CACHE_VERSION = 1;
@@ -140,24 +145,36 @@ function isBankDatabaseName(name: string): boolean {
 const APPS: Record<AppKey, AppConfig> = {
   banklycs: {
     repo: "banklycs",
+    tagPattern: TAG_PATTERN,
+    tagExample: "v2.7",
     installer: BANK_INSTALLER,
     isAssetName: (name) => BANK_INSTALLER.test(name) || isBankDatabaseName(name),
     isDefaultAsset: (name) => isBankDatabaseName(name),
   },
   zzluxora: {
     repo: "zzluxora",
+    tagPattern: TAG_PATTERN,
+    tagExample: "v10.1",
     installer: ZZLUXORA_INSTALLER,
     isAssetName: (name) => ZZLUXORA_INSTALLER.test(name),
     isDefaultAsset: (name) => ZZLUXORA_INSTALLER.test(name),
   },
+  kinglight: {
+    repo: "kinglight",
+    tagPattern: SEMVER_TAG_PATTERN,
+    tagExample: "v0.2.0",
+    installer: KINGLIGHT_INSTALLER,
+    isAssetName: (name) => KINGLIGHT_INSTALLER.test(name) || KINGLIGHT_PORTABLE.test(name),
+    isDefaultAsset: (name) => KINGLIGHT_INSTALLER.test(name),
+  },
 };
 
 function isAppKey(value: string): value is AppKey {
-  return value === "banklycs" || value === "zzluxora";
+  return value === "banklycs" || value === "zzluxora" || value === "kinglight";
 }
 
-function normalizeTag(value: string): string | null | undefined {
-  if (!TAG_PATTERN.test(value)) return undefined;
+function normalizeTag(value: string, app: AppKey): string | null | undefined {
+  if (!APPS[app].tagPattern.test(value)) return undefined;
   return `v${value.replace(/^v/, "")}`;
 }
 
@@ -245,7 +262,7 @@ function parseRelease(payload: unknown, requestedTag: string | null, app: AppKey
   if (payload.draft === true || payload.prerelease === true) return null;
   if (typeof payload.tag_name !== "string") return null;
 
-  const tag = normalizeTag(payload.tag_name);
+  const tag = normalizeTag(payload.tag_name, app);
   if (!tag) return null;
   if (requestedTag !== null && tag !== requestedTag) return null;
 
@@ -266,7 +283,7 @@ function parseCachedRelease(
   if (payload.app !== app) return null;
   if (typeof payload.tag !== "string") return null;
 
-  const tag = normalizeTag(payload.tag);
+  const tag = normalizeTag(payload.tag, app);
   if (!tag || tag !== payload.tag) return null;
   if (requestedTag !== null && tag !== requestedTag) return null;
 
@@ -634,7 +651,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     } catch {
       return null;
     }
-    return normalizeTag(rawTag) ?? null;
+    return normalizeTag(rawTag, app) ?? null;
   }
 
   async function loadReleaseFromGitHubWeb(
@@ -1171,7 +1188,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
         return Response.redirect(`${url.origin}${pathname}/${url.search}`, 308);
       }
 
-      const routeMatch = /^\/(banklycs|zzluxora)\/(download|sha256)(?:\/(.*))?$/.exec(pathname);
+      const routeMatch = /^\/(banklycs|zzluxora|kinglight)\/(download|sha256)(?:\/(.*))?$/.exec(pathname);
       if (routeMatch) {
         const appKey = routeMatch[1];
         const route = routeMatch[2];
@@ -1183,14 +1200,21 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
         const tags = url.searchParams.getAll("tag");
         const queryInvalid = queryKeys.some((key) => key !== "tag") || tags.length > 1;
         const tagInput = tags.length === 1 ? tags[0] : null;
-        const requestedTag = tagInput === null ? null : normalizeTag(tagInput);
+        const requestedTag = tagInput === null ? null : normalizeTag(tagInput, appKey);
 
         if (queryInvalid || requestedTag === undefined) {
           log("warn", "query_rejected", { app: appKey, route });
-          return problem(400, "invalid-query", "Invalid query", "Only a single tag in the form v2.7 is accepted.", pathname, {
-            method: request.method,
-            headers: route === "sha256" ? corsHeaders() : undefined,
-          });
+          return problem(
+            400,
+            "invalid-query",
+            "Invalid query",
+            `Only a single tag in the form ${APPS[appKey].tagExample} is accepted.`,
+            pathname,
+            {
+              method: request.method,
+              headers: route === "sha256" ? corsHeaders() : undefined,
+            },
+          );
         }
 
         if (route === "download") {

@@ -68,7 +68,9 @@ test('primary controls keep at least 44px touch targets', () => {
 
 test('legal and detail actions keep 44px targets and wrap at narrow widths', () => {
   for (const [source, selectors] of [
-    [deletion, ['.deletion-form input, .deletion-form select', '.btn-primary, .btn-secondary']],
+    [deletion, ['.deletion-form input, .deletion-form select', '.btn-primary, .btn-secondary', '.footer-legal a']],
+    [privacy, ['.footer-legal a']],
+    [terms, ['.footer-legal a']],
     [detail, ['.btn-primary, .btn-secondary, .related-link', '.back-link', '.footer-legal a']]
   ]) {
     for (const selector of selectors) {
@@ -78,6 +80,10 @@ test('legal and detail actions keep 44px targets and wrap at narrow widths', () 
   for (const source of [privacy, terms, deletion, detail]) {
     assert.match(source, /@media \(max-width: 480px\)/);
     assert.match(source, /overflow-wrap:\s*anywhere/);
+  }
+  for (const source of [privacy, terms, deletion]) {
+    assert.match(source, /\/kinglight\//);
+    assert.match(source, /Kinglight/);
   }
 });
 

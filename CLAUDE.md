@@ -1,11 +1,11 @@
-# CLAUDE.md — Project Context for zzdree-web
+# CLAUDE.md - Project Context for zzdree-web
 
 ## Project Overview
 - **Project Name:** zzdree-web
 - **Type:** Personal portfolio, technical showcase, and systems hub
 - **Owner:** Andreas Restuawanta Christwara (`zzdree`)
 - **Primary Domain:** `https://zzdree.my.id` (Cloudflare Workers + Static Assets, canonical `/home`, edge proxy for `/banklycs/`, `/zzluxora/`, and `/kinglight/`, Active SSL)
-- **Deploy Command:** `npm run deploy` (`astro build && wrangler deploy --config wrangler.jsonc`) — explicit `--config wrangler.jsonc` is required so Wrangler bundles `src/worker.ts` edge proxy + `./dist/client` static assets instead of `.wrangler/deploy/config.json`. The build emits `dist/client/_redirects` with `/ -> /home 301`.
+- **Deploy Command:** `npm run deploy` (`astro build && wrangler deploy --config wrangler.jsonc`): explicit `--config wrangler.jsonc` is required so Wrangler bundles `src/worker.ts` edge proxy + `./dist/client` static assets instead of `.wrangler/deploy/config.json`. The build emits `dist/client/_redirects` with `/ -> /home 301`.
 - **Fallback URL:** `https://zzdree-web.zzdree.workers.dev`
 - **Location:** `D:\ANDREAS\PERSONAL\zzdree-web`
 
@@ -21,15 +21,15 @@
   - Text Muted: `#8E8E93`
 - **Theme System:** Dark Mode default (`data-theme="dark"` on `<html>`), light mode override available via toggle button in navbar. Script in `Base.astro` enforces dark mode before paint.
 - **Avatar Assets:**
-  - `public/avatar_original.jpg` — Untouched original color photo (DO NOT OVERWRITE OR DELETE).
-  - `public/avatar_bw.png` — High-contrast black & white portrait used in the hero portrait card.
-  - `public/avatar_cutout_clean.png` — AI background-removed cutout.
-  - `public/hero_portrait.png` — Cutout portrait composite.
-  - `src/pages/llms.txt.ts` — Dynamic AI Generative Engine Optimization profile served at `/llms.txt`.
+  - `public/avatar_original.jpg`: Untouched original color photo (DO NOT OVERWRITE OR DELETE).
+  - `public/avatar_bw.png`: High-contrast black & white portrait used in the hero portrait card.
+  - `public/avatar_cutout_clean.png`: AI background-removed cutout.
+  - `public/hero_portrait.png`: Cutout portrait composite.
+  - `src/pages/llms.txt.ts`: Dynamic AI Generative Engine Optimization profile served at `/llms.txt`.
 
 ## Verification & Deployment Rules
 1. **Build Command:** `npm run build` (builds to `dist/client`).
-2. **Deploy Command:** `npx wrangler deploy` (uses `wrangler.jsonc` pointing to `./dist/client`).
+2. **Deploy Command:** `npm run deploy` (`astro build && wrangler deploy --config wrangler.jsonc` using `wrangler.jsonc` pointing to `./dist/client`).
 3. **Triple Cloud Sync:** Always commit and push simultaneously to:
    - `origin` -> `https://github.com/zzdevxx/zzdree-web.git`
    - `gitlab` -> `https://gitlab.com/zzdevxx/zzdree-web.git`

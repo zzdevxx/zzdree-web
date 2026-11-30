@@ -433,7 +433,7 @@ export const PROJECTS: ProjectEntry[] = [
     status: 'case-study',
     statusLabel: 'CASE STUDY',
     leadTag: 'SQLite FTS5',
-    tags: ['Python 3.15', '385+ Notes', '5 AI Harnesses', 'Triple Cloud Sync'],
+    tags: ['Python 3.15', '411+ Notes', '5 AI Harnesses', 'Triple Cloud Sync'],
     summary:
       'Cross-project developer memory architecture unifying Claude Code, Antigravity, ZCode, free-pi, and Codex CLI via human-readable Markdown notes mirrored into a fast SQLite FTS5 search index.',
     architectureNotes: [
@@ -487,7 +487,7 @@ export const PROJECTS: ProjectEntry[] = [
     architectureNotes: [
       'Single dark charcoal design system paired with automated 5-viewport Playwright contrast and layout audits.',
     ],
-    liveUrl: 'https://zzdree.my.id/',
+    liveUrl: 'https://zzdree.my.id/home',
   },
   {
     slug: 'zzdevxx',

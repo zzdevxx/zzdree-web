@@ -1,4 +1,4 @@
-# AGENTS.md — Universal Agent Guide for zzdree-web
+# AGENTS.md - Universal Agent Guide for zzdree-web
 
 > **Platform Compatibility:** Claude Code (`CLAUDE.md`), Antigravity (`AGENTS.md`), Cursor (`.cursorrules`), OpenCode, and free-pi.
 
@@ -20,8 +20,8 @@ You are maintaining or extending `zzdree-web`, the flagship personal landing pag
 4. **Git Sync:** Triple cloud push to `origin` (GitHub), `gitlab`, and `codeberg`.
 
 ## Relevant Files
-- `src/pages/home.astro` — Canonical portfolio page at `/home` (`/` permanently redirects there).
-- `src/styles/global.css` — CSS design tokens & theme overrides.
-- `src/components/Navbar.astro` — Fixed header and dark/light mode toggle.
-- `src/layouts/Base.astro` — Document skeleton & head tags.
-- `HANDOFF.md` — Detailed handoff notes and asset registry.
+- `src/pages/home.astro`: Canonical portfolio page at `/home` (`/` permanently redirects there).
+- `src/styles/global.css`: CSS design tokens & theme overrides.
+- `src/components/Navbar.astro`: Fixed header and dark/light mode toggle.
+- `src/layouts/Base.astro`: Document skeleton & head tags.
+- `HANDOFF.md`: Detailed handoff notes and asset registry.

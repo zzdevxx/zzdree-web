@@ -8,6 +8,7 @@ const ORIGIN = 'https://zzdree.my.id';
 const INSTALLERS = {
   banklycs: 'Banklycs-Setup-2.7.0.exe',
   zzluxora: 'ZZLUXORA-Setup-10.1.0.exe',
+  kinglight: 'Kinglight_0.2.0_x64-setup.exe',
 };
 const DATABASE = 'database_2026-11-26_03-48-00.db';
 const ASSET_HEADERS = {
@@ -1244,4 +1245,44 @@ test('incomplete GitHub web fallback metadata is rejected and never cached', asy
   assert.equal(res.status, 502);
   assert.equal(res.headers.get('retry-after'), '9');
   assert.equal(cache.puts.length, 0);
+});
+
+test('kinglight checksum and download endpoints support semver tags and portable assets', async () => {
+  const setup = INSTALLERS.kinglight;
+  const portable = 'Kinglight_0.2.0_x64-portable.zip';
+  const setupDigest = digestFor(`v0.2.0:${setup}`);
+  const portableDigest = digestFor(`v0.2.0:${portable}`);
+
+  const { worker } = workerFor(async (url) => {
+    if (url === 'https://api.github.com/repos/zzdevxx/kinglight/releases/tags/v0.2.0') {
+      return json(release('kinglight', 'v0.2.0', [
+        releaseAsset('kinglight', 'v0.2.0', portable, { digest: `sha256:${portableDigest}` }),
+        releaseAsset('kinglight', 'v0.2.0', setup, { digest: `sha256:${setupDigest}` }),
+      ]));
+    }
+    if (url === `https://github.com/zzdevxx/kinglight/releases/download/v0.2.0/${portable}`) {
+      return new Response('KINGLIGHT-ZIP', {
+        status: 200,
+        headers: { ...ASSET_HEADERS, 'content-length': '13' },
+      });
+    }
+    throw new Error(`Unexpected fetch ${url}`);
+  });
+
+  const checksum = await worker.fetch(new Request(`${ORIGIN}/kinglight/sha256?tag=0.2.0`), env);
+  assert.equal(checksum.status, 200);
+  const manifest = await checksum.json();
+  assert.equal(manifest.app, 'kinglight');
+  assert.equal(manifest.tag, 'v0.2.0');
+  assert.equal(manifest.default.name, setup);
+  assert.equal(manifest.default.sha256, setupDigest);
+  assert.equal(manifest.assets.length, 2);
+
+  const download = await worker.fetch(new Request(`${ORIGIN}/kinglight/download/${portable}?tag=v0.2.0`), env);
+  assert.equal(download.status, 200);
+  assert.equal(download.headers.get('x-checksum-sha256'), portableDigest);
+  assert.equal(await download.text(), 'KINGLIGHT-ZIP');
+
+  const badTag = await worker.fetch(new Request(`${ORIGIN}/kinglight/sha256?tag=v0.2`), env);
+  assert.equal(badTag.status, 400);
 });
