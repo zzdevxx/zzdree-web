@@ -1,34 +1,39 @@
 @import "tailwindcss";
 
-/* ── Pure Dark Charcoal (Qurifolio Strict Match - ZERO Blue) ── */
+/* ── Pure Dark Charcoal + Dark Orange Depth (ZERO Blue) ── */
 :root {
-  --bg:          #111113;
-  --bg-card:     #18181B;
-  --bg-elevated: #202024;
-  --bg-deep:     #0D0D0F;
-  --border:      #2A2A2E;
-  --border-subtle: #202024;
+  --bg:          #0b0b0e;
+  --bg-card:     #131317;
+  --bg-elevated: #1b1b21;
+  --bg-deep:     #070709;
+  --border:      #27272e;
+  --border-subtle: #1e1e24;
   --text:        #FFFFFF;
   --muted:       #ABABB2;
   --faint:       #9A9AA0;
   --accent:      #FF6200;
-  /* solid fill behind white text: darkened for WCAG AA on 13-15px labels */
+  /* solid fill & gradient stops behind white text: >= 4.5:1 WCAG AA across entire gradient */
   --accent-solid: #C24700;
-  --accent-glow: rgba(255, 98, 0, 0.2);
-  --accent2:     #B84400;
+  --accent-glow: rgba(255, 98, 0, 0.22);
+  --accent2:     #A83E00;
+  --cta-gradient: linear-gradient(135deg, #b54100 0%, #c24700 48%, #cc4d00 100%);
+  --cta-gradient-hover: linear-gradient(135deg, #9e3800 0%, #b34000 50%, #bf4600 100%);
   --green:       #10B981;
   --blue:        #3B82F6;
   --pink:        #E1306C;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  --font-sans:   'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
 
   /* ── Mix tokens: Qurifolio palette + banklycs functional accents ── */
-  --mono:          'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
-  --canvas:        #0A0A0F;
-  --panel:         #141417;
-  --panel-head:    #1A1A1D;
-  --field:         #1C1C1F;
-  --stroke:        #2A2A2E;
-  --stroke-soft:   #232327;
+  --mono:          'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --canvas:        #0b0b0e;
+  --panel:         #131317;
+  --panel-head:    #19191f;
+  --field:         #1b1b21;
+  --stroke:        #2a2a32;
+  --stroke-soft:   #222229;
   --led:           #30D158;
   --led-dim:       #14291C;
   --brand-ig:      #FF5C93;
@@ -50,13 +55,27 @@
   --gutter:        100px;
 }
 
+/* ── Light Mode Override (Warm Off-White + Soft Orange Ambient Tint) ── */
 html.light {
-  --canvas:      #F4F4F6;
+  --bg:          #FAF7F4;
+  --bg-card:     #FFFFFF;
+  --bg-elevated: #F5EFE9;
+  --bg-deep:     #EFE8E0;
+  --border:      #E4DBD2;
+  --border-subtle: #EDE6DE;
+  --text:        #111113;
+  --muted:       #4A4A52;
+  --faint:       #595962;
+  --accent:      #B84400;
+  --accent-solid: #C24700;
+  --accent-glow: rgba(255, 98, 0, 0.12);
+  --accent2:     #A33D00;
+  --canvas:      #FAF7F4;
   --panel:       #FFFFFF;
-  --panel-head:  #FAFAFB;
-  --field:       #F0F0F2;
-  --stroke:      #DEDEE3;
-  --stroke-soft: #E8E8EC;
+  --panel-head:  #F7F2ED;
+  --field:       #F3ECE5;
+  --stroke:      #DCD2C7;
+  --stroke-soft: #E8DFD6;
   --led-dim:     #E4F8EA;
   --led-text:    #1A7F37;
   --led-text-solid: #15803D;
@@ -86,7 +105,7 @@ html.light {
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
-  transition: top 0.15s ease;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
 
 .skip-link:focus {
@@ -107,23 +126,6 @@ html.light {
   border: 0;
 }
 
-/* ── Light Mode Override ── */
-html.light {
-  --bg:          #F4F4F6;
-  --bg-card:     #FFFFFF;
-  --bg-elevated: #FAFAFB;
-  --bg-deep:     #EBEBED;
-  --border:      #E0E0E4;
-  --border-subtle: #ECECEF;
-  --text:        #111113;
-  --muted:       #4A4A52;
-  --faint:       #5C5C64;
-  --accent:      #B84400;
-  --accent-solid: #C24700;
-  --accent-glow: rgba(255, 98, 0, 0.1);
-  --accent2:     #A33D00;
-}
-
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -131,7 +133,7 @@ html.light {
 }
 
 html {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg);
   color: var(--text);
   scroll-behavior: smooth;
@@ -139,10 +141,15 @@ html {
 }
 
 body {
+  font-family: var(--font-sans);
   background-color: var(--bg);
   color: var(--text);
   min-height: 100svh;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
+}
+
+h1, h2 {
+  font-family: var(--font-display);
 }
 
 .tabular {

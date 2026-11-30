@@ -176,10 +176,40 @@ const focusAreas = [
 
 <style>
   .about-page {
+    position: relative;
     width: min(100%, 1200px);
     margin: 0 auto;
     padding: 112px 24px 84px;
     color: var(--text);
+  }
+
+  .about-page::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 620px;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(
+      ellipse 60% 50% at 74% 14%,
+      rgba(255, 98, 0, 0.11) 0%,
+      rgba(194, 71, 0, 0.04) 46%,
+      transparent 75%
+    );
+  }
+
+  :global(html.light) .about-page::before {
+    background-image: radial-gradient(
+      ellipse 60% 50% at 74% 14%,
+      rgba(255, 98, 0, 0.08) 0%,
+      rgba(194, 71, 0, 0.03) 46%,
+      transparent 75%
+    );
+  }
+
+  .about-page > * {
+    position: relative;
+    z-index: 1;
   }
 
   .about-breadcrumb {
@@ -207,7 +237,7 @@ const focusAreas = [
   .about-footer a {
     color: var(--muted);
     text-decoration: none;
-    transition: color 150ms ease;
+    transition: color 180ms var(--ease-out);
   }
 
   .about-breadcrumb a:hover,
@@ -237,7 +267,11 @@ const focusAreas = [
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
   h3 {
     text-wrap: balance;
   }
@@ -245,8 +279,8 @@ const focusAreas = [
   h1 {
     max-width: 780px;
     font-size: clamp(2.6rem, 6vw, 5.5rem);
-    font-weight: 850;
-    letter-spacing: -0.065em;
+    font-weight: 800;
+    letter-spacing: -0.055em;
     line-height: 0.98;
   }
 
@@ -268,6 +302,9 @@ const focusAreas = [
   }
 
   .about-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -278,14 +315,28 @@ const focusAreas = [
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+    transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 160ms var(--ease-out);
   }
 
   .about-button:hover { transform: translateY(-1px); }
   .about-button:active { transform: translateY(1px); }
   .about-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .about-button-primary { background: var(--accent-solid); color: #FFFFFF; }
-  .about-button-primary:hover { background: var(--accent2); }
+  .about-button-primary {
+    background-color: var(--accent-solid);
+    background-image: var(--cta-gradient);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+  }
+  .about-button-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--cta-gradient-hover);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 200ms var(--ease-out);
+  }
+  .about-button-primary:hover::before { opacity: 1; }
   .about-button-secondary { border-color: var(--stroke); background: var(--panel); color: var(--text); }
   .about-button-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -303,10 +354,12 @@ const focusAreas = [
     place-items: center;
     margin-bottom: 26px;
     border-radius: 7px;
-    background: var(--accent-solid);
+    background-color: var(--accent-solid);
+    background-image: var(--cta-gradient);
     color: #FFFFFF;
+    font-family: var(--font-display);
     font-size: 20px;
-    font-weight: 900;
+    font-weight: 800;
   }
 
   .identity-panel dl { display: grid; gap: 18px; }
@@ -352,7 +405,7 @@ const focusAreas = [
   .work-row:first-child { padding-top: 0; border-top: 0; }
   .focus-index { color: var(--accent); font-family: var(--mono); font-size: 12px; padding-top: 3px; }
   .focus-row h3,
-  .work-title-line h3 { font-size: 17px; font-weight: 750; letter-spacing: -0.02em; }
+  .work-title-line h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
   .focus-row p,
   .work-main > p { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
@@ -372,7 +425,7 @@ const focusAreas = [
   .profile-section { display: block; }
   .profile-section .section-heading { margin-bottom: 34px; }
   .profile-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-  .profile-link { min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--bg-card); color: var(--text); text-decoration: none; transition: border-color 150ms ease, transform 100ms ease; }
+  .profile-link { min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--bg-card); color: var(--text); text-decoration: none; transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out); }
   .profile-link:hover { border-color: var(--accent); transform: translateY(-2px); }
   .profile-link:active { transform: translateY(1px); }
   .profile-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

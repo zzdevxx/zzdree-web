@@ -157,7 +157,7 @@ const stackCategories = [
 
       <div class="socials-grid">
         <!-- Instagram Card -->
-        <div class="social-card ig-card">
+        <div class="social-card ig-card reveal">
           <div class="social-card-head">
             <div class="social-title-group">
               <div class="social-icon ig-icon">IG</div>
@@ -184,7 +184,7 @@ const stackCategories = [
         </div>
 
         <!-- Threads Card -->
-        <div class="social-card threads-card">
+        <div class="social-card threads-card reveal">
           <div class="social-card-head">
             <div class="social-title-group">
               <div class="social-icon threads-icon">@</div>
@@ -221,7 +221,7 @@ const stackCategories = [
 
           <div class="forges-row" role="list">
             {forges.map((f) => (
-              <a href={f.url} target="_blank" rel="noopener noreferrer" class="forge-item" role="listitem">
+              <a href={f.url} target="_blank" rel="noopener noreferrer" class="forge-item reveal" role="listitem">
                 <div class="forge-item-head">
                   <span class="forge-name">{f.name}</span>
                   <span class="forge-badge">{f.badge}</span>
@@ -253,7 +253,7 @@ const stackCategories = [
 
         <div class="about-right">
           {stackCategories.map((cat) => (
-            <div class="stack-card">
+            <div class="stack-card reveal">
               <h3 class="stack-title">{cat.category}</h3>
               <p class="stack-note">{cat.note}</p>
               <p class="stack-list">
@@ -310,7 +310,7 @@ const stackCategories = [
       <div class="projects-grid" id="projects-grid" role="tabpanel" aria-labelledby="filter-all" tabindex="0">
         {PROJECTS.map((p) => (
           <article
-            class="project-card"
+            class="project-card reveal"
             data-category={p.category}
             data-archived={p.archived ? 'true' : 'false'}
             data-search={`${p.title} ${p.subtitle} ${p.summary} ${p.leadTag} ${p.tags.join(' ')}`.toLowerCase()}
@@ -375,7 +375,7 @@ const stackCategories = [
 
     <!-- ─── CONTACT SECTION ─── -->
     <section id="contact" class="section-container" aria-label="Contact">
-      <div class="contact-card">
+      <div class="contact-card reveal">
         <h2 class="contact-title">Email me about a stage, a live rig or a web build.</h2>
         <p class="contact-desc">
           Available for stage lighting engineering, live production systems, cloud edge web development, and AI multi-agent workflows.
@@ -427,15 +427,37 @@ const stackCategories = [
 </Base>
 
 <style>
-  /* ── Page Wrapper & Pure Charcoal Background (ZERO Blue) ── */
+  /* ── Page Wrapper & Pure Charcoal + Dark Orange Wash (ZERO Blue) ── */
   .page-wrapper {
+    position: relative;
+    overflow-x: clip;
     width: 100%;
     min-height: 100svh;
     background-color: var(--bg);
     color: var(--text);
   }
 
+  .page-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 760px;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(ellipse 66% 54% at 72% 18%, rgba(255, 98, 0, 0.14) 0%, rgba(194, 71, 0, 0.06) 44%, transparent 74%),
+      radial-gradient(ellipse 48% 40% at 16% 12%, rgba(255, 98, 0, 0.07) 0%, transparent 70%);
+  }
+
+  :global(html.light) .page-wrapper::before {
+    background-image:
+      radial-gradient(ellipse 66% 54% at 72% 18%, rgba(255, 98, 0, 0.10) 0%, rgba(194, 71, 0, 0.04) 44%, transparent 74%),
+      radial-gradient(ellipse 48% 40% at 16% 12%, rgba(255, 98, 0, 0.05) 0%, transparent 70%);
+  }
+
   .section-container {
+    position: relative;
+    z-index: 1;
     width: 100%;
     min-width: 0;
     max-width: 1200px;
@@ -450,9 +472,10 @@ const stackCategories = [
   }
 
   .section-header h2 {
+    font-family: var(--font-display);
     font-size: clamp(26px, 3.4vw, 34px);
     font-weight: 800;
-    letter-spacing: -1px;
+    letter-spacing: -0.03em;
     color: var(--text);
     margin-bottom: 8px;
     line-height: 1.15;
@@ -472,12 +495,45 @@ const stackCategories = [
   /* ── Hero ── */
   .hero-section {
     position: relative;
+    z-index: 1;
     min-height: 85vh;
     display: flex;
     align-items: center;
     padding: 120px 24px 70px;
     max-width: 1200px;
     margin: 0 auto;
+  }
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero-left > *,
+  .hero-right {
+    animation: hero-enter 280ms var(--ease-out) both;
+  }
+
+  .hero-left > *:nth-child(1) { animation-delay: 0ms; }
+  .hero-left > *:nth-child(2) { animation-delay: 45ms; }
+  .hero-left > *:nth-child(3) { animation-delay: 90ms; }
+  .hero-left > *:nth-child(4) { animation-delay: 135ms; }
+  .hero-left > *:nth-child(5) { animation-delay: 180ms; }
+  .hero-right { animation-delay: 120ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-left > *,
+    .hero-right {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
   }
 
   .hero-container {
@@ -528,10 +584,11 @@ const stackCategories = [
   }
 
   .hero-title {
+    font-family: var(--font-display);
     font-size: clamp(36px, 5.2vw, 60px);
-    font-weight: 900;
+    font-weight: 800;
     line-height: 1.08;
-    letter-spacing: -1.5px;
+    letter-spacing: -0.03em;
     color: var(--text);
     overflow-wrap: anywhere;
   }
@@ -570,13 +627,17 @@ const stackCategories = [
   }
 
   .btn-primary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 44px;
     padding: 10px 24px;
-    background: var(--accent-solid);
-    border: 1px solid transparent;
+    background-color: var(--accent-solid);
+    background-image: var(--cta-gradient);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 700;
@@ -585,12 +646,25 @@ const stackCategories = [
     overflow-wrap: anywhere;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 4px 18px rgba(255, 98, 0, 0.3);
-    transition: background-color 0.15s ease, transform 0.12s ease;
+    box-shadow: 0 4px 18px rgba(255, 98, 0, 0.28);
+    transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), transform 180ms var(--ease-out);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--cta-gradient-hover);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 200ms var(--ease-out);
+  }
+
+  .btn-primary:hover::before {
+    opacity: 1;
   }
 
   .btn-primary:hover {
-    background: var(--accent2);
     transform: translateY(-1px);
   }
 
@@ -631,7 +705,7 @@ const stackCategories = [
     overflow-wrap: anywhere;
     text-decoration: none;
     cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 180ms var(--ease-out);
   }
 
   .btn-secondary:hover {
@@ -698,18 +772,100 @@ const stackCategories = [
   }
 
   .portrait-card {
+    position: relative;
+    overflow: hidden;
     min-width: 0;
     max-width: 100%;
     border-radius: 20px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: rgba(19, 19, 23, 0.74);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255, 98, 0, 0.24);
     padding: 14px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-    transition: border-color 0.2s ease;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    transition: border-color 240ms var(--ease-out), transform 240ms var(--ease-out);
+  }
+
+  :global(html.light) .portrait-card {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(184, 68, 0, 0.22);
+    box-shadow: 0 18px 40px rgba(24, 16, 10, 0.08);
   }
 
   .portrait-card:hover {
-    border-color: rgba(255, 98, 0, 0.5);
+    border-color: rgba(255, 98, 0, 0.55);
+  }
+
+  .portrait-card > *,
+  .contact-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .portrait-card::after,
+  .contact-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 98, 0, 0.52) 0%,
+      rgba(255, 98, 0, 0.14) 46%,
+      rgba(255, 255, 255, 0.12) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  :global(html.light) .portrait-card::after,
+  :global(html.light) .contact-card::after {
+    background: linear-gradient(
+      135deg,
+      rgba(184, 68, 0, 0.42) 0%,
+      rgba(184, 68, 0, 0.12) 48%,
+      rgba(17, 17, 19, 0.08) 100%
+    );
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .portrait-card::before,
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        360px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 98, 0, 0.15) 0%,
+        rgba(255, 98, 0, 0.04) 45%,
+        transparent 72%
+      );
+      opacity: 0;
+      transition: opacity 240ms var(--ease-out);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .portrait-card:hover::before,
+    .contact-card:hover::before {
+      opacity: 1;
+    }
+
+    :global(html.light) .portrait-card::before,
+    :global(html.light) .contact-card::before {
+      background: radial-gradient(
+        360px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 98, 0, 0.10) 0%,
+        rgba(255, 98, 0, 0.03) 45%,
+        transparent 72%
+      );
+    }
   }
 
   .portrait-photo-box {
@@ -726,7 +882,7 @@ const stackCategories = [
     height: 100%;
     object-fit: cover;
     object-position: top;
-    transition: transform 0.4s ease;
+    transition: transform 260ms var(--ease-out);
   }
 
   .portrait-card:hover .portrait-img {
@@ -834,7 +990,7 @@ const stackCategories = [
     font-size: 11px;
     font-weight: 600;
     text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
   }
 
   .portrait-dock a:hover {
@@ -867,7 +1023,7 @@ const stackCategories = [
     display: flex;
     flex-direction: column;
     gap: 14px;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    transition: border-color 240ms var(--ease-out), transform 240ms var(--ease-out);
   }
 
   .social-card:hover {
@@ -998,7 +1154,7 @@ const stackCategories = [
     font-size: 12px;
     font-weight: 600;
     text-decoration: none;
-    transition: opacity 0.15s;
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
     /* Bios differ in length, so the divider was landing at a different
        height in each card. Push the link to the card floor instead. */
     margin-top: auto;
@@ -1079,12 +1235,16 @@ const stackCategories = [
     gap: 4px;
     overflow-wrap: anywhere;
     text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 200ms var(--ease-out);
   }
 
   .forge-item:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
+  }
+
+  :global(html.light) .forge-handle {
+    color: #9A3700;
   }
 
   .forge-item-head {
@@ -1142,9 +1302,10 @@ const stackCategories = [
   }
 
   .about-left h2 {
+    font-family: var(--font-display);
     font-size: clamp(28px, 3.5vw, 42px);
-    font-weight: 900;
-    letter-spacing: -1px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     color: var(--text);
     line-height: 1.15;
     overflow-wrap: anywhere;
@@ -1173,7 +1334,7 @@ const stackCategories = [
     display: flex;
     flex-direction: column;
     gap: 8px;
-    transition: border-color 0.2s ease;
+    transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out);
   }
 
   .stack-card:hover {
@@ -1258,7 +1419,7 @@ const stackCategories = [
     color: var(--text);
     font-family: inherit;
     font-size: 11px;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 180ms var(--ease-out);
   }
 
   .console-input:hover { border-color: var(--stroke); }
@@ -1309,7 +1470,7 @@ const stackCategories = [
     color: var(--muted);
     white-space: nowrap;
     cursor: pointer;
-    transition: color 0.1s ease, background-color 0.1s ease, border-color 0.1s ease, transform 0.1s ease;
+    transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
   }
 
   .tab-btn:hover {
@@ -1372,7 +1533,7 @@ const stackCategories = [
     justify-content: space-between;
     gap: 14px;
     min-height: 260px;
-    transition: border-color 0.18s, transform 0.18s;
+    transition: border-color 220ms var(--ease-out), transform 220ms var(--ease-out);
   }
 
   .project-card:hover {
@@ -1587,22 +1748,34 @@ const stackCategories = [
 
   /* ── Contact Section ── */
   .contact-card {
+    position: relative;
+    overflow: hidden;
     border-radius: 24px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: rgba(19, 19, 23, 0.74);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255, 98, 0, 0.24);
     padding: 60px 32px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    transition: border-color 240ms var(--ease-out), transform 240ms var(--ease-out);
+  }
+
+  :global(html.light) .contact-card {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(184, 68, 0, 0.22);
+    box-shadow: 0 18px 40px rgba(24, 16, 10, 0.08);
   }
 
   .contact-title {
+    font-family: var(--font-display);
     font-size: clamp(28px, 4.5vw, 48px);
-    font-weight: 900;
-    letter-spacing: -1.5px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     color: var(--text);
     max-width: 650px;
     line-height: 1.15;
@@ -1618,13 +1791,18 @@ const stackCategories = [
   }
 
   .contact-btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     max-width: 100%;
     min-height: 48px;
     padding: 12px 32px;
-    background: var(--accent-solid);
+    background-color: var(--accent-solid);
+    background-image: var(--cta-gradient);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #FFFFFF;
     font-size: 15px;
     font-weight: 700;
@@ -1633,14 +1811,31 @@ const stackCategories = [
     overflow-wrap: anywhere;
     text-align: center;
     text-decoration: none;
-    box-shadow: 0 6px 24px rgba(255, 98, 0, 0.4);
+    box-shadow: 0 6px 24px rgba(255, 98, 0, 0.32);
     margin-top: 8px;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 180ms var(--ease-out);
+  }
+
+  .contact-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--cta-gradient-hover);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 200ms var(--ease-out);
+  }
+
+  .contact-btn:hover::before {
+    opacity: 1;
   }
 
   .contact-btn:hover {
-    background: var(--accent2);
     transform: translateY(-2px);
+  }
+
+  .contact-btn:active {
+    transform: translateY(1px);
   }
 
   .contact-social-row {
@@ -1663,10 +1858,40 @@ const stackCategories = [
     color: var(--muted);
     text-decoration: none;
     font-weight: 600;
-    transition: color 0.15s;
+    transition: color 180ms var(--ease-out);
   }
 
   .contact-social-row a:hover { color: var(--accent); }
+
+  /* ── Scroll Reveal (progressive enhancement behind html.js) ── */
+  :global(html.js) .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+
+  :global(html.js) .reveal {
+    transition:
+      opacity 260ms var(--ease-out),
+      transform 260ms var(--ease-out),
+      border-color 220ms var(--ease-out),
+      background-color 220ms var(--ease-out),
+      color 220ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms;
+  }
+
+  :global(html.js) .reveal.is-visible:hover,
+  :global(html.js) .reveal.is-visible:focus-within {
+    --reveal-delay: 0ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .reveal,
+    :global(html.js) .reveal:not(.is-visible) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
 
   /* ── Footer ── */
   .site-footer {
@@ -1869,6 +2094,10 @@ const stackCategories = [
       if (emptyEl) {
         emptyEl.hidden = visible > 0;
       }
+
+      if (typeof window.__revealVisibleCards === 'function') {
+        window.__revealVisibleCards();
+      }
     }
 
     function activateTab(button) {
@@ -1933,5 +2162,90 @@ const stackCategories = [
     });
 
     apply();
+  })();
+
+  // Lightweight GPU scroll-reveal + desktop fine-pointer spotlight
+  (function initMotionEffects() {
+    const revealEls = Array.from(
+      document.querySelectorAll('.social-card, .forge-item, .stack-card, .project-card, .contact-card')
+    );
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const containerCounters = new WeakMap();
+    revealEls.forEach((el) => {
+      el.classList.add('reveal');
+      const parent = el.parentElement || document.body;
+      const idx = containerCounters.get(parent) || 0;
+      containerCounters.set(parent, idx + 1);
+      const delayMs = (idx % 6) * 40;
+      el.style.setProperty('--reveal-delay', delayMs + 'ms');
+      el.addEventListener('transitionend', (e) => {
+        if (e.target === el && (e.propertyName === 'transform' || e.propertyName === 'opacity')) {
+          el.style.setProperty('--reveal-delay', '0ms');
+        }
+      });
+    });
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => {
+        el.style.setProperty('--reveal-delay', '0ms');
+        el.classList.add('is-visible');
+      });
+    } else {
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const target = entry.target;
+            target.classList.add('is-visible');
+            obs.unobserve(target);
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+
+      window.__revealVisibleCards = function () {
+        revealEls.forEach((el) => {
+          if (el.classList.contains('is-visible')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.width > 0 && rect.top < window.innerHeight + 60) {
+            el.style.setProperty('--reveal-delay', '0ms');
+            el.classList.add('is-visible');
+            observer.unobserve(el);
+          }
+        });
+      };
+    }
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (finePointer && !reducedMotion) {
+      const spotCards = document.querySelectorAll('.portrait-card, .contact-card');
+      spotCards.forEach((card) => {
+        let rafId = 0;
+        let latestX = 0;
+        let latestY = 0;
+
+        card.addEventListener('pointermove', (e) => {
+          latestX = e.clientX;
+          latestY = e.clientY;
+          if (rafId) return;
+          rafId = window.requestAnimationFrame(() => {
+            rafId = 0;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (latestX - rect.left).toFixed(1) + 'px');
+            card.style.setProperty('--my', (latestY - rect.top).toFixed(1) + 'px');
+          });
+        });
+
+        card.addEventListener('pointerleave', () => {
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        });
+      });
+    }
   })();
 </script>
