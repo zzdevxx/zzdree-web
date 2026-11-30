@@ -6,6 +6,7 @@ const navLinks = [
   { label: 'Socials',  href: '/home#socials' },
   { label: 'Contact',  href: '/home#contact' },
 ];
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
 <header id="site-nav">
@@ -13,32 +14,40 @@ const navLinks = [
     <span class="nav-logo">zzdree<span class="accent">.</span></span>
   </a>
 
-  <button
-    id="nav-menu-toggle"
-    class="nav-menu-toggle"
-    type="button"
-    aria-expanded="false"
-    aria-controls="nav-panel"
-    aria-label="Open menu"
-  >
-    <span class="nav-menu-icon" aria-hidden="true">☰</span>
-    <span class="nav-menu-label">Menu</span>
-  </button>
-
   <div class="nav-panel" id="nav-panel">
     <nav id="primary-nav" aria-label="Primary navigation">
       {navLinks.map(({ label, href }) => (
-        <a href={href}>{label}</a>
+        <a
+          href={href}
+          aria-current={currentPath === href ? 'page' : undefined}
+        >
+          {label}
+        </a>
       ))}
     </nav>
 
     <div class="nav-right">
       <a href="https://github.com/zzdevxx" target="_blank" rel="noopener noreferrer" class="nav-ghost">GitHub</a>
-      <button id="theme-toggle" type="button" aria-label="Switch to light theme">
-        <span id="theme-icon" aria-hidden="true">☀</span>
-      </button>
       <a href="mailto:hello@zzdree.my.id" class="nav-cta">Email me</a>
     </div>
+  </div>
+
+  <div class="nav-controls">
+    <button id="theme-toggle" type="button" aria-label="Switch to light theme">
+      <span id="theme-icon" aria-hidden="true">☀</span>
+    </button>
+
+    <button
+      id="nav-menu-toggle"
+      class="nav-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-panel"
+      aria-label="Open menu"
+    >
+      <span class="nav-menu-icon" aria-hidden="true">☰</span>
+      <span class="nav-menu-label">Menu</span>
+    </button>
   </div>
 </header>
 
@@ -53,14 +62,14 @@ const navLinks = [
     min-width: 0;
     z-index: 100;
     height: 72px;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 16px;
     padding: 0 80px;
     background: rgba(12, 12, 16, 0.96);
     border-bottom: 1px solid var(--stroke);
-    transition: background 0.3s;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
   }
 
   :global(html.light) #site-nav {
@@ -69,22 +78,31 @@ const navLinks = [
   }
 
   .nav-brand {
-    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    display: inline-flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 10px;
     min-width: 0;
     min-height: 44px;
     max-width: 100%;
     text-decoration: none;
+    cursor: pointer;
     flex-shrink: 0;
+  }
+
+  .nav-brand:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-field);
   }
 
   .nav-logo {
     min-width: 0;
     font-size: 17px;
     font-weight: 800;
-    color: #fff;
+    color: #FFFFFF;
     letter-spacing: -0.3px;
     overflow-wrap: anywhere;
     flex-shrink: 0;
@@ -93,6 +111,17 @@ const navLinks = [
   :global(html.light) .nav-logo { color: #0A0A0F; }
 
   .nav-logo .accent { color: var(--accent); }
+
+  .nav-controls {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    flex-shrink: 0;
+  }
 
   .nav-menu-toggle {
     display: none;
@@ -111,12 +140,13 @@ const navLinks = [
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
   }
 
   .nav-menu-toggle:hover { border-color: var(--accent); color: var(--text); }
   .nav-menu-toggle:active { transform: translateY(1px); }
   .nav-menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nav-menu-toggle:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
   .nav-menu-toggle[aria-expanded='true'] {
     background: var(--accent-solid);
     border-color: var(--accent-solid);
@@ -126,21 +156,18 @@ const navLinks = [
   .nav-menu-icon { font-size: 15px; line-height: 1; }
 
   .nav-panel {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 28px;
-    min-width: 0;
-    max-width: 100%;
-    margin-left: auto;
+    display: contents;
   }
 
   nav {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 28px;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 20px;
     min-width: 0;
     max-width: 100%;
   }
@@ -151,29 +178,38 @@ const navLinks = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    padding: 0 6px;
+    border-radius: var(--radius-field);
     text-align: center;
     font-size: 13px;
     font-weight: 500;
-    color: #8E8E93;
+    color: #ABABB2;
     text-decoration: none;
-    overflow-wrap: anywhere;
-    transition: color 0.15s;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
   }
 
-  nav a:hover { color: #fff; }
+  nav a:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.05); }
+  nav a[aria-current='page'] { color: var(--text); font-weight: 600; }
   nav a:active { transform: translateY(1px); }
-  nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  nav a[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
-  :global(html.light) nav a { color: #52525B; }
-  :global(html.light) nav a:hover { color: #0A0A0F; }
+  nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  nav a[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  :global(html.light) nav a { color: #4A4A52; }
+  :global(html.light) nav a:hover { color: #0A0A0F; background: rgba(0, 0, 0, 0.04); }
+  :global(html.light) nav a[aria-current='page'] { color: #0A0A0F; }
 
   .nav-right {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-wrap: nowrap;
+    gap: 10px;
     min-width: 0;
-    max-width: 100%;
+    max-width: calc(100% - 54px);
+    margin-right: 54px;
     flex-shrink: 1;
   }
 
@@ -183,23 +219,25 @@ const navLinks = [
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    overflow-wrap: anywhere;
-    padding: 0 16px;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 0 14px;
     border-radius: var(--radius-field);
     background: var(--bg-elevated);
     border: 1px solid var(--stroke);
     color: var(--muted);
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
-    transition: border-color 0.15s, color 0.15s;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
   }
 
-  .nav-ghost:hover { border-color: var(--accent); color: #fff; }
+  .nav-ghost:hover { border-color: var(--accent); color: var(--text); }
   .nav-ghost:active { transform: translateY(1px); }
   .nav-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .nav-ghost:disabled { opacity: 0.5; pointer-events: none; }
-  :global(html.light) .nav-ghost { background: #fff; color: #3F3F46; }
+  .nav-ghost[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  :global(html.light) .nav-ghost { background: #FFFFFF; color: #3F3F46; }
   :global(html.light) .nav-ghost:hover { color: #0A0A0F; }
 
   #theme-toggle {
@@ -210,19 +248,19 @@ const navLinks = [
     border: 1px solid var(--stroke);
     background: var(--bg-elevated);
     color: var(--accent);
-    font-size: 14px;
+    font-size: 15px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: border-color 0.15s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
   }
 
-  #theme-toggle:hover { border-color: var(--accent); }
+  #theme-toggle:hover { border-color: var(--accent); background: var(--bg-card); }
   #theme-toggle:active { transform: translateY(1px); }
   #theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  #theme-toggle:disabled { opacity: 0.5; pointer-events: none; }
-  :global(html.light) #theme-toggle { background: #fff; border-color: var(--stroke); }
+  #theme-toggle:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  :global(html.light) #theme-toggle { background: #FFFFFF; border-color: var(--stroke); }
 
   .nav-cta {
     min-width: 0;
@@ -230,61 +268,97 @@ const navLinks = [
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    overflow-wrap: anywhere;
-    padding: 0 18px;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 0 16px;
     border-radius: var(--radius-field);
-    border: none;
+    border: 1px solid transparent;
     background: var(--accent-solid);
-    color: #fff;
+    color: #FFFFFF;
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
-    transition: background 0.15s;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
   }
 
   .nav-cta:hover { background: var(--accent2); }
   .nav-cta:active { transform: translateY(1px); }
   .nav-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .nav-cta[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
+  .nav-cta[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
 
-  @media (max-width: 1024px) {
-    #site-nav { padding: 0 48px; }
-    .nav-panel, nav { gap: 18px; }
+  @media (max-width: 1200px) {
+    #site-nav { padding: 0 36px; }
+    nav { gap: 14px; }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1024px) {
+    #site-nav { padding: 0 24px; gap: 12px; }
+    nav { gap: 10px; }
+    nav a { padding: 0 4px; }
+  }
+
+  @media (max-width: 900px) {
     #site-nav {
       height: auto;
       min-height: 72px;
+      display: flex;
       flex-wrap: wrap;
-      padding: 12px 20px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+    }
+
+    .nav-controls {
+      order: 2;
+      margin-left: auto;
     }
 
     :global(html.js) .nav-menu-toggle {
       display: inline-flex;
-      order: 2;
-      margin-left: auto;
     }
 
     .nav-panel {
       order: 3;
       flex: 1 1 100%;
+      display: flex;
       flex-direction: column;
       align-items: stretch;
       justify-content: flex-start;
-      gap: 8px;
+      gap: 10px;
       padding: 12px 0 4px;
     }
 
     .nav-panel nav {
       flex-direction: column;
       align-items: stretch;
-      gap: 0;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+
+    .nav-panel nav a {
+      justify-content: flex-start;
+      padding: 0 12px;
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .nav-right {
+      margin-right: 0;
+      max-width: 100%;
       justify-content: flex-start;
       flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-ghost,
+    .nav-cta {
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     :global(html.js) .nav-panel { display: none; }
@@ -298,7 +372,7 @@ const navLinks = [
       max-height: calc(100dvh - 72px);
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: 12px 20px 16px;
+      padding: 12px 24px 16px;
       background: rgba(12, 12, 16, 0.98);
       border-bottom: 1px solid var(--stroke);
     }
@@ -307,15 +381,25 @@ const navLinks = [
       background: rgba(250, 250, 249, 0.98);
     }
   }
+
+  @media (max-width: 768px) {
+    #site-nav {
+      padding: 12px 20px;
+    }
+
+    :global(html.js) #site-nav[data-nav-open='true'] .nav-panel {
+      padding: 12px 20px 16px;
+    }
+  }
 </style>
 
 <script>
   const menuBtn = document.getElementById('nav-menu-toggle');
   const siteHeader = document.getElementById('site-nav');
   const menuLabel = menuBtn ? menuBtn.querySelector('.nav-menu-label') : null;
-  const mobileNav = window.matchMedia('(max-width: 768px)');
+  const mobileNav = window.matchMedia('(max-width: 900px)');
 
-  function setMenuOpen(open) {
+  function setMenuOpen(open: boolean) {
     if (!siteHeader || !menuBtn) return;
     const next = Boolean(open);
     siteHeader.dataset.navOpen = String(next);
@@ -338,7 +422,8 @@ const navLinks = [
     });
 
     document.addEventListener('click', (event) => {
-      if (siteHeader.dataset.navOpen === 'true' && !siteHeader.contains(event.target)) {
+      const target = event.target;
+      if (siteHeader.dataset.navOpen === 'true' && target instanceof Node && !siteHeader.contains(target)) {
         setMenuOpen(false);
       }
     });
@@ -380,14 +465,18 @@ const navLinks = [
   if (btn) {
     btn.addEventListener('click', () => {
       const isLight = html.classList.contains('light');
+      const nextTheme = isLight ? 'dark' : 'light';
       if (isLight) {
         html.classList.remove('light');
         html.classList.add('dark');
-        localStorage.setItem('zzdree-theme', 'dark');
       } else {
         html.classList.remove('dark');
         html.classList.add('light');
-        localStorage.setItem('zzdree-theme', 'light');
+      }
+      try {
+        localStorage.setItem('zzdree-theme', nextTheme);
+      } catch {
+        // Storage can be blocked in private contexts; DOM state still updates.
       }
       updateIcon();
     });

@@ -51,7 +51,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <script is:inline>
       (function () {
         document.documentElement.classList.add('js');
-        const stored = localStorage.getItem('zzdree-theme');
+        var stored = null;
+        try {
+          stored = localStorage.getItem('zzdree-theme');
+        } catch {
+          stored = null;
+        }
         if (stored === 'light') {
           document.documentElement.classList.remove('dark');
           document.documentElement.classList.add('light');

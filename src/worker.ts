@@ -18,6 +18,7 @@ export interface WorkerDependencies {
 }
 
 type AppKey = "banklycs" | "zzluxora" | "kinglight";
+type DownloadVariant = "installer" | "portable" | "database";
 
 interface ProxyTarget {
   prefix: string;
@@ -195,6 +196,45 @@ const APPS: Record<AppKey, AppConfig> = {
 
 function isAppKey(value: string): value is AppKey {
   return value === "banklycs" || value === "zzluxora" || value === "kinglight";
+}
+
+function parseDownloadVariant(
+  url: URL,
+  app: AppKey,
+  allowVariant: boolean,
+): { variant: DownloadVariant | null; invalid: boolean } {
+  const variants = url.searchParams.getAll("variant");
+  if (!allowVariant) {
+    return { variant: null, invalid: variants.length > 0 };
+  }
+  if (variants.length > 1) return { variant: null, invalid: true };
+  if (variants.length === 0) return { variant: null, invalid: false };
+
+  const raw = variants[0];
+  if (raw === "installer") return { variant: "installer", invalid: false };
+  if (raw === "portable" && app === "kinglight") return { variant: "portable", invalid: false };
+  if (raw === "database" && app === "banklycs") return { variant: "database", invalid: false };
+  return { variant: null, invalid: true };
+}
+
+function selectLatestAsset(
+  app: AppKey,
+  assets: ReleaseAsset[],
+  variant: DownloadVariant | null,
+): ReleaseAsset | undefined {
+  if (app === "banklycs") {
+    if (variant === "database") {
+      return assets.find((candidate) => isBankDatabaseName(candidate.name));
+    }
+    return assets.find((candidate) => BANK_INSTALLER.test(candidate.name));
+  }
+  if (app === "zzluxora") {
+    return assets.find((candidate) => ZZLUXORA_INSTALLER.test(candidate.name));
+  }
+  if (variant === "portable") {
+    return assets.find((candidate) => KINGLIGHT_PORTABLE.test(candidate.name));
+  }
+  return assets.find((candidate) => KINGLIGHT_INSTALLER.test(candidate.name));
 }
 
 function normalizeTag(value: string, app: AppKey): string | null | undefined {
@@ -969,6 +1009,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     assetName: string,
     requestedTag: string | null,
     githubToken?: string,
+    variant: DownloadVariant | null = null,
   ): Promise<Response> {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return problem(405, "method-not-allowed", "Method not allowed", "Use GET or HEAD.", url.pathname, {
@@ -977,7 +1018,8 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
       });
     }
 
-    if (!APPS[app].isAssetName(assetName)) {
+    const isLatestAlias = assetName === "latest";
+    if (!isLatestAlias && !APPS[app].isAssetName(assetName)) {
       log("warn", "asset_name_rejected", { app, path: "download" });
       return problem(400, "invalid-asset", "Invalid asset", "That asset name is not published through this route.", url.pathname, {
         method: request.method,
@@ -988,7 +1030,9 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     if ("response" in loaded) return loaded.response;
     const { release } = loaded;
 
-    const asset = release.assets.find((candidate) => candidate.name === assetName);
+    const asset = isLatestAlias
+      ? selectLatestAsset(app, release.assets, variant)
+      : release.assets.find((candidate) => candidate.name === assetName);
     if (!asset || asset.browserDownloadUrl !== expectedAssetUrl(app, release.tag, asset.name)) {
       log("warn", "asset_not_in_release", { app, tag: release.tag });
       return problem(
@@ -1333,9 +1377,14 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
 
         if (!isAppKey(appKey)) return env.ASSETS.fetch(request);
 
+        const allowVariant = route === "download" && remainder === "latest";
         const queryKeys = [...url.searchParams.keys()];
         const tags = url.searchParams.getAll("tag");
-        const queryInvalid = queryKeys.some((key) => key !== "tag") || tags.length > 1;
+        const variantParse = parseDownloadVariant(url, appKey, allowVariant);
+        const queryInvalid =
+          queryKeys.some((key) => key !== "tag" && !(allowVariant && key === "variant"))
+          || tags.length > 1
+          || variantParse.invalid;
         const tagInput = tags.length === 1 ? tags[0] : null;
         const requestedTag = tagInput === null ? null : normalizeTag(tagInput, appKey);
 
@@ -1345,7 +1394,9 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
             400,
             "invalid-query",
             "Invalid query",
-            `Only a single tag in the form ${APPS[appKey].tagExample} is accepted.`,
+            allowVariant
+              ? `Only a single tag in the form ${APPS[appKey].tagExample} and valid download variant are accepted.`
+              : `Only a single tag in the form ${APPS[appKey].tagExample} is accepted.`,
             pathname,
             {
               method: request.method,
@@ -1361,7 +1412,7 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
               method: request.method,
             });
           }
-          return handleDownload(request, url, appKey, remainder, requestedTag, env.GITHUB_TOKEN);
+          return handleDownload(request, url, appKey, remainder, requestedTag, env.GITHUB_TOKEN, variantParse.variant);
         }
 
         if (remainder !== undefined) {

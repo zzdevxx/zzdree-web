@@ -1405,3 +1405,96 @@ test('/in26/api/* forwards POST body, safe headers, Cookie, and rewrites Set-Coo
   assert.equal(calls[1].headers.get('cookie'), 'in26_session=tok123');
   assert.deepEqual(await meRes.json(), { user: 'admin' });
 });
+
+test('latest download alias resolves and streams matching default or variant assets', async () => {
+  const bankInstaller = INSTALLERS.banklycs;
+  const zzInstaller = INSTALLERS.zzluxora;
+  const klInstaller = INSTALLERS.kinglight;
+  const klPortable = 'Kinglight_0.2.0_x64-portable.zip';
+
+  const { worker, calls } = workerFor(async (url) => {
+    if (url === 'https://api.github.com/repos/zzdevxx/banklycs/releases/latest') {
+      return json(release('banklycs', 'v2.7', [
+        releaseAsset('banklycs', 'v2.7', DATABASE),
+        releaseAsset('banklycs', 'v2.7', bankInstaller),
+      ]));
+    }
+    if (url === `https://github.com/zzdevxx/banklycs/releases/download/v2.7/${bankInstaller}`) {
+      return new Response('BANKLYCS-LATEST', { status: 200, headers: ASSET_HEADERS });
+    }
+    if (url === `https://github.com/zzdevxx/banklycs/releases/download/v2.7/${DATABASE}`) {
+      return new Response('BANKLYCS-DB', { status: 200, headers: ASSET_HEADERS });
+    }
+    if (url === 'https://api.github.com/repos/zzdevxx/zzluxora/releases/latest') {
+      return json(release('zzluxora', 'v10.1', [
+        releaseAsset('zzluxora', 'v10.1', zzInstaller),
+      ]));
+    }
+    if (url === `https://github.com/zzdevxx/zzluxora/releases/download/v10.1/${zzInstaller}`) {
+      return new Response('ZZLUXORA-LATEST', { status: 200, headers: ASSET_HEADERS });
+    }
+    if (url === 'https://api.github.com/repos/zzdevxx/kinglight/releases/latest') {
+      return json(release('kinglight', 'v0.2.0', [
+        releaseAsset('kinglight', 'v0.2.0', klInstaller),
+        releaseAsset('kinglight', 'v0.2.0', klPortable),
+      ]));
+    }
+    if (url === `https://github.com/zzdevxx/kinglight/releases/download/v0.2.0/${klInstaller}`) {
+      return new Response('KINGLIGHT-SETUP', { status: 200, headers: ASSET_HEADERS });
+    }
+    if (url === `https://github.com/zzdevxx/kinglight/releases/download/v0.2.0/${klPortable}`) {
+      return new Response('KINGLIGHT-PORTABLE', { status: 200, headers: ASSET_HEADERS });
+    }
+    throw new Error(`Unexpected fetch ${url}`);
+  });
+
+  const bankRes = await worker.fetch(new Request(`${ORIGIN}/banklycs/download/latest`), env);
+  assert.equal(bankRes.status, 200);
+  assert.equal(bankRes.headers.get('content-disposition'), `attachment; filename="${bankInstaller}"`);
+  assert.equal(bankRes.headers.get('x-release-tag'), 'v2.7');
+  assert.equal(bankRes.headers.get('x-checksum-sha256'), digestFor(`v2.7:${bankInstaller}`));
+  assert.equal(bankRes.headers.get('cache-control'), 'public, max-age=60, must-revalidate');
+  assert.equal(await bankRes.text(), 'BANKLYCS-LATEST');
+
+  const bankDbRes = await worker.fetch(new Request(`${ORIGIN}/banklycs/download/latest?variant=database`), env);
+  assert.equal(bankDbRes.status, 200);
+  assert.equal(bankDbRes.headers.get('content-disposition'), `attachment; filename="${DATABASE}"`);
+  assert.equal(bankDbRes.headers.get('x-checksum-sha256'), digestFor(`v2.7:${DATABASE}`));
+  assert.equal(await bankDbRes.text(), 'BANKLYCS-DB');
+
+  const zzRes = await worker.fetch(new Request(`${ORIGIN}/zzluxora/download/latest`), env);
+  assert.equal(zzRes.status, 200);
+  assert.equal(zzRes.headers.get('content-disposition'), `attachment; filename="${zzInstaller}"`);
+  assert.equal(zzRes.headers.get('x-release-tag'), 'v10.1');
+  assert.equal(zzRes.headers.get('x-checksum-sha256'), digestFor(`v10.1:${zzInstaller}`));
+  assert.equal(await zzRes.text(), 'ZZLUXORA-LATEST');
+
+  const klSetupRes = await worker.fetch(new Request(`${ORIGIN}/kinglight/download/latest`), env);
+  assert.equal(klSetupRes.status, 200);
+  assert.equal(klSetupRes.headers.get('content-disposition'), `attachment; filename="${klInstaller}"`);
+  assert.equal(klSetupRes.headers.get('x-release-tag'), 'v0.2.0');
+  assert.equal(await klSetupRes.text(), 'KINGLIGHT-SETUP');
+
+  const klPortableRes = await worker.fetch(new Request(`${ORIGIN}/kinglight/download/latest?variant=portable`), env);
+  assert.equal(klPortableRes.status, 200);
+  assert.equal(klPortableRes.headers.get('content-disposition'), `attachment; filename="${klPortable}"`);
+  assert.equal(klPortableRes.headers.get('x-release-tag'), 'v0.2.0');
+  assert.equal(klPortableRes.headers.get('x-checksum-sha256'), digestFor(`v0.2.0:${klPortable}`));
+  assert.equal(await klPortableRes.text(), 'KINGLIGHT-PORTABLE');
+
+  // Verify invalid variant queries are rejected before hitting upstream
+  const prevCalls = calls.length;
+  for (const badUrl of [
+    `${ORIGIN}/banklycs/download/latest?variant=portable`,
+    `${ORIGIN}/zzluxora/download/latest?variant=database`,
+    `${ORIGIN}/kinglight/download/latest?variant=database`,
+    `${ORIGIN}/kinglight/download/latest?variant=unknown`,
+    `${ORIGIN}/banklycs/download/${bankInstaller}?variant=database`,
+    `${ORIGIN}/kinglight/sha256?variant=portable`,
+  ]) {
+    const badRes = await worker.fetch(new Request(badUrl), env);
+    assert.equal(badRes.status, 400, badUrl);
+    assert.equal((await problemDetails(badRes)).type, 'https://zzdree.my.id/problems/invalid-query');
+  }
+  assert.equal(calls.length, prevCalls);
+});
