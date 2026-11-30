@@ -105,6 +105,17 @@ const RELEASE_CACHE_TAG_HEADER = "x-zzdree-release-tag";
 const RELEASE_CACHE_CACHED_AT_HEADER = "x-zzdree-release-cached-at";
 const RELEASE_CACHE_TTL_HEADER = "x-zzdree-release-ttl";
 const MUTABLE_PORTAL_CACHE_CONTROL = "no-cache,max-age=0,must-revalidate";
+const IN26_UPSTREAM_ORIGIN = "https://in26-master.zzdree.workers.dev";
+const IN26_ALLOWED_METHODS = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]);
+const IN26_SAFE_REQUEST_HEADERS = [
+  "accept",
+  "accept-language",
+  "content-type",
+  "cookie",
+  "origin",
+  "referer",
+  "x-requested-with",
+] as const;
 const MUTABLE_PORTAL_MEDIA_TYPES = new Set([
   "text/html",
   "text/css",
@@ -112,6 +123,19 @@ const MUTABLE_PORTAL_MEDIA_TYPES = new Set([
   "text/javascript",
   "application/json",
 ]);
+
+function rewriteIn26SetCookie(cookie: string): string {
+  return cookie.replace(/;\s*path=\/(?=[;\s]|$)/gi, "; Path=/in26");
+}
+
+function getSetCookieHeaders(headers: Headers): string[] {
+  const withGetSetCookie = headers as Headers & { getSetCookie?: () => string[] };
+  if (typeof withGetSetCookie.getSetCookie === "function") {
+    return withGetSetCookie.getSetCookie();
+  }
+  const single = headers.get("set-cookie");
+  return single ? [single] : [];
+}
 
 function isMutablePortalContent(contentType: string): boolean {
   const mediaType = contentType.split(";", 1)[0].trim().toLowerCase();
@@ -1179,12 +1203,125 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     });
   }
 
+  async function proxyIn26(request: Request, url: URL): Promise<Response> {
+    if (!IN26_ALLOWED_METHODS.has(request.method)) {
+      return problem(405, "method-not-allowed", "Method not allowed", "Use GET, HEAD, POST, PUT, PATCH, DELETE, or OPTIONS.", url.pathname, {
+        method: request.method,
+        headers: { allow: "GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS" },
+      });
+    }
+
+    const strippedPath = url.pathname.slice("/in26/".length).replace(/^\/+/, "");
+    const isAssetRoute = strippedPath.startsWith("assets/");
+    const upstreamUrl = `${IN26_UPSTREAM_ORIGIN}/${strippedPath}${url.search}`;
+
+    const headers = new Headers();
+    for (const name of IN26_SAFE_REQUEST_HEADERS) {
+      const value = request.headers.get(name);
+      if (value !== null) headers.set(name, value);
+    }
+    if (isAssetRoute) {
+      const ifNoneMatch = request.headers.get("if-none-match");
+      if (ifNoneMatch !== null) headers.set("if-none-match", ifNoneMatch);
+      const ifModifiedSince = request.headers.get("if-modified-since");
+      if (ifModifiedSince !== null) headers.set("if-modified-since", ifModifiedSince);
+    }
+    headers.delete("accept-encoding");
+    if (!isAssetRoute) {
+      headers.delete("if-none-match");
+      headers.delete("if-modified-since");
+    }
+    headers.set("user-agent", "zzdree-edge-proxy/1.0 (+https://zzdree.my.id)");
+
+    const hasBody = request.method !== "GET" && request.method !== "HEAD" && request.body !== null;
+    let upstreamResponse: Response;
+    try {
+      upstreamResponse = await fetchImpl(upstreamUrl, {
+        method: request.method,
+        headers,
+        body: hasBody ? request.body : undefined,
+        redirect: "manual",
+      });
+    } catch (error) {
+      log("error", "in26_transport_failed", {
+        app: "/in26/",
+        path: url.pathname,
+        reason: error instanceof Error ? error.name : "UnknownError",
+      });
+      return problem(
+        502,
+        "upstream-unavailable",
+        "IN26 portal unavailable",
+        "The IN26 Master portal could not be reached.",
+        url.pathname,
+        { method: request.method },
+      );
+    }
+
+    const outHeaders = new Headers();
+    for (const headerName of ["content-type", "cache-control", "etag", "last-modified", "vary", "allow"]) {
+      const value = upstreamResponse.headers.get(headerName);
+      if (value !== null) outHeaders.set(headerName, value);
+    }
+
+    if (upstreamResponse.status >= 300 && upstreamResponse.status < 400) {
+      const location = upstreamResponse.headers.get("location");
+      if (location !== null) {
+        const rewrittenLocation = location.startsWith("/") && !location.startsWith("//") && location !== "/in26" && !location.startsWith("/in26/")
+          ? `/in26${location}`
+          : location;
+        outHeaders.set("location", rewrittenLocation);
+      }
+    }
+
+    for (const cookie of getSetCookieHeaders(upstreamResponse.headers)) {
+      outHeaders.append("set-cookie", rewriteIn26SetCookie(cookie));
+    }
+
+    const contentType = outHeaders.get("content-type") ?? "";
+    const isHtmlResponse = contentType.toLowerCase().includes("text/html");
+    const isApiRoute = strippedPath === "api" || strippedPath.startsWith("api/");
+
+    if (isHtmlResponse || isApiRoute) {
+      outHeaders.set("cache-control", MUTABLE_PORTAL_CACHE_CONTROL);
+      outHeaders.set("cdn-cache-control", "no-cache");
+    }
+    outHeaders.set("x-proxied-via", "zzdree.my.id");
+
+    if (upstreamResponse.status === 200 && isHtmlResponse) {
+      outHeaders.delete("content-length");
+      outHeaders.delete("content-encoding");
+      if (request.method === "HEAD") {
+        return new Response(null, {
+          status: upstreamResponse.status,
+          statusText: upstreamResponse.statusText,
+          headers: outHeaders,
+        });
+      }
+      const html = await upstreamResponse.text();
+      const rewrittenHtml = html
+        .replaceAll('src="/assets/', 'src="/in26/assets/')
+        .replaceAll('href="/assets/', 'href="/in26/assets/');
+      return new Response(rewrittenHtml, {
+        status: upstreamResponse.status,
+        statusText: upstreamResponse.statusText,
+        headers: outHeaders,
+      });
+    }
+
+    return new Response(request.method === "HEAD" ? null : upstreamResponse.body, {
+      status: upstreamResponse.status,
+      statusText: upstreamResponse.statusText,
+      headers: outHeaders,
+    });
+  }
+
   return {
     async fetch(request: Request, env: Env): Promise<Response> {
       const url = new URL(request.url);
       const pathname = url.pathname;
 
-      if (pathname === "/banklycs" || pathname === "/zzluxora" || pathname === "/kinglight") {
+      if (pathname === "/banklycs" || pathname === "/zzluxora" || pathname === "/kinglight" || pathname === "/in26") {
         return Response.redirect(`${url.origin}${pathname}/${url.search}`, 308);
       }
 
@@ -1235,6 +1372,10 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
           });
         }
         return handleChecksum(request, url, appKey, requestedTag, env.GITHUB_TOKEN);
+      }
+
+      if (pathname.startsWith("/in26/")) {
+        return proxyIn26(request, url);
       }
 
       for (const target of PROXY_TARGETS) {

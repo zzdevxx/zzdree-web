@@ -318,13 +318,17 @@ export const PROJECTS: ProjectEntry[] = [
     status: 'live',
     statusLabel: 'LIVE',
     leadTag: 'React 19 + Hono',
-    tags: ['Vite 8', 'Cloudflare D1', 'TanStack Table', 'PBKDF2 Auth'],
+    tags: ['Vite 8', 'Cloudflare D1', 'Hono 4', 'PBKDF2 Auth'],
     summary:
       'Multi-division event equipment logistics application tracking procurement, vendor pickups, storage, and return audits across six UKK UNNES 2026 committee teams with append-only history.',
     architectureNotes: [
       'Hono 4 API backed by Cloudflare D1 with browser-side PBKDF2-SHA256 600k-iteration password stretching to stay well within worker CPU limits.',
     ],
-    liveUrl: 'https://in26-master.zzdree.workers.dev/',
+    liveUrl: '/in26/',
+    liveLabel: 'Open /in26/',
+    relatedLinks: [
+      { label: 'Direct Workers URL', href: 'https://in26-master.zzdree.workers.dev/', external: true },
+    ],
   },
   {
     slug: 'ip26-production',

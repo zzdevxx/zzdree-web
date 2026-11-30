@@ -117,3 +117,12 @@ test('Kinglight portal is included in the edge proxy and public portal registry'
   assert.match(projects, /liveUrl: '\/kinglight\/'/);
   assert.match(projects, /const PORTAL_SLUGS = \['banklycs-download', 'zzluxora-download', 'kinglight-download'\]/);
 });
+
+test('/in26 proxy routes are wired in wrangler and worker', () => {
+  assert.match(wranglerConfig, /\/in26/);
+  assert.match(wranglerConfig, /\/in26\/\*/);
+  const worker = read('src/worker.ts');
+  assert.match(worker, /pathname === "\/in26"/);
+  assert.match(worker, /pathname\.startsWith\("\/in26\/"\)/);
+  assert.match(worker, /https:\/\/in26-master\.zzdree\.workers\.dev/);
+});

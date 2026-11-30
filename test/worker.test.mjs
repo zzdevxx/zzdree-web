@@ -1286,3 +1286,122 @@ test('kinglight checksum and download endpoints support semver tags and portable
   const badTag = await worker.fetch(new Request(`${ORIGIN}/kinglight/sha256?tag=v0.2`), env);
   assert.equal(badTag.status, 400);
 });
+
+test('/in26 redirects to /in26/ and reverse-proxies HTML with rewritten /assets/ paths', async () => {
+  const { worker, calls } = workerFor(async (url) => {
+    if (url === 'https://in26-master.zzdree.workers.dev/') {
+      return new Response(
+        '<!doctype html><html><head><link rel="stylesheet" href="/assets/index-abc.css"></head><body><script type="module" src="/assets/index-abc.js"></script></body></html>',
+        {
+          status: 200,
+          headers: {
+            'content-type': 'text/html; charset=utf-8',
+            'content-length': '155',
+            'content-encoding': 'gzip',
+            'cache-control': 'public, max-age=600',
+          },
+        },
+      );
+    }
+    if (url === 'https://in26-master.zzdree.workers.dev/login') {
+      return new Response(null, {
+        status: 302,
+        headers: { location: '/auth' },
+      });
+    }
+    throw new Error(`Unexpected fetch ${url}`);
+  });
+
+  const redirect = await worker.fetch(new Request(`${ORIGIN}/in26?view=all`), env);
+  assert.equal(redirect.status, 308);
+  assert.equal(redirect.headers.get('location'), `${ORIGIN}/in26/?view=all`);
+
+  const htmlRes = await worker.fetch(new Request(`${ORIGIN}/in26/`, {
+    headers: {
+      accept: 'text/html',
+      'accept-encoding': 'gzip, br',
+      'if-none-match': '"stale"',
+      'if-modified-since': 'Wed, 25 Nov 2026 00:00:00 GMT',
+    },
+  }), env);
+  assert.equal(htmlRes.status, 200);
+  assert.equal(htmlRes.headers.get('x-proxied-via'), 'zzdree.my.id');
+  assert.equal(htmlRes.headers.get('cache-control'), MUTABLE_PORTAL_CACHE);
+  assert.equal(htmlRes.headers.get('content-length'), null);
+  assert.equal(htmlRes.headers.get('content-encoding'), null);
+  const htmlBody = await htmlRes.text();
+  assert.match(htmlBody, /href="\/in26\/assets\/index-abc\.css"/);
+  assert.match(htmlBody, /src="\/in26\/assets\/index-abc\.js"/);
+
+  assert.equal(calls[0].url, 'https://in26-master.zzdree.workers.dev/');
+  assert.equal(calls[0].headers.get('accept-encoding'), null);
+  assert.equal(calls[0].headers.get('if-none-match'), null);
+  assert.equal(calls[0].headers.get('if-modified-since'), null);
+
+  const redirectUpstream = await worker.fetch(new Request(`${ORIGIN}/in26/login`), env);
+  assert.equal(redirectUpstream.status, 302);
+  assert.equal(redirectUpstream.headers.get('location'), '/in26/auth');
+  assert.equal(redirectUpstream.headers.get('x-proxied-via'), 'zzdree.my.id');
+});
+
+test('/in26/api/* forwards POST body, safe headers, Cookie, and rewrites Set-Cookie Path=/', async () => {
+  const receivedBodies = [];
+  const { worker, calls } = workerFor(async (url, init = {}) => {
+    if (url === 'https://in26-master.zzdree.workers.dev/api/auth/login') {
+      const bodyText = init.body ? await new Response(init.body).text() : '';
+      receivedBodies.push(bodyText);
+      const headers = new Headers({
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'public, max-age=300',
+      });
+      headers.append('set-cookie', 'in26_session=tok123; Path=/; HttpOnly; SameSite=Lax');
+      headers.append('set-cookie', 'in26_csrf=xyz; path=/');
+      return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+    }
+    if (url === 'https://in26-master.zzdree.workers.dev/api/me') {
+      return new Response(JSON.stringify({ user: 'admin' }), {
+        status: 200,
+        headers: { 'content-type': 'application/json; charset=utf-8' },
+      });
+    }
+    throw new Error(`Unexpected fetch ${url}`);
+  });
+
+  const payload = JSON.stringify({ username: 'admin', hash: 'abc' });
+  const loginRes = await worker.fetch(new Request(`${ORIGIN}/in26/api/auth/login`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      accept: 'application/json',
+      origin: 'https://zzdree.my.id',
+      'x-requested-with': 'XMLHttpRequest',
+    },
+    body: payload,
+  }), env);
+
+  assert.equal(loginRes.status, 200);
+  assert.equal(loginRes.headers.get('x-proxied-via'), 'zzdree.my.id');
+  assert.equal(loginRes.headers.get('cache-control'), MUTABLE_PORTAL_CACHE);
+  assert.deepEqual(receivedBodies, [payload]);
+  assert.equal(calls[0].init.method, 'POST');
+  assert.equal(calls[0].headers.get('content-type'), 'application/json');
+  assert.equal(calls[0].headers.get('origin'), 'https://zzdree.my.id');
+  assert.equal(calls[0].headers.get('x-requested-with'), 'XMLHttpRequest');
+
+  const cookies = loginRes.headers.getSetCookie();
+  assert.deepEqual(cookies, [
+    'in26_session=tok123; Path=/in26; HttpOnly; SameSite=Lax',
+    'in26_csrf=xyz; Path=/in26',
+  ]);
+  assert.deepEqual(await loginRes.json(), { ok: true });
+
+  const meRes = await worker.fetch(new Request(`${ORIGIN}/in26/api/me`, {
+    method: 'GET',
+    headers: { cookie: 'in26_session=tok123' },
+  }), env);
+  assert.equal(meRes.status, 200);
+  assert.equal(meRes.headers.get('cache-control'), MUTABLE_PORTAL_CACHE);
+  assert.equal(calls[1].url, 'https://in26-master.zzdree.workers.dev/api/me');
+  assert.equal(calls[1].headers.get('cookie'), 'in26_session=tok123');
+  assert.deepEqual(await meRes.json(), { user: 'admin' });
+});

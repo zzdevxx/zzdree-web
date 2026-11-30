@@ -23,9 +23,9 @@ const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
   <main id="main" class="detail-shell">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/home">Home</a>
-      <span>/</span>
+      <span aria-hidden="true">/</span>
       <a href="/home#projects">Projects</a>
-      <span>/</span>
+      <span aria-hidden="true">/</span>
       <span>{project.slug}</span>
     </nav>
 
@@ -117,9 +117,11 @@ const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
   <footer class="sub-footer">
     <span>zzdree.my.id</span>
     <nav class="footer-legal" aria-label="Legal and Portals">
+      <a href="/home">Home</a>
       <a href="/banklycs/">/banklycs/</a>
       <a href="/zzluxora/">/zzluxora/</a>
       <a href="/kinglight/">/kinglight/</a>
+      <a href="/in26/">/in26/</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
       <a href="/data-deletion">Data Deletion</a>

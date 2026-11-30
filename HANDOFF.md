@@ -1,21 +1,22 @@
 # HANDOFF.md - zzdree-web
 
-## Snapshot aktif 2026-11-26
+## Snapshot aktif 2026-11-30
 
 - Hub production memakai Astro 7 static output dan `npm run deploy` (`astro build && wrangler deploy --config wrangler.jsonc`). Build terbaru menghasilkan **34 halaman** dan upload tetap berasal dari `dist/client`.
-- Worker terbaru sebelum perubahan ini: `a3ee4396-7034-4597-b3a1-6bb40df75672` (menggantikan `5dcea07f-2b82-4299-99c2-c75f9322bb27`). Perubahan route ini belum dideploy.
+- Commit `694efad` sudah dideploy ke production sebelumnya. Perubahan lokal terbaru (`/in26/` reverse proxy, registry `in26-master`, aksesibilitas & pembersihan CSS) masih di working tree (belum dideploy maupun di-commit).
 - Route publik setelah perubahan lokal:
   - `/home` menjadi home kanonik.
   - `/` mengirim redirect permanen **301 ke `/home`** melalui konfigurasi Astro dan `dist/client/_redirects`.
-  - `/kinglight/` menjadi proxy portal Kinglight production, selain `/banklycs/` dan `/zzluxora/`.
+  - `/kinglight/` menjadi proxy portal Kinglight production.
+  - `/in26` mengirim redirect **308 ke `/in26/`**, dan `/in26/*` di-reverse-proxy via `proxyIn26()` ke `https://in26-master.zzdree.workers.dev/` (termasuk forwarding method/body API, rewriting `Set-Cookie Path=/` ke `Path=/in26`, rewriting HTML `/assets/` ke `/in26/assets/`, dan `cache-control: no-cache,max-age=0,must-revalidate` pada HTML & `/in26/api/*`).
   - `/aboutme` redirect trailing slash **307 ke `/aboutme/`**, lalu halaman profil publik mengembalikan **200**.
   - `/banklycs/` dan `/zzluxora/` tetap proxy portal production, keduanya mengembalikan **200**.
-- `src/pages/aboutme.astro` dibuat sebagai halaman profil mandiri dengan identitas profesional Andreas Restuawanta Christwara, lokasi Semarang, handle publik `@zzdevxx` dan `@zzdree_`, fokus stage systems/cloud edge/research, tiga proyek terpilih, tautan GitHub/GitLab/Codeberg/Instagram/Threads, kontak resmi, serta atribusi sumber publik. Alias `andreasr35` tidak dipublikasikan karena tidak terverifikasi dari sumber publik yang diperiksa.
-- `Navbar.astro` sekarang memiliki navigasi `Home`, `Projects`, `About`, `Socials`, dan `Contact`; `About` menuju `/aboutme`, bukan lagi `/#about`.
-- `src/pages/llms.txt.ts` sekarang mencantumkan root redirect, canonical `/home`, `/aboutme`, tiga portal, dan ringkasan fakta profil publik. Daftar proyek tetap dihasilkan dari `src/data/projects.ts`.
+- `src/pages/aboutme.astro` dibuat sebagai halaman profil mandiri dengan identitas profesional Andreas Restuawanta Christwara, lokasi Semarang, handle publik `@zzdevxx` dan `@zzdree_`, fokus stage systems/cloud edge/research, tiga proyek terpilih, tautan GitHub/GitLab/Codeberg/Instagram/Threads, kontak resmi, tautan footer legal lengkap (`Privacy`, `Terms`, `Data Deletion`), serta atribusi sumber publik. Alias `andreasr35` tidak dipublikasikan karena tidak terverifikasi dari sumber publik yang diperiksa.
+- `Navbar.astro` memiliki navigasi `Home`, `Projects`, `About`, `Socials`, dan `Contact` (`About` menuju `/aboutme`), serta `type="button"` pada `#theme-toggle`.
+- `src/pages/llms.txt.ts` mencantumkan root redirect, canonical `/home`, `/aboutme`, portal `/banklycs/`, `/zzluxora/`, `/kinglight/`, dan `/in26/`, serta ringkasan fakta profil publik. Daftar proyek tetap dihasilkan dari `src/data/projects.ts`.
 - Sumber fakta profil yang dipakai: [GitHub `@zzdevxx`](https://github.com/zzdevxx), [GitLab `@zzdevxx`](https://gitlab.com/zzdevxx), [Codeberg `@zzdevxx`](https://codeberg.org/zzdevxx), dan `https://zzdree.my.id/llms.txt`. Tidak ada follower count, alamat, email pribadi, atau data privat yang dipublikasikan.
-- Verifikasi lokal terbaru: `npm test` **32/32 PASS**, `npm run build` **34 halaman PASS**, `dist/client/_redirects` berisi `/ -> /home 301`, dan `git diff --check` harus dijalankan sebelum commit.
-- Smoke production belum dijalankan untuk perubahan ini. Setelah deploy, verifikasi `/` **301 -> `/home`**, `/home` **200**, `/aboutme` **307 -> 200 `/aboutme/`**, `/banklycs/` **200**, `/zzluxora/` **200**, `/kinglight/` **200**, dan `/llms.txt` **200**.
+- Verifikasi lokal terbaru: `npm test` **36/36 PASS**, `npm run build` **34 halaman PASS**, `dist/client/_redirects` berisi `/ -> /home 301`, dan `git diff --check` bersih.
+- Smoke production belum dijalankan untuk perubahan lokal ini. Setelah deploy, verifikasi `/` **301 -> `/home`**, `/home` **200**, `/aboutme` **307 -> 200 `/aboutme/`**, `/banklycs/` **200**, `/zzluxora/` **200**, `/kinglight/` **200**, `/in26/` **200**, dan `/llms.txt` **200**.
 - Batas audit UI tetap: uji produksi sebelumnya menggunakan Chromium; belum merupakan penetration test, uji Android fisik, axe/WCAG penuh, load test, atau sertifikasi cross-browser.
 - Root workspace `D:\ANDREAS\HANDOFF.md` telah dihapus sesuai permintaan pemilik. Status lanjutan disimpan di handoff repo ini, `D:\ANDREAS\README.md`, dan agent-memory.
 
