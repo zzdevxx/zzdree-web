@@ -286,13 +286,13 @@ const stackCategories = [
             id="project-search"
             type="search"
             class="console-input"
-            placeholder="Cari project, stack, kategori..."
-            aria-label="Cari project"
+            placeholder="Search projects, stack, category..."
+            aria-label="Search projects"
             autocomplete="off"
           />
         </div>
 
-        <div class="filter-tabs" id="filter-container" role="tablist" aria-label="Filter kategori project">
+        <div class="filter-tabs" id="filter-container" role="tablist" aria-label="Filter project category">
           <button id="filter-all" class="tab-btn active" data-filter="all" role="tab" aria-selected="true" aria-controls="projects-grid" tabindex="0">All ({CATEGORY_COUNTS.all})</button>
           <button id="filter-web" class="tab-btn" data-filter="web" role="tab" aria-selected="false" aria-controls="projects-grid" tabindex="-1">Web ({CATEGORY_COUNTS.web})</button>
           <button id="filter-hardware" class="tab-btn" data-filter="hardware" role="tab" aria-selected="false" aria-controls="projects-grid" tabindex="-1">Hardware ({CATEGORY_COUNTS.hardware})</button>
@@ -369,7 +369,7 @@ const stackCategories = [
       <p class="sr-only" id="projects-status" role="status" aria-live="polite" aria-atomic="true"></p>
 
       <p class="projects-empty" id="projects-empty" hidden>
-        Tidak ada project yang cocok.
+        No matching projects found.
       </p>
     </section>
 
