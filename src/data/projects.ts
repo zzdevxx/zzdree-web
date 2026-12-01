@@ -273,7 +273,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Custom operational dashboards for pastoral announcements, multimedia rosters, and public prayer requests.',
     ],
     liveUrl: 'https://giadeliksari.my.id/',
-    repoUrl: 'https://github.com/zzdevxx/gia-deliksari-web',
   },
   {
     slug: 'erase-drop',
@@ -471,11 +470,10 @@ export const PROJECTS: ProjectEntry[] = [
     leadTag: 'LiveKit WebRTC',
     tags: ['Next.js', 'Supabase Realtime', 'Audio Broadcast', 'Tailwind CSS'],
     summary:
-      'Sub-500ms LiveKit WebRTC morning audio broadcast platform with synchronized congregation prayer wall and broadcaster studio controls (public Vercel preview currently offline).',
+      'Sub-500ms LiveKit WebRTC morning audio broadcast platform with synchronized congregation prayer wall and broadcaster studio controls (preview deployment currently offline).',
     architectureNotes: [
       'Low-latency LiveKit audio rooms paired with Supabase Postgres Realtime reactions and operator PIN gate.',
     ],
-    repoUrl: 'https://github.com/zzdevxx/suara-fajar-deliksari',
   },
   {
     slug: 'zzdree-web',
