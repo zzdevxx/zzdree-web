@@ -547,24 +547,6 @@ export const PROJECTS: ProjectEntry[] = [
     relatedLinks: [{ label: `Current ZZLUXORA ${RELEASES.zzluxora.version}`, href: '/projects/zzluxora' }],
   },
   {
-    slug: 'zzluxora-v8.5',
-    title: 'ZZLUXORA v8.5 (Archive)',
-    subtitle: 'Stage Lighting Iteration (Fixture & Emotion Calibration)',
-    category: 'hardware',
-    status: 'archived',
-    statusLabel: 'ARCHIVED',
-    archived: true,
-    leadTag: 'Python / Qt',
-    tags: ['MIR Calibration', 'DMX Mapping', 'Superseded by v10.0'],
-    summary:
-      'Intermediate calibration milestone refining worship music mood boundaries prior to v9/v10 architectural consolidation.',
-    architectureNotes: [
-      'Preserved read-only as research lineage milestone.',
-    ],
-    repoUrl: 'https://github.com/zzdevxx/zzluxora-v8.5',
-    relatedLinks: [{ label: `Current ZZLUXORA ${RELEASES.zzluxora.version}`, href: '/projects/zzluxora' }],
-  },
-  {
     slug: 'zzluxora-v8',
     title: 'ZZLUXORA v8 (Archive)',
     subtitle: 'Stage Lighting Iteration (Multi-Fixture Patch & UI)',
