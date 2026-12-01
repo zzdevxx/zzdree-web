@@ -1,5 +1,12 @@
 # zzdree.my.id - Personal Portfolio & Systems Hub
 
+[![Live](https://img.shields.io/badge/live-zzdree.my.id-FF6200?style=flat-square)](https://zzdree.my.id)
+[![Fallback](https://img.shields.io/badge/fallback-workers.dev-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://zzdree-web.zzdree.workers.dev)
+[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-edge_proxy-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/license-MIT-success?style=flat-square)](LICENSE)
+
 Personal landing page and digital hub for **Andreas Restuawanta Christwara** (`zzdree`), a computer engineer, stage lighting architect (ZZLUXORA v10.1), fullstack developer, and multimedia specialist based in Semarang, Indonesia.
 
 - **Primary Domain:** [https://zzdree.my.id](https://zzdree.my.id) (Cloudflare SSL Active)
@@ -57,6 +64,7 @@ Selected registry entries:
 - **GIA Deliksari Web** - Production church portal at [giadeliksari.my.id](https://giadeliksari.my.id) with Next.js 16 and Cloudflare D1.
 - **Jelajah Rembang** - Bilingual civic and tourism portal for Rembang Regency with Astro 7 and Cloudflare Workers.
 - **ESP32 Art-Net DMX** - Firmware bridging Art-Net 4 UDP to RS-485 DMX512.
+- **in26-master** - Inventory and procurement system for the UKK UNNES 2026 Christmas committee, React 19 + Hono on Cloudflare D1.
 
 ---
 
