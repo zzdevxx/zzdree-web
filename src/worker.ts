@@ -90,7 +90,7 @@ const PROXY_TARGETS: ProxyTarget[] = [
 const PROBLEM_BASE = "https://zzdree.my.id/problems/";
 const DIGEST_PATTERN = /^sha256:([0-9a-f]{64})$/;
 const PLAIN_DIGEST_PATTERN = /^[0-9a-f]{64}$/;
-const TAG_PATTERN = /^v?\d+\.\d+$/;
+const TAG_PATTERN = /^v?\d+\.\d+(?:\.\d+)?$/;
 const SEMVER_TAG_PATTERN = /^v?\d+\.\d+\.\d+$/;
 const BANK_INSTALLER = /^Banklycs-Setup-\d+\.\d+\.\d+\.exe$/;
 const ZZLUXORA_INSTALLER = /^ZZLUXORA-Setup-\d+\.\d+\.\d+\.exe$/;
@@ -171,7 +171,7 @@ const APPS: Record<AppKey, AppConfig> = {
   banklycs: {
     repo: "banklycs",
     tagPattern: TAG_PATTERN,
-    tagExample: "v2.7",
+    tagExample: "v3.9.0",
     installer: BANK_INSTALLER,
     isAssetName: (name) => BANK_INSTALLER.test(name) || isBankDatabaseName(name),
     isDefaultAsset: (name) => isBankDatabaseName(name),

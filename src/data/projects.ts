@@ -29,9 +29,9 @@ export interface ProjectEntry {
 
 export const RELEASES = {
   banklycs: {
-    version: 'v2.7',
-    tag: 'v2.7',
-    installer: 'Banklycs-Setup-2.7.0.exe',
+    version: 'v3.9.0',
+    tag: 'v3.9.0',
+    installer: 'Banklycs-Setup-3.9.0.exe',
   },
   zzluxora: {
     version: 'v10.1',
@@ -39,8 +39,8 @@ export const RELEASES = {
     installer: 'ZZLUXORA-Setup-10.1.0.exe',
   },
   kinglight: {
-    version: 'v0.2.0',
-    tag: 'v0.2.0',
+    version: 'v0.6.0',
+    tag: 'v0.6.0',
   },
 } as const;
 
@@ -90,7 +90,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Windows tooling that builds ProPresenter 7 set files from a 54,204-song SQLite catalog. Lyrics are searched offline, selected in a WebView2 deck, and written into a .pro file for ProPresenter.',
     architectureNotes: [
       'Local .NET 10 host and WebView2 interface read the SQLite FTS5 catalog and export ProPresenter-compatible .pro sets.',
-      'SQLite FTS5 catalog (106 MiB database) verified with SHA-256 manifest parity across app and download portal.',
+      'SQLite FTS5 catalog (140 MB database, 146,845,696 bytes) verified with SHA-256 manifest parity across app and download portal.',
       'Per-user Inno Setup installer distributed alongside standalone catalog manifest updates.',
     ],
     liveUrl: '/banklycs/',
@@ -115,7 +115,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Desktop lighting console simulator with a stage beam preview, Shape playback controls, fixture output views, and optional Art-Net output for physical lighting systems.',
     architectureNotes: [
       'Tauri 2 desktop shell combines a React and TypeScript interface with a Rust native layer.',
-      'The verified v0.2.0 portal distributes Windows x64 installer and portable artifacts from GitHub Releases.',
+      `The verified ${RELEASES.kinglight.version} portal distributes Windows x64 installer and portable artifacts from GitHub Releases.`,
     ],
     liveUrl: '/kinglight/',
     liveLabel: 'Download Portal',

@@ -352,7 +352,7 @@ test('invalid app, path, method, and query never reach an upstream', async () =>
     `${ORIGIN}/banklycs/download/evil.exe`,
     `${ORIGIN}/banklycs/download/Banklycs-Setup-2.7.0.exe%2Fbad`,
     `${ORIGIN}/zzluxora/download/Banklycs-Setup-2.7.0.exe`,
-    `${ORIGIN}/banklycs/download/Banklycs-Setup-2.7.0.exe?tag=v2.7.0`,
+    `${ORIGIN}/banklycs/download/Banklycs-Setup-2.7.0.exe?tag=v2.7.0.1`,
     `${ORIGIN}/banklycs/download/Banklycs-Setup-2.7.0.exe?tag=v2.7&repo=evil`,
     `${ORIGIN}/banklycs/download/Banklycs-Setup-2.7.0.exe?tag=..%2Fv2.7`,
     `${ORIGIN}/banklycs/sha256?tag=v2.7&url=https://evil.example`,
@@ -455,6 +455,24 @@ test('exact published asset streams with canonical headers and no user credentia
   assert.equal(calls[1].init.method, 'GET');
   assert.equal(calls[1].headers.get('cookie'), null);
   assert.equal(calls[1].headers.get('authorization'), null);
+});
+
+test('banklycs three-part release tag resolves download', async () => {
+  const installer = 'Banklycs-Setup-3.9.0.exe';
+  const published = release('banklycs', 'v3.9.0', [releaseAsset('banklycs', 'v3.9.0', installer)]);
+  const binary = streamResponse(['BANKLYCS-3.9.0']);
+  const { worker, calls } = workerFor(async (url) => {
+    if (url === 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v3.9.0') return json(published);
+    if (url === `https://github.com/zzdevxx/banklycs/releases/download/v3.9.0/${installer}`) return binary.response;
+    throw new Error(`Unexpected fetch ${url}`);
+  });
+
+  const response = await worker.fetch(new Request(`${ORIGIN}/banklycs/download/${installer}?tag=v3.9.0`), env);
+
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('x-release-tag'), 'v3.9.0');
+  assert.equal(response.headers.get('x-checksum-sha256'), digestFor(`v3.9.0:${installer}`));
+  assert.equal(calls[0].url, 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v3.9.0');
 });
 
 test('exact tag 404 and unpublished asset do not fall back to latest', async () => {
