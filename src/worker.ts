@@ -106,6 +106,17 @@ const RELEASE_CACHE_TAG_HEADER = "x-zzdree-release-tag";
 const RELEASE_CACHE_CACHED_AT_HEADER = "x-zzdree-release-cached-at";
 const RELEASE_CACHE_TTL_HEADER = "x-zzdree-release-ttl";
 const MUTABLE_PORTAL_CACHE_CONTROL = "no-cache,max-age=0,must-revalidate";
+const MENFESS_UPSTREAM_ORIGIN = "https://in26-menfess.zzdree.workers.dev";
+const MENFESS_ALLOWED_METHODS = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]);
+const MENFESS_SAFE_REQUEST_HEADERS = [
+  "accept",
+  "accept-language",
+  "content-type",
+  "cookie",
+  "origin",
+  "referer",
+  "x-requested-with",
+] as const;
 const IN26_UPSTREAM_ORIGIN = "https://in26-master.zzdree.workers.dev";
 const IN26_ALLOWED_METHODS = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]);
 const IN26_SAFE_REQUEST_HEADERS = [
@@ -127,6 +138,10 @@ const MUTABLE_PORTAL_MEDIA_TYPES = new Set([
 
 function rewriteIn26SetCookie(cookie: string): string {
   return cookie.replace(/;\s*path=\/(?=[;\s]|$)/gi, "; Path=/in26");
+}
+
+function rewriteMenfessSetCookie(cookie: string): string {
+  return cookie.replace(/;\s*path=\/(?=[;\s]|$)/gi, "; Path=/menfess");
 }
 
 function getSetCookieHeaders(headers: Headers): string[] {
@@ -1360,6 +1375,100 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
     });
   }
 
+  async function proxyMenfess(request: Request, url: URL): Promise<Response> {
+    if (!MENFESS_ALLOWED_METHODS.has(request.method)) {
+      return problem(405, "method-not-allowed", "Method not allowed", "Use GET, HEAD, POST, PUT, PATCH, DELETE, or OPTIONS.", url.pathname, {
+        method: request.method,
+        headers: { allow: "GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS" },
+      });
+    }
+
+    // The menfess worker is built with basePath=/menfess, so the full
+    // /menfess-prefixed path is forwarded upstream unchanged.
+    const strippedPath = url.pathname.slice("/menfess".length);
+    const isAssetRoute = strippedPath.startsWith("/_next/");
+    const upstreamUrl = `${MENFESS_UPSTREAM_ORIGIN}${url.pathname}${url.search}`;
+
+    const headers = new Headers();
+    for (const name of MENFESS_SAFE_REQUEST_HEADERS) {
+      const value = request.headers.get(name);
+      if (value !== null) headers.set(name, value);
+    }
+    if (isAssetRoute) {
+      const ifNoneMatch = request.headers.get("if-none-match");
+      if (ifNoneMatch !== null) headers.set("if-none-match", ifNoneMatch);
+      const ifModifiedSince = request.headers.get("if-modified-since");
+      if (ifModifiedSince !== null) headers.set("if-modified-since", ifModifiedSince);
+    }
+    headers.delete("accept-encoding");
+    if (!isAssetRoute) {
+      headers.delete("if-none-match");
+      headers.delete("if-modified-since");
+    }
+    headers.set("user-agent", "zzdree-edge-proxy/1.0 (+https://zzdree.my.id)");
+
+    const hasBody = request.method !== "GET" && request.method !== "HEAD" && request.body !== null;
+    let upstreamResponse: Response;
+    try {
+      upstreamResponse = await fetchImpl(upstreamUrl, {
+        method: request.method,
+        headers,
+        body: hasBody ? request.body : undefined,
+        redirect: "manual",
+      });
+    } catch (error) {
+      log("error", "menfess_transport_failed", {
+        app: "/menfess/",
+        path: url.pathname,
+        reason: error instanceof Error ? error.name : "UnknownError",
+      });
+      return problem(
+        502,
+        "upstream-unavailable",
+        "Menfess portal unavailable",
+        "The Menfess portal could not be reached.",
+        url.pathname,
+        { method: request.method },
+      );
+    }
+
+    const outHeaders = new Headers();
+    for (const headerName of ["content-type", "cache-control", "content-length", "content-encoding", "etag", "last-modified", "vary", "allow"]) {
+      const value = upstreamResponse.headers.get(headerName);
+      if (value !== null) outHeaders.set(headerName, value);
+    }
+
+    if (upstreamResponse.status >= 300 && upstreamResponse.status < 400) {
+      const location = upstreamResponse.headers.get("location");
+      if (location !== null) {
+        const rewrittenLocation = location.startsWith("/") && !location.startsWith("//") && location !== "/menfess" && !location.startsWith("/menfess/")
+          ? `/menfess${location}`
+          : location;
+        outHeaders.set("location", rewrittenLocation);
+      }
+    }
+
+    for (const cookie of getSetCookieHeaders(upstreamResponse.headers)) {
+      outHeaders.append("set-cookie", rewriteMenfessSetCookie(cookie));
+    }
+
+    const contentType = outHeaders.get("content-type") ?? "";
+    const isHtmlResponse = contentType.toLowerCase().includes("text/html");
+    const isApiRoute = strippedPath === "/api" || strippedPath.startsWith("/api/");
+
+    if (isHtmlResponse || isApiRoute) {
+      outHeaders.set("cache-control", MUTABLE_PORTAL_CACHE_CONTROL);
+      outHeaders.set("cdn-cache-control", "no-cache");
+    }
+    outHeaders.set("x-proxied-via", "zzdree.my.id");
+
+    return new Response(request.method === "HEAD" ? null : upstreamResponse.body, {
+      status: upstreamResponse.status,
+      statusText: upstreamResponse.statusText,
+      headers: outHeaders,
+    });
+  }
+
   return {
     async fetch(request: Request, env: Env): Promise<Response> {
       const url = new URL(request.url);
@@ -1423,6 +1532,10 @@ export function createWorker(dependencies: WorkerDependencies = {}) {
           });
         }
         return handleChecksum(request, url, appKey, requestedTag, env.GITHUB_TOKEN);
+      }
+
+      if (pathname === "/menfess" || pathname.startsWith("/menfess/")) {
+        return proxyMenfess(request, url);
       }
 
       if (pathname.startsWith("/in26/")) {
