@@ -14,9 +14,7 @@
 			"/kinglight",
 			"/kinglight/*",
 			"/in26",
-			"/in26/*",
-			"/menfess",
-			"/menfess/*"
+			"/in26/*"
 		]
 	},
 	"observability": {

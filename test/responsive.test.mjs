@@ -127,11 +127,3 @@ test('/in26 proxy routes are wired in wrangler and worker', () => {
   assert.match(worker, /https:\/\/in26-master\.zzdree\.workers\.dev/);
 });
 
-test('/menfess proxy routes are wired in wrangler and worker', () => {
-  assert.match(wranglerConfig, /\/menfess/);
-  assert.match(wranglerConfig, /\/menfess\/\*/);
-  const worker = read('src/worker.ts');
-  assert.match(worker, /pathname === "\/menfess"/);
-  assert.match(worker, /pathname\.startsWith\("\/menfess\/"\)/);
-  assert.match(worker, /https:\/\/in26-menfess\.zzdree\.workers\.dev/);
-});
